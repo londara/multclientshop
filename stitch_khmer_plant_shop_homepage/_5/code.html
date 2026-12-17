@@ -1,0 +1,591 @@
+<!DOCTYPE html><html lang="km"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ការកុម្ម៉ង់ — សួនធម្មជាតិ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#283618',
+        'warm-offwhite': '#FDF8F3',
+        'soft-sage': '#606C38',
+        'terracotta': '#BC6C25',
+        'light-primary': '#283618',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EAD9',
+        'light-on-primary-container': '#1B260F',
+        'light-secondary': '#606C38',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAEFE2',
+        'light-on-secondary-container': '#283618',
+        'light-tertiary': '#BC6C25',
+        'light-on-tertiary': '#171717',
+        'light-tertiary-container': '#F9EBDD',
+        'light-on-tertiary-container': '#6C3B0E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8F3',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#FDF8F3',
+        'light-surface-dim': '#EFE6DB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F1E8',
+        'light-surface-container': '#F1E9DD',
+        'light-surface-container-high': '#EAE0D2',
+        'light-surface-container-highest': '#E2D6C6',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#F1E9DD',
+        'light-on-surface-variant': '#4B5548',
+        'light-outline': '#8C857B',
+        'light-outline-variant': '#E6DDD0',
+        'light-inverse-surface': '#283618',
+        'light-inverse-on-surface': '#FDF8F3',
+        'light-inverse-primary': '#A2D2AC',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#A2D2AC',
+        'dark-on-primary': '#09381D',
+        'dark-primary-container': '#2E5A3C',
+        'dark-on-primary-container': '#D8E6DB',
+        'dark-secondary': '#B1CDB8',
+        'dark-on-secondary': '#1D3526',
+        'dark-secondary-container': '#364E3E',
+        'dark-on-secondary-container': '#CDEAD3',
+        'dark-tertiary': '#FCB3BE',
+        'dark-on-tertiary': '#50212B',
+        'dark-tertiary-container': '#77414B',
+        'dark-on-tertiary-container': '#FFECEE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111411',
+        'dark-on-background': '#E2E3DE',
+        'dark-surface': '#111411',
+        'dark-surface-dim': '#111411',
+        'dark-surface-bright': '#373A37',
+        'dark-surface-container-lowest': '#0C0F0C',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1E201E',
+        'dark-surface-container-high': '#282B28',
+        'dark-surface-container-highest': '#333532',
+        'dark-on-surface': '#E2E3DE',
+        'dark-surface-variant': '#414942',
+        'dark-on-surface-variant': '#C1C9BF',
+        'dark-outline': '#8B938A',
+        'dark-outline-variant': '#414942',
+        'dark-inverse-surface': '#E2E3DE',
+        'dark-inverse-on-surface': '#2E312E',
+        'dark-inverse-primary': '#3B6849',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '8px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '28px',
+        'gutter-xl': '40px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Kantumruy Pro"', 'sans-serif'],
+        'headline': ['"Kantumruy Pro"', 'sans-serif'],
+        'title': ['"Kantumruy Pro"', 'sans-serif'],
+        'body': ['"Noto Sans Khmer"', 'sans-serif'],
+        'label': ['"Kantumruy Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation (Exact Shell Parity with AdminDashboard.html) -->
+    <aside class="w-64 shrink-0 bg-light-primary text-light-on-primary min-h-[1024px] flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Logo -->
+        <a href="../home/CustomerHomePage.html" class="inline-flex items-center gap-gutter-sm px-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary rounded-md">
+          <span class="w-9 h-9 rounded-full bg-light-on-primary text-light-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">eco</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary">សួនធម្មជាតិ</span>
+        </a>
+
+        <!-- Nav Links -->
+        <nav aria-label="ម៉ឺនុយគ្រប់គ្រង" class="flex flex-col gap-gutter-xs">
+          <a href="AdminDashboard.html" class="flex items-center gap-gutter-md rounded-lg text-light-primary-container hover:bg-light-on-primary-container hover:text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">ផ្ទាំងគ្រប់គ្រង</span>
+          </a>
+
+          <a href="#orders" class="flex items-center gap-gutter-md rounded-lg bg-light-surface-container-lowest text-light-primary shadow-sm px-gutter-md py-gutter-sm font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-lg">ការកុម្ម៉ង់</span>
+          </a>
+
+          <a href="#inventory" class="flex items-center gap-gutter-md rounded-lg text-light-primary-container hover:bg-light-on-primary-container hover:text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">potted_plant</span>
+            <span data-design-text-token="label-lg">ផលិតផល និងស្តុក</span>
+          </a>
+
+          <a href="#categories" class="flex items-center gap-gutter-md rounded-lg text-light-primary-container hover:bg-light-on-primary-container hover:text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg">ប្រភេទផលិតផល</span>
+          </a>
+
+          <a href="#customers" class="flex items-center gap-gutter-md rounded-lg text-light-primary-container hover:bg-light-on-primary-container hover:text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">អតិថិជន</span>
+          </a>
+
+          <a href="#settings" class="flex items-center gap-gutter-md rounded-lg text-light-primary-container hover:bg-light-on-primary-container hover:text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">ការកំណត់</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Storefront Shortcut -->
+      <div class="pt-gutter-lg border-t border-light-on-primary-container">
+        <a href="../home/CustomerHomePage.html" class="flex items-center gap-gutter-sm rounded-lg bg-light-on-primary-container hover:bg-light-secondary text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-primary-container" aria-hidden="true">storefront</span>
+          <span data-design-text-token="label-md">មើលហាងអនឡាញ</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header Bar -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <h1 id="orders" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface shrink-0">ការកុម្ម៉ង់</h1>
+
+        <div class="flex items-center gap-gutter-lg">
+          <!-- Search Bar -->
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative hidden md:flex items-center w-80 rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm focus-within:border-light-primary focus-within:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+            <input id="order-search-input" type="search" aria-label="ស្វែងរកលេខកូដ ឬឈ្មោះអតិថិជន" placeholder="ស្វែងរកលេខកូដ ឬឈ្មោះអតិថិជន..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+            <button type="submit" aria-label="ស្វែងរក" class="ml-gutter-sm inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+            </button>
+          </form>
+
+          <!-- Admin Profile Avatar -->
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <div class="text-right hidden sm:flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">សុខ ម៉ាលី</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ម្ចាស់ហាង</span>
+            </div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrARmxDHYYSGqpG6AGn7qVLG3-FP32njb_CMUSgK0cFtdtqM9_kAHFbOEhDH1wI5V1EQsi5nkIry9EivJ_TmtJpEGBP8UDN47lXz0XAh3dRCo_2ph0XEBO8arZC20SfGYAeeTy5FFUvOZBc0PZjtgsFWgEk-4B9AnWjDMiKe3TiTVMC-kRgSVN-psV-jamWmzcW9S8rDSunjrYmMtnlZZIfMMxmKixgK0vSItS6PXEV9Bs0tOkpZ" alt="រូបភាពម្ចាស់ហាង" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant">
+          </div>
+        </div>
+      </header>
+
+      <!-- Orders Management Content -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Filter Tabs (Horizontal Pills) -->
+        <section aria-label="តម្រងស្ថានភាពការកុម្ម៉ង់" class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" data-filter="all" aria-pressed="true" class="filter-pill rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg" class="tabular-nums">ទាំងអស់ (48)</span>
+          </button>
+
+          <button type="button" data-filter="pending" aria-pressed="false" class="filter-pill rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg" class="tabular-nums">រង់ចាំ (5)</span>
+          </button>
+
+          <button type="button" data-filter="preparing" aria-pressed="false" class="filter-pill rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg" class="tabular-nums">កំពុងរៀបចំ (8)</span>
+          </button>
+
+          <button type="button" data-filter="delivering" aria-pressed="false" class="filter-pill rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg" class="tabular-nums">កំពុងដឹក (6)</span>
+          </button>
+
+          <button type="button" data-filter="completed" aria-pressed="false" class="filter-pill rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg" class="tabular-nums">រួចរាល់ (29)</span>
+          </button>
+        </section>
+
+        <!-- Main Card with Data Table -->
+        <section aria-label="តារាងការកុម្ម៉ង់" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th scope="col" data-design-text-token="label-md" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant">លេខកូដ</th>
+                  <th scope="col" data-design-text-token="label-md" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant">ឈ្មោះអតិថិជន</th>
+                  <th scope="col" data-design-text-token="label-md" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant">លេខទូរស័ព្ទ</th>
+                  <th scope="col" data-design-text-token="label-md" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant">ថ្ងៃដឹកជញ្ជូន</th>
+                  <th scope="col" data-design-text-token="label-md" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant">ការទូទាត់</th>
+                  <th scope="col" data-design-text-token="label-md" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant">សរុប</th>
+                  <th scope="col" data-design-text-token="label-md" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant">ស្ថានភាព</th>
+                  <th scope="col" data-design-text-token="label-md" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant">សកម្មភាព</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body" class="divide-y divide-light-outline-variant">
+
+                <!-- Row 1 -->
+                <tr data-status="pending" class="order-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change">
+                  <td data-design-text-token="label-lg" class="px-gutter-md py-gutter-md font-label text-label-lg text-light-on-surface tabular-nums">#ORD-1024</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface">សុខ ដារ៉ា</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums">012 345 678</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums">18 ធ្នូ 2026</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex flex-col items-start gap-gutter-xs">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">បង្កាន់ដៃវេរប្រាក់</span>
+                      <button type="button" data-order="#ORD-1024" data-customer="សុខ ដារ៉ា" class="view-receipt-btn font-label text-label-md text-light-primary underline hover:text-light-on-primary-container">
+                        <span data-design-text-token="label-md">មើលបង្កាន់ដៃ</span>
+                      </button>
+                    </div>
+                  </td>
+                  <td data-design-text-token="label-lg" class="px-gutter-md py-gutter-md font-label text-label-lg text-light-on-surface tabular-nums">$27.00</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <select aria-label="ស្ថានភាពការកុម្ម៉ង់ #ORD-1024" class="status-select rounded-full border-0 bg-light-tertiary-container text-light-on-tertiary-container py-gutter-xs pl-gutter-md pr-gutter-xl font-label text-label-md focus:ring-2 focus:ring-light-primary cursor-pointer">
+                      <option value="pending" selected>រង់ចាំ</option>
+                      <option value="preparing">កំពុងរៀបចំ</option>
+                      <option value="delivering">កំពុងដឹក</option>
+                      <option value="completed">រួចរាល់</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <button type="button" class="inline-flex items-center justify-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">មើលលម្អិត</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 2 -->
+                <tr data-status="preparing" class="order-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change">
+                  <td data-design-text-token="label-lg" class="px-gutter-md py-gutter-md font-label text-label-lg text-light-on-surface tabular-nums">#ORD-1023</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface">ចាន់ ស្រីនាង</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums">098 765 432</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums">18 ធ្នូ 2026</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex flex-col items-start gap-gutter-xs">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">បង្កាន់ដៃវេរប្រាក់</span>
+                      <button type="button" data-order="#ORD-1023" data-customer="ចាន់ ស្រីនាង" class="view-receipt-btn font-label text-label-md text-light-primary underline hover:text-light-on-primary-container">
+                        <span data-design-text-token="label-md">មើលបង្កាន់ដៃ</span>
+                      </button>
+                    </div>
+                  </td>
+                  <td data-design-text-token="label-lg" class="px-gutter-md py-gutter-md font-label text-label-lg text-light-on-surface tabular-nums">$45.00</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <select aria-label="ស្ថានភាពការកុម្ម៉ង់ #ORD-1023" class="status-select rounded-full border-0 bg-light-surface-container-high text-light-on-surface py-gutter-xs pl-gutter-md pr-gutter-xl font-label text-label-md focus:ring-2 focus:ring-light-primary cursor-pointer">
+                      <option value="pending">រង់ចាំ</option>
+                      <option value="preparing" selected>កំពុងរៀបចំ</option>
+                      <option value="delivering">កំពុងដឹក</option>
+                      <option value="completed">រួចរាល់</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <button type="button" class="inline-flex items-center justify-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">មើលលម្អិត</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 3 -->
+                <tr data-status="delivering" class="order-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change">
+                  <td data-design-text-token="label-lg" class="px-gutter-md py-gutter-md font-label text-label-lg text-light-on-surface tabular-nums">#ORD-1022</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface">កែវ វិសាល</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums">077 234 567</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums">17 ធ្នូ 2026</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface">COD</td>
+                  <td data-design-text-token="label-lg" class="px-gutter-md py-gutter-md font-label text-label-lg text-light-on-surface tabular-nums">$18.00</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <select aria-label="ស្ថានភាពការកុម្ម៉ង់ #ORD-1022" class="status-select rounded-full border-0 bg-light-primary-container text-light-on-primary-container py-gutter-xs pl-gutter-md pr-gutter-xl font-label text-label-md focus:ring-2 focus:ring-light-primary cursor-pointer">
+                      <option value="pending">រង់ចាំ</option>
+                      <option value="preparing">កំពុងរៀបចំ</option>
+                      <option value="delivering" selected>កំពុងដឹក</option>
+                      <option value="completed">រួចរាល់</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <button type="button" class="inline-flex items-center justify-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">មើលលម្អិត</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 4 -->
+                <tr data-status="completed" class="order-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change">
+                  <td data-design-text-token="label-lg" class="px-gutter-md py-gutter-md font-label text-label-lg text-light-on-surface tabular-nums">#ORD-1021</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface">លី សុភា</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums">015 889 900</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums">17 ធ្នូ 2026</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface">COD</td>
+                  <td data-design-text-token="label-lg" class="px-gutter-md py-gutter-md font-label text-label-lg text-light-on-surface tabular-nums">$32.00</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <select aria-label="ស្ថានភាពការកុម្ម៉ង់ #ORD-1021" class="status-select rounded-full border-0 bg-light-secondary-container text-light-on-secondary-container py-gutter-xs pl-gutter-md pr-gutter-xl font-label text-label-md focus:ring-2 focus:ring-light-primary cursor-pointer">
+                      <option value="pending">រង់ចាំ</option>
+                      <option value="preparing">កំពុងរៀបចំ</option>
+                      <option value="delivering">កំពុងដឹក</option>
+                      <option value="completed" selected>រួចរាល់</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <button type="button" class="inline-flex items-center justify-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">មើលលម្អិត</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 5 -->
+                <tr data-status="completed" class="order-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change">
+                  <td data-design-text-token="label-lg" class="px-gutter-md py-gutter-md font-label text-label-lg text-light-on-surface tabular-nums">#ORD-1020</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface">ផាន់ ពិសិដ្ឋ</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums">089 456 123</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums">16 ធ្នូ 2026</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex flex-col items-start gap-gutter-xs">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">បង្កាន់ដៃវេរប្រាក់</span>
+                      <button type="button" data-order="#ORD-1020" data-customer="ផាន់ ពិសិដ្ឋ" class="view-receipt-btn font-label text-label-md text-light-primary underline hover:text-light-on-primary-container">
+                        <span data-design-text-token="label-md">មើលបង្កាន់ដៃ</span>
+                      </button>
+                    </div>
+                  </td>
+                  <td data-design-text-token="label-lg" class="px-gutter-md py-gutter-md font-label text-label-lg text-light-on-surface tabular-nums">$24.00</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <select aria-label="ស្ថានភាពការកុម្ម៉ង់ #ORD-1020" class="status-select rounded-full border-0 bg-light-secondary-container text-light-on-secondary-container py-gutter-xs pl-gutter-md pr-gutter-xl font-label text-label-md focus:ring-2 focus:ring-light-primary cursor-pointer">
+                      <option value="pending">រង់ចាំ</option>
+                      <option value="preparing">កំពុងរៀបចំ</option>
+                      <option value="delivering">កំពុងដឹក</option>
+                      <option value="completed" selected>រួចរាល់</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <button type="button" class="inline-flex items-center justify-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">មើលលម្អិត</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 6 -->
+                <tr data-status="pending" class="order-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change">
+                  <td data-design-text-token="label-lg" class="px-gutter-md py-gutter-md font-label text-label-lg text-light-on-surface tabular-nums">#ORD-1019</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface">ម៉ៅ ចំរើន</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums">011 908 765</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums">16 ធ្នូ 2026</td>
+                  <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface">COD</td>
+                  <td data-design-text-token="label-lg" class="px-gutter-md py-gutter-md font-label text-label-lg text-light-on-surface tabular-nums">$30.00</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <select aria-label="ស្ថានភាពការកុម្ម៉ង់ #ORD-1019" class="status-select rounded-full border-0 bg-light-tertiary-container text-light-on-tertiary-container py-gutter-xs pl-gutter-md pr-gutter-xl font-label text-label-md focus:ring-2 focus:ring-light-primary cursor-pointer">
+                      <option value="pending" selected>រង់ចាំ</option>
+                      <option value="preparing">កំពុងរៀបចំ</option>
+                      <option value="delivering">កំពុងដឹក</option>
+                      <option value="completed">រួចរាល់</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <button type="button" class="inline-flex items-center justify-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">មើលលម្អិត</span>
+                    </button>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Bottom Pagination Bar -->
+          <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low/50 flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">
+              បង្ហាញ 1-10 នៃ 48 ការកុម្ម៉ង់
+            </p>
+            <nav aria-label="ទំព័រ" class="flex items-center gap-gutter-xs">
+              <button type="button" aria-label="ទំព័រមុន" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant inline-flex items-center justify-center hover:border-light-primary hover:text-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+              </button>
+              <button type="button" aria-current="page" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md inline-flex items-center justify-center tabular-nums">
+                <span data-design-text-token="label-md">1</span>
+              </button>
+              <button type="button" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md inline-flex items-center justify-center hover:border-light-primary hover:text-light-primary tabular-nums">
+                <span data-design-text-token="label-md">2</span>
+              </button>
+              <button type="button" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md inline-flex items-center justify-center hover:border-light-primary hover:text-light-primary tabular-nums">
+                <span data-design-text-token="label-md">3</span>
+              </button>
+              <span data-design-text-token="body-md" class="px-gutter-xs font-body text-body-md text-light-on-surface-variant">...</span>
+              <button type="button" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md inline-flex items-center justify-center hover:border-light-primary hover:text-light-primary tabular-nums">
+                <span data-design-text-token="label-md">5</span>
+              </button>
+              <button type="button" aria-label="ទំព័របន្ទាប់" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant inline-flex items-center justify-center hover:border-light-primary hover:text-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </button>
+            </nav>
+          </footer>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Receipt Preview Modal -->
+  <div id="receipt-modal" hidden class="fixed inset-0 z-50 bg-light-scrim/40 flex items-center justify-center p-gutter-lg">
+    <div class="w-full max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg shadow-lg">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">បង្កាន់ដៃវេរប្រាក់</h3>
+        <button id="close-modal-btn" type="button" aria-label="បិទ" class="w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface inline-flex items-center justify-center hover:bg-light-secondary-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col items-center gap-gutter-sm text-center">
+        <span class="material-symbols-outlined text-display-md text-light-primary" aria-hidden="true">receipt_long</span>
+        <p id="modal-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">កំពុងបង្ហាញបង្កាន់ដៃវេរប្រាក់សម្រាប់ការកុម្ម៉ង់</p>
+      </div>
+      <button id="approve-receipt-btn" type="button" class="w-full rounded-full bg-light-primary text-light-on-primary py-gutter-sm px-gutter-lg font-label text-label-lg hover:bg-light-on-primary-container">
+        <span data-design-text-token="label-lg">បញ្ជាក់ការទូទាត់</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var filterPills = document.querySelectorAll('.filter-pill');
+      var rows = document.querySelectorAll('.order-row');
+
+      filterPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var filter = pill.getAttribute('data-filter');
+          filterPills.forEach(function (p) {
+            p.setAttribute('aria-pressed', 'false');
+            p.classList.remove('bg-light-primary', 'text-light-on-primary');
+            p.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          });
+          pill.setAttribute('aria-pressed', 'true');
+          pill.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          pill.classList.add('bg-light-primary', 'text-light-on-primary');
+
+          rows.forEach(function (row) {
+            if (filter === 'all' || row.getAttribute('data-status') === filter) {
+              row.hidden = false;
+            } else {
+              row.hidden = true;
+            }
+          });
+        });
+      });
+
+      var statusSelects = document.querySelectorAll('.status-select');
+      statusSelects.forEach(function (sel) {
+        sel.addEventListener('change', function () {
+          var val = sel.value;
+          sel.classList.remove(
+            'bg-light-tertiary-container', 'text-light-on-tertiary-container',
+            'bg-light-surface-container-high', 'text-light-on-surface',
+            'bg-light-primary-container', 'text-light-on-primary-container',
+            'bg-light-secondary-container', 'text-light-on-secondary-container'
+          );
+          if (val === 'pending') {
+            sel.classList.add('bg-light-tertiary-container', 'text-light-on-tertiary-container');
+          } else if (val === 'preparing') {
+            sel.classList.add('bg-light-surface-container-high', 'text-light-on-surface');
+          } else if (val === 'delivering') {
+            sel.classList.add('bg-light-primary-container', 'text-light-on-primary-container');
+          } else {
+            sel.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+          }
+        });
+      });
+
+      var modal = document.getElementById('receipt-modal');
+      var modalTitle = document.getElementById('modal-title');
+      var modalSubtitle = document.getElementById('modal-subtitle');
+      var closeBtn = document.getElementById('close-modal-btn');
+      var approveBtn = document.getElementById('approve-receipt-btn');
+      var viewBtns = document.querySelectorAll('.view-receipt-btn');
+
+      viewBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var order = btn.getAttribute('data-order') || '';
+          var customer = btn.getAttribute('data-customer') || '';
+          if (modalTitle) modalTitle.textContent = 'បង្កាន់ដៃវេរប្រាក់ ' + order;
+          if (modalSubtitle) modalSubtitle.textContent = 'អតិថិជន: ' + customer + ' — បានផ្ទៀងផ្ទាត់រូបភាពបង្កាន់ដៃ';
+          if (modal) modal.hidden = false;
+        });
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', function () {
+          modal.hidden = true;
+        });
+      }
+      if (approveBtn && modal) {
+        approveBtn.addEventListener('click', function () {
+          modal.hidden = true;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

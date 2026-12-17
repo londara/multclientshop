@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: backend
+  config:
+    import: optional:file:.env[.properties]     # private settings, see .env.example
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/flowershopdev}
+    username: ${DB_USER:flowershop}
+    password: ${DB_PASSWORD:flowershop123}
+  jpa:
+    hibernate:
+      ddl-auto: validate        # Flyway creates the tables, Hibernate only checks them
+    open-in-view: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      connect-timeout: 500ms
+      timeout: 500ms            # if Redis is slow or off, continue without it
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+server:
+  port: 8080
+
+app:
+  upload-dir: uploads           # backend/uploads, beside src
+  time-zone: Asia/Phnom_Penh
+  admin:
+    email: ${ADMIN_EMAIL:}      # used once, to create the only admin
+    password: ${ADMIN_PASSWORD:}
+    reset-password: ${ADMIN_RESET_PASSWORD:}    # forgotten password, see README.md
+  jwt:
+    secret: ${JWT_SECRET:8f2c9a7d4e1b6f03c5a8d2e9f7b1c6049e3a6d8f2b5c1a7e0d4f9b6c3a2e8157}       # signs the tokens, keep it private
+    hours: 8                    # log in again after 8 hours
+    secure-cookie: ${JWT_SECURE_COOKIE:false}   # must be true when the website uses HTTPS
+
+# The Swagger page. Set API_DOCS=true in .env to see it. Never on a public server
+springdoc:
+  api-docs:
+    enabled: ${API_DOCS:false}
+  swagger-ui:
+    enabled: ${API_DOCS:false}
+    doc-expansion: none       # show only the groups first

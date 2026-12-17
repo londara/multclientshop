@@ -1,0 +1,233 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------- 1. The colors of the design (stitch .../design_system.md) ---------- */
+:root {
+  --forest: #283618;
+  --terracotta: #bc6c25;
+  --forest-dark: color-mix(in oklab, var(--forest) 75%, black);
+  --price: color-mix(in oklab, var(--terracotta) 65%, black);
+
+  /* ---------- 2. The same colors for the shadcn components ---------- */
+  --background: #fdf8f3;
+  --foreground: #1a1c1a;
+  --card: #ffffff;
+  --card-foreground: #1a1c1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1c1a;
+  --primary: var(--forest);
+  --primary-foreground: #ffffff;
+  --secondary: #eaefe2;
+  --secondary-foreground: var(--forest);
+  --muted: #f7f1e8;
+  --muted-foreground: #4b5548;
+  --accent: #eaefe2;
+  --accent-foreground: var(--forest);
+  --destructive: #ba1a1a;
+  --border: #e6ddd0;
+  --input: #e6ddd0;
+  --ring: var(--forest);
+  --radius: 8px;
+}
+
+/* "inline" keeps the formula, so the shop colors from the settings also work here */
+@theme inline {
+  --color-forest: var(--forest);
+  --color-forest-dark: var(--forest-dark);
+  --color-terracotta: var(--terracotta);
+  --color-price: var(--price);
+  --color-sage: #606c38;
+  --color-cream: #fdf8f3;
+  --color-soft: #f7f1e8;
+  --color-sand: #f1e9dd;
+  --color-leaf: #eaefe2;
+  --color-mist: #e4ead9;
+  --color-peach: #f9ebdd;
+  --color-peach-ink: #6c3b0e;
+  --color-line: #e6ddd0;
+  --color-ink: #1a1c1a;
+  --color-danger-soft: #ffdad6;
+  --color-danger-ink: #93000a;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-4xl: 9999px;
+
+  --font-sans: var(--font-noto-khmer), sans-serif;
+  --font-heading: var(--font-kantumruy), sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground;
+    line-height: 1.65; /* Khmer vowels need space above and below */
+  }
+
+  h1,
+  h2,
+  h3,
+  label,
+  legend,
+  th {
+    @apply font-heading;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  a:focus-visible {
+    @apply rounded-sm outline-2 outline-offset-2 outline-terracotta;
+  }
+
+  /* No small arrows in number fields */
+  input[type="number"] {
+    appearance: textfield;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="search"]::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.65;
+  }
+}
+
+/* Admin tables: on a phone every row is a card, with the column name before each value */
+@layer components {
+  /* Below 1280px there is no room for a wide table: each row becomes a small card */
+  @media (width < 80rem) {
+    .cards,
+    .cards tbody {
+      display: block;
+    }
+
+    .cards thead {
+      display: none;
+    }
+
+    .cards tr {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+      gap: 0.875rem 1rem;
+      padding: 1.125rem 1.25rem;
+    }
+
+    .cards td {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .cards td::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--muted-foreground);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 400;
+    }
+  }
+}
+
+/* The open list of a dropdown. Phones and older browsers show their own list */
+@supports (appearance: base-select) {
+  @media (pointer: fine) {
+    select,
+    ::picker(select) {
+      appearance: base-select;
+    }
+
+    select {
+      align-items: center;
+    }
+
+    /* The components draw their own arrow */
+    select::picker-icon {
+      display: none;
+    }
+
+    ::picker(select) {
+      margin-block: 0.375rem;
+      padding: 0.375rem;
+      border: 1px solid #b9ab94;
+      border-radius: 0.75rem;
+      background: white;
+      color: var(--foreground);
+      box-shadow: 0 10px 28px rgb(26 28 22 / 0.14);
+    }
+
+    select option {
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+    }
+
+    select option:hover,
+    select option:focus-visible {
+      background: var(--muted);
+      outline: none;
+    }
+
+    select option:checked {
+      background: var(--secondary);
+      color: var(--forest);
+      font-weight: 600;
+    }
+  }
+}
+
+/* A product description can have empty lines */
+@utility text-lines {
+  white-space: pre-line;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

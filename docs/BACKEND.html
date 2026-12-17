@@ -1,0 +1,2709 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spring Boot backend guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet"><style>:root{--green:#283618;--sage:#606C38;--terra:#A0561A;--bg:#FDF8F3;--soft:#F7F1E8;--line:#E6DDD0;--ink:#1A1C1A;--muted:#4B5548}
+*{box-sizing:border-box}html{scroll-padding-top:72px}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Work Sans",system-ui,"Segoe UI",sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:var(--green);color:#fff}.bar div{max-width:1240px;margin:auto;padding:10px 24px;display:flex;gap:8px;align-items:center}.bar b{margin-right:auto;font-weight:600}
+.bar button{font:inherit;font-size:14px;padding:4px 14px;border-radius:8px;border:1px solid #ffffff55;background:none;color:#fff;cursor:pointer}.bar button:hover{background:#ffffff1f}
+:focus-visible{outline:2px solid #BC6C25;outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:0 24px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px}
+nav{position:sticky;top:54px;align-self:start;max-height:calc(100vh - 54px);overflow:auto;padding:40px 0;font-size:14px;line-height:1.5}nav a{display:block;padding:6px 12px;border-radius:6px;color:var(--muted);text-decoration:none}nav a:hover{background:var(--soft)}
+main{padding:40px 0 96px;min-width:0}h1,h2,h3,h4{color:var(--green);line-height:1.35;text-wrap:balance}h1{font-size:34px;margin:0 0 12px}h2{font-size:25px;margin:64px 0 12px}h3{font-size:18px;margin:32px 0 10px}h4{font-size:14px;margin:16px 0 4px}
+p,ul,ol{margin:0 0 14px;max-width:74ch}ul,ol{padding-left:24px}li{margin:5px 0}a{color:var(--terra)}.meta{color:var(--muted)}
+code{font:.88em Consolas,Menlo,monospace;background:var(--soft);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:0 0 16px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow:auto;line-height:1.55;font-size:15px}pre code{background:none;padding:0;overflow-wrap:normal}
+.tw{overflow-x:auto;margin:0 0 20px;border:1px solid var(--line);border-radius:8px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}th,td{text-align:left;vertical-align:top;padding:9px 14px;border-top:1px solid var(--line)}thead th{border:0;background:var(--soft);color:var(--green)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;margin:20px 0 24px}.flow div{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px;line-height:1.45}.flow b{display:block;color:var(--green);font-size:15px}.flow span{color:var(--muted)}.flow div+div:before{content:"→";position:absolute;left:-21px;top:50%;transform:translateY(-50%);color:var(--sage)}
+details.file,details.ep{border:1px solid var(--line);border-radius:8px;background:#fff;margin:0 0 8px}details.file pre{border:0;border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin:0;max-height:640px}
+summary{cursor:pointer;padding:10px 14px}summary:hover{background:var(--soft);border-radius:8px}details.file+p,details.file+ul,details.ep+p{margin-top:16px}
+.ep summary{display:grid;grid-template-columns:64px minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:baseline;list-style:none}.ep summary::-webkit-details-marker{display:none}.ep summary code{background:none;padding:0;font-weight:600}.ep summary span{color:var(--muted);font-size:15px}.ep>div{padding:0 16px 8px;border-top:1px solid var(--line)}.ep pre{background:var(--bg)}
+.m{font-size:12px;text-align:center;border-radius:5px;padding:2px 0;color:#fff;background:#33607C}.POST{background:#4F6B2A}.PUT,.PATCH{background:#8A5A12}.DELETE{background:#A33A2C}
+@media(min-width:901px){.flow[style]{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:900px){.wrap{display:block;padding:0 16px}nav{position:static;max-height:none;padding:16px 0;border-bottom:1px solid var(--line);columns:2}main{padding-top:24px}h1{font-size:28px}.bar div{padding:10px 16px}.flow{grid-template-columns:1fr}.flow div+div:before{content:"↓";left:50%;top:-25px;transform:none}.ep summary{grid-template-columns:64px minmax(0,1fr)}.ep summary span{grid-column:2}}
+@media print{.bar,nav{display:none}.wrap{display:block;padding:0}body{background:#fff;font-size:10.5pt}details.file pre{max-height:none}pre{white-space:pre-wrap}tr{break-inside:avoid}h2,h3,h4{break-after:avoid}}</style></head><body>
+<header class="bar"><div><b>Backend guide</b><button id="all" aria-pressed="false">Open all</button><button id="print">Print</button></div></header>
+<div class="wrap"><nav aria-label="Contents"><a href="#overview">1. How the backend works</a><a href="#create">2. Create the project</a><a href="#structure">3. Folder structure</a><a href="#database">4. Create the tables</a><a href="#security">5. Admin login with JWT</a><a href="#rules">6. Rules for every endpoint</a><a href="#store">7. Customer endpoints</a><a href="#admin">8. Admin endpoints</a><a href="#images">9. Image upload logic</a><a href="#redis">10. Redis</a><a href="#code">11. Main code: checkout and orders</a><a href="#order">12. Build order</a></nav><main>
+<h1>Spring Boot backend guide</h1><p>How to create the backend for the flower shop, how to organize its files, and what each of its 52 endpoints does. One shop, one admin with staff, cash only, PostgreSQL.</p><p class="meta">The working code is in the <code>backend</code> folder, and the code on this page comes from it. To start it, read <a href="../backend/README.md">backend/README.md</a>.</p>
+<section id="overview"><h2>1. How the backend works</h2><p>The backend is one Spring Boot program. It receives requests from the Next.js website, applies the shop rules, and reads or saves data in PostgreSQL. Redis helps it answer faster. Images are saved in the <code>backend/uploads</code> folder.</p><figure class="flow" role="img" aria-label="Next.js calls a controller, which calls a service, which calls a repository, which reads PostgreSQL">
+ <div><b>Next.js</b><span>Sends a request</span></div><div><b>Controller</b><span>Receives it and checks the fields</span></div><div><b>Service</b><span>Applies the shop rules</span></div><div><b>Repository</b><span>Reads and saves data</span></div><div><b>PostgreSQL</b><span>Stores the data</span></div></figure><div class="tw"><table><thead><tr><th>Part</th><th>Its job</th><th>It must not</th></tr></thead><tbody><tr><td><strong>Controller</strong></td><td>Match a URL to a method, check the fields, and return the answer</td><td>Contain shop rules</td></tr><tr><td><strong>Service</strong></td><td>Calculate prices, change stock, change order status</td><td>Know about URLs or HTTP requests</td></tr><tr><td><strong>Repository</strong></td><td>Read and save rows in the database</td><td>Make decisions</td></tr><tr><td><strong>Entity</strong></td><td>Represent one database table as a Java class</td><td>Be sent directly to the browser</td></tr><tr><td><strong>Request and response records</strong></td><td>Describe the JSON that comes in and goes out</td><td>Contain private fields, such as the password hash</td></tr></tbody></table></div><p><strong>There are two groups of endpoints.</strong> <code>/api/store/...</code> is open to customers without login. <code>/api/admin/...</code> needs a login, with the role ADMIN or STAFF.</p></section>
+<section id="create"><h2>2. Create the project</h2><h3>1. Install the tools</h3><div class="tw"><table><thead><tr><th>Tool</th><th>Version</th></tr></thead><tbody><tr><td>Java (JDK)</td><td>17 or newer. Your computer already has Java 17.</td></tr><tr><td>PostgreSQL</td><td>A currently supported version, installed and running</td></tr><tr><td>Code editor</td><td>IntelliJ IDEA or VS Code</td></tr></tbody></table></div><h3>2. Generate the project</h3><p>Open <a href="https://start.spring.io">start.spring.io</a> and choose:</p><div class="tw"><table><thead><tr><th>Setting</th><th>Choose</th></tr></thead><tbody><tr><td>Project</td><td>Maven</td></tr><tr><td>Language</td><td>Java</td></tr><tr><td>Spring Boot</td><td>4.2.0, the default when this guide was written</td></tr><tr><td>Group</td><td><code>com.flowershop</code></td></tr><tr><td>Artifact and name</td><td><code>backend</code></td></tr><tr><td>Package name</td><td><code>com.flowershop</code></td></tr><tr><td>Packaging</td><td>Jar</td></tr><tr><td>Configuration</td><td>YAML</td></tr><tr><td>Java</td><td>17</td></tr></tbody></table></div><p>Add these dependencies:</p><div class="tw"><table><thead><tr><th>Dependency</th><th>Why we need it</th></tr></thead><tbody><tr><td>Spring Web</td><td>Creates the REST endpoints</td></tr><tr><td>Spring Data JPA</td><td>Reads and saves data using Java classes</td></tr><tr><td>PostgreSQL Driver</td><td>Connects to PostgreSQL</td></tr><tr><td>Flyway Migration</td><td>Creates and updates the tables in a controlled order</td></tr><tr><td>Spring Security</td><td>Protects the admin endpoints</td></tr><tr><td>Spring Data Redis (Access+Driver)</td><td>Connects to Redis for the cache, limits and sold-out marks</td></tr><tr><td>OAuth2 Resource Server</td><td>Creates and checks the JWT. No outside login service is used.</td></tr><tr><td>Validation</td><td>Checks required fields, lengths and numbers</td></tr></tbody></table></div><p>Download the file, unzip it, and name the folder <code>backend</code>.</p><h3>3. Add three libraries by hand</h3><p>Put these inside <code>&lt;dependencies&gt;</code> in <code>pom.xml</code>. The first describes the API. The other two are for images: Java cannot read WebP files by itself.</p><pre tabindex="0"><code>&lt;dependency&gt;
+  &lt;groupId&gt;org.springdoc&lt;/groupId&gt;
+  &lt;artifactId&gt;springdoc-openapi-starter-webmvc-ui&lt;/artifactId&gt;
+  &lt;version&gt;3.3.0&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;com.twelvemonkeys.imageio&lt;/groupId&gt;
+  &lt;artifactId&gt;imageio-webp&lt;/artifactId&gt;
+  &lt;version&gt;3.15.3&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;net.coobird&lt;/groupId&gt;
+  &lt;artifactId&gt;thumbnailator&lt;/artifactId&gt;
+  &lt;version&gt;0.4.21&lt;/version&gt;
+&lt;/dependency&gt;</code></pre><h3>4. Create the empty database</h3><p>Run this once in pgAdmin or <code>psql</code>. Flyway creates the tables later.</p><pre tabindex="0"><code>CREATE USER flowershop WITH PASSWORD 'choose-a-password';
+CREATE DATABASE flowershopdev OWNER flowershop ENCODING 'UTF8' TEMPLATE template0;</code></pre><h3>5. Set the configuration</h3><p>Passwords are not written in this file. They come from a private file named <code>.env</code>.</p><details class="file"><summary><code>resources/application.yaml</code></summary><pre tabindex="0"><code>spring:
+  application:
+    name: backend
+  config:
+    import: optional:file:.env[.properties]     # private settings, see .env.example
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/flowershopdev}
+    username: ${DB_USER:flowershop}
+    password: ${DB_PASSWORD:flowershop123}
+  jpa:
+    hibernate:
+      ddl-auto: validate        # Flyway creates the tables, Hibernate only checks them
+    open-in-view: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      connect-timeout: 500ms
+      timeout: 500ms            # if Redis is slow or off, continue without it
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+server:
+  port: 8080
+
+app:
+  upload-dir: uploads           # backend/uploads, beside src
+  time-zone: Asia/Phnom_Penh
+  admin:
+    email: ${ADMIN_EMAIL:}      # used once, to create the only admin
+    password: ${ADMIN_PASSWORD:}
+    reset-password: ${ADMIN_RESET_PASSWORD:}    # forgotten password, see README.md
+  jwt:
+    secret: ${JWT_SECRET:8f2c9a7d4e1b6f03c5a8d2e9f7b1c6049e3a6d8f2b5c1a7e0d4f9b6c3a2e8157}       # signs the tokens, keep it private
+    hours: 8                    # log in again after 8 hours
+    secure-cookie: ${JWT_SECURE_COOKIE:false}   # must be true when the website uses HTTPS
+
+# The Swagger page. Set API_DOCS=true in .env to see it. Never on a public server
+springdoc:
+  api-docs:
+    enabled: ${API_DOCS:false}
+  swagger-ui:
+    enabled: ${API_DOCS:false}
+    doc-expansion: none       # show only the groups first</code></pre></details><h3>6. Start the server</h3><p>First create a secret key for the JWT. Run this once, and keep the result in a private place:</p><pre tabindex="0"><code>$bytes = New-Object byte[] 32
+[Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+[Convert]::ToBase64String($bytes)</code></pre><p>Copy <code>.env.example</code> to <code>.env</code>, and fill in the values. Spring Boot reads this file by itself. <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code> are needed only for the first start. Never save <code>.env</code> in Git. Redis is explained in section 10.</p><pre tabindex="0"><code>.\mvnw.cmd spring-boot:run</code></pre><p>The API then runs at <code>http://localhost:8080</code>.</p></section>
+<section id="structure"><h2>3. Folder structure</h2><p>Files are grouped <strong>by shop feature</strong>. Everything about orders is in <code>order</code>, so it is easy to find.</p><pre tabindex="0"><code>backend/
+  pom.xml                      libraries
+  uploads/                     images (not in Git, back up with the database)
+    branding/  categories/  products/  admin/
+  src/main/resources/
+    application.yaml           settings
+    db/migration/
+      V1__create_tables.sql    the first 12 tables
+      V2__add_roles.sql        roles and staff accounts
+      V3__add_authors_and_dates.sql  who changed each row, and when
+  src/main/java/com/flowershop/
+    BackendApplication.java    starts the program
+    config/
+      SecurityConfig           who can open which URL
+      WebConfig                shows images at /images/...
+      TimeConfig               Phnom Penh time
+    common/
+      ApiException             an error with a code
+      ApiExceptionHandler      turns errors into JSON
+    login/                     log in, log out and the token
+    me/                        my own profile, password and photo
+    staff/                     accounts, roles and staff
+    category/                  categories
+    product/                   products, sizes and photos
+    stock/                     stock and its history
+    order/                     order status, cash and refunds
+    customer/                  customers and phone numbers
+    dashboard/                 numbers for the first admin page
+    settings/                  shop settings and delivery times
+    shop/                      shop information for customers
+    catalog/                   categories and products for customers
+    checkout/                  cart check, checkout and tracking
+    audit/                     author and dates of every change
+    redis/                     cache, sold-out marks, request limits
+    image/                     check, save and delete image files
+  src/test/java/               automatic tests</code></pre><p>Each controller has its own folder. For example, <code>category</code>:</p><div class="tw"><table><thead><tr><th>Folder</th><th>File</th><th>Job</th></tr></thead><tbody><tr><td><code>controller</code></td><td><code>AdminCategoryController</code></td><td>Receives the request</td></tr><tr><td><code>service</code></td><td><code>CategoryService</code></td><td>Applies the shop rules</td></tr><tr><td><code>repository</code></td><td><code>CategoryRepository</code></td><td>Talks to PostgreSQL</td></tr><tr><td><code>entity</code></td><td><code>Category</code></td><td>One table</td></tr><tr><td><code>dto</code></td><td><code>CategoryRequest</code>, <code>CategoryResponse</code></td><td>JSON in and JSON out</td></tr></tbody></table></div><p>A folder contains only the parts it needs. <code>login</code> also has <code>config</code>, for the token and the first admin. If two controllers use one file, it stays with the controller that mainly owns it. For example, <code>catalog</code> and <code>shop</code> have no table of their own, so they use <code>product</code>, <code>category</code> and <code>settings</code>.</p><p><strong>Connecting Next.js:</strong> let Next.js forward <code>/api/...</code> and <code>/images/...</code> to port 8080 with <code>rewrites</code>. The browser then sees one address, so the login cookie works and no CORS setup is needed.</p></section>
+<section id="database"><h2>4. Create the tables</h2><p>Flyway runs this file the first time the server starts. The tables match <a href="DATABASE.html">DATABASE.html</a>.</p><details class="file"><summary><code>resources/db/migration/V1__create_tables.sql</code></summary><pre tabindex="0"><code>CREATE TABLE shop_settings (
+  id                       smallint PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  shop_name                text NOT NULL,
+  logo_path                text,
+  theme_primary            text,
+  theme_accent             text,
+  hero_title               text,
+  hero_text                text,
+  hero_image_path          text,
+  phone                    text,
+  email                    text,
+  address                  text,
+  opening_hours            text,
+  delivery_fee_cents       integer NOT NULL DEFAULT 0 CHECK (delivery_fee_cents &gt;= 0),
+  free_delivery_on         boolean NOT NULL DEFAULT false,
+  free_delivery_min_cents  integer NOT NULL DEFAULT 0 CHECK (free_delivery_min_cents &gt;= 0),
+  facebook_url             text,
+  tiktok_url               text,
+  instagram_url            text,
+  updated_at               timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE admin_users (
+  id             smallint PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  full_name      text NOT NULL,
+  email          text NOT NULL UNIQUE,
+  password_hash  text NOT NULL,
+  avatar_path    text,
+  token_version  integer NOT NULL DEFAULT 1,   -- add 1 to cancel all old tokens
+  last_login_at  timestamptz,
+  created_at     timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE categories (
+  id           bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  name         text NOT NULL UNIQUE,
+  description  text,
+  image_path   text,
+  is_active    boolean NOT NULL DEFAULT true,
+  sort_order   integer NOT NULL DEFAULT 0
+);
+
+CREATE TABLE products (
+  id              bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  category_id     bigint NOT NULL REFERENCES categories (id),
+  name            text NOT NULL,
+  description     text,
+  unit_label      text,
+  care_light      text,
+  care_water      text,
+  care_placement  text,
+  is_visible      boolean NOT NULL DEFAULT false,
+  deleted_at      timestamptz,
+  created_at      timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE product_images (
+  id          bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  product_id  bigint NOT NULL REFERENCES products (id),
+  image_path  text NOT NULL,
+  alt_text    text,
+  sort_order  integer NOT NULL DEFAULT 0
+);
+
+CREATE TABLE product_variants (
+  id               bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  product_id       bigint NOT NULL REFERENCES products (id),
+  size_name        text NOT NULL,
+  price_cents      integer NOT NULL CHECK (price_cents &gt;= 0),
+  stock_qty        integer NOT NULL DEFAULT 0 CHECK (stock_qty &gt;= 0),
+  low_stock_level  integer NOT NULL DEFAULT 5 CHECK (low_stock_level &gt;= 0),
+  is_active        boolean NOT NULL DEFAULT true,
+  sort_order       integer NOT NULL DEFAULT 0,
+  UNIQUE (product_id, size_name)
+);
+
+CREATE TABLE delivery_slots (
+  id          bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  name        text NOT NULL,
+  start_time  time NOT NULL,
+  end_time    time NOT NULL,
+  is_active   boolean NOT NULL DEFAULT true,
+  sort_order  integer NOT NULL DEFAULT 0,
+  CHECK (end_time &gt; start_time)
+);
+
+CREATE TABLE customers (
+  id              bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  full_name       text NOT NULL,
+  phone           text NOT NULL UNIQUE,
+  latest_address  text,
+  created_at      timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE SEQUENCE order_number_seq AS integer START 1001;
+
+CREATE TABLE orders (
+  id                   bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  customer_id          bigint NOT NULL REFERENCES customers (id),
+  delivery_slot_id     bigint NOT NULL REFERENCES delivery_slots (id),
+  order_number         integer NOT NULL UNIQUE DEFAULT nextval('order_number_seq'),
+  tracking_code        text NOT NULL UNIQUE,
+  checkout_key         uuid NOT NULL UNIQUE,
+  contact_name         text NOT NULL,
+  contact_phone        text NOT NULL,
+  delivery_address     text NOT NULL,
+  delivery_date        date NOT NULL,
+  slot_label           text NOT NULL,
+  subtotal_cents       integer NOT NULL CHECK (subtotal_cents &gt;= 0),
+  delivery_fee_cents   integer NOT NULL CHECK (delivery_fee_cents &gt;= 0),
+  total_cents          integer NOT NULL CHECK (total_cents = subtotal_cents + delivery_fee_cents),
+  status               text NOT NULL CHECK (status IN
+                         ('pending', 'preparing', 'delivering', 'completed', 'cancelled')),
+  cancel_reason        text,
+  cash_received_cents  integer CHECK (cash_received_cents &gt;= 0),
+  cash_received_at     timestamptz,
+  cash_note            text,
+  refund_cents         integer CHECK (refund_cents &gt; 0 AND refund_cents &lt;= cash_received_cents),
+  refund_reason        text,
+  refunded_at          timestamptz,
+  created_at           timestamptz NOT NULL DEFAULT now(),
+  CHECK (status &lt;&gt; 'completed' OR (cash_received_cents IS NOT NULL AND cash_received_at IS NOT NULL)),
+  CHECK (status &lt;&gt; 'cancelled' OR cancel_reason IS NOT NULL)
+);
+
+CREATE TABLE order_items (
+  id                bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  order_id          bigint NOT NULL REFERENCES orders (id),
+  variant_id        bigint NOT NULL REFERENCES product_variants (id),
+  product_name      text NOT NULL,
+  size_name         text NOT NULL,
+  unit_price_cents  integer NOT NULL,
+  quantity          integer NOT NULL CHECK (quantity &gt; 0),
+  line_total_cents  integer NOT NULL
+);
+
+CREATE TABLE order_history (
+  id           bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  order_id     bigint NOT NULL REFERENCES orders (id),
+  from_status  text,
+  to_status    text NOT NULL,
+  note         text,
+  created_at   timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE stock_movements (
+  id          bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  variant_id  bigint NOT NULL REFERENCES product_variants (id),
+  order_id    bigint REFERENCES orders (id),
+  change_qty  integer NOT NULL CHECK (change_qty &lt;&gt; 0),
+  reason      text NOT NULL CHECK (reason IN ('order', 'cancel', 'restock', 'correction')),
+  note        text,
+  created_at  timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX ON products (category_id);
+CREATE INDEX ON product_images (product_id);
+CREATE INDEX ON orders (status, created_at);
+CREATE INDEX ON orders (delivery_date);
+CREATE INDEX ON orders (cash_received_at);
+CREATE INDEX ON orders (customer_id);
+CREATE INDEX ON orders (delivery_slot_id);
+CREATE INDEX ON order_items (order_id);
+CREATE INDEX ON order_items (variant_id);
+CREATE INDEX ON order_history (order_id);
+CREATE INDEX ON stock_movements (variant_id);
+CREATE INDEX ON stock_movements (order_id);
+
+INSERT INTO shop_settings (shop_name) VALUES ('សួនធម្មជាតិ');</code></pre></details><details class="file"><summary><code>resources/db/migration/V2__add_roles.sql</code></summary><pre tabindex="0"><code>-- Two roles: ADMIN can do everything, STAFF handles orders and stock
+CREATE TABLE roles (
+  id    smallint PRIMARY KEY,
+  name  text NOT NULL UNIQUE
+);
+INSERT INTO roles (id, name) VALUES (1, 'ADMIN'), (2, 'STAFF');
+
+-- admin_users now keeps the admin and the staff
+ALTER TABLE admin_users DROP CONSTRAINT admin_users_id_check;
+ALTER TABLE admin_users ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE admin_users ALTER COLUMN id TYPE bigint;
+ALTER TABLE admin_users ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY;
+SELECT setval(pg_get_serial_sequence('admin_users', 'id'), coalesce(max(id), 0) + 1, false) FROM admin_users;
+
+ALTER TABLE admin_users ADD COLUMN role_id smallint NOT NULL DEFAULT 1 REFERENCES roles (id);
+ALTER TABLE admin_users ALTER COLUMN role_id DROP DEFAULT;          -- the old account is the admin
+ALTER TABLE admin_users ADD COLUMN is_active boolean NOT NULL DEFAULT true;
+
+CREATE UNIQUE INDEX admin_users_one_admin ON admin_users (role_id) WHERE role_id = 1;
+CREATE UNIQUE INDEX admin_users_email_any_case ON admin_users (lower(email));</code></pre></details><details class="file"><summary><code>resources/db/migration/V3__add_authors_and_dates.sql</code></summary><pre tabindex="0"><code>-- Who created and last changed each row, and when.
+-- An empty author means a customer (a new order) or the system (the first admin).
+ALTER TABLE categories       ADD COLUMN created_at timestamptz NOT NULL DEFAULT now();
+ALTER TABLE product_variants ADD COLUMN created_at timestamptz NOT NULL DEFAULT now();
+ALTER TABLE product_images   ADD COLUMN created_at timestamptz NOT NULL DEFAULT now();
+ALTER TABLE delivery_slots   ADD COLUMN created_at timestamptz NOT NULL DEFAULT now();
+ALTER TABLE shop_settings    ADD COLUMN created_at timestamptz NOT NULL DEFAULT now();
+
+ALTER TABLE categories       ADD COLUMN updated_at timestamptz NOT NULL DEFAULT now();
+ALTER TABLE product_variants ADD COLUMN updated_at timestamptz NOT NULL DEFAULT now();
+ALTER TABLE product_images   ADD COLUMN updated_at timestamptz NOT NULL DEFAULT now();
+ALTER TABLE delivery_slots   ADD COLUMN updated_at timestamptz NOT NULL DEFAULT now();
+ALTER TABLE products         ADD COLUMN updated_at timestamptz NOT NULL DEFAULT now();
+ALTER TABLE orders           ADD COLUMN updated_at timestamptz NOT NULL DEFAULT now();
+ALTER TABLE customers        ADD COLUMN updated_at timestamptz NOT NULL DEFAULT now();
+ALTER TABLE admin_users      ADD COLUMN updated_at timestamptz NOT NULL DEFAULT now();
+
+ALTER TABLE categories       ADD COLUMN created_by bigint REFERENCES admin_users (id), ADD COLUMN updated_by bigint REFERENCES admin_users (id);
+ALTER TABLE products         ADD COLUMN created_by bigint REFERENCES admin_users (id), ADD COLUMN updated_by bigint REFERENCES admin_users (id);
+ALTER TABLE product_variants ADD COLUMN created_by bigint REFERENCES admin_users (id), ADD COLUMN updated_by bigint REFERENCES admin_users (id);
+ALTER TABLE product_images   ADD COLUMN created_by bigint REFERENCES admin_users (id), ADD COLUMN updated_by bigint REFERENCES admin_users (id);
+ALTER TABLE delivery_slots   ADD COLUMN created_by bigint REFERENCES admin_users (id), ADD COLUMN updated_by bigint REFERENCES admin_users (id);
+ALTER TABLE shop_settings    ADD COLUMN created_by bigint REFERENCES admin_users (id), ADD COLUMN updated_by bigint REFERENCES admin_users (id);
+ALTER TABLE orders           ADD COLUMN created_by bigint REFERENCES admin_users (id), ADD COLUMN updated_by bigint REFERENCES admin_users (id);
+ALTER TABLE admin_users      ADD COLUMN created_by bigint REFERENCES admin_users (id), ADD COLUMN updated_by bigint REFERENCES admin_users (id);
+
+-- These rows never change, so they only need the author
+ALTER TABLE order_history    ADD COLUMN created_by bigint REFERENCES admin_users (id);
+ALTER TABLE stock_movements  ADD COLUMN created_by bigint REFERENCES admin_users (id);</code></pre></details><ul><li><strong>Never edit V1 after it has run.</strong> For a later change, add a new file such as <code>V4__add_something.sql</code>.</li><li>The database also protects the rules. Stock cannot go below zero, a completed order must have cash, and a second admin or settings row is refused.</li><li>Order numbers come from a sequence. A failed checkout can skip a number, which is normal.</li></ul></section>
+<section id="security"><h2>5. Admin login with JWT</h2><p>There is one admin and no sign-up endpoint. The admin creates accounts for the staff. The first start creates the admin from <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code>. Later starts ignore them.</p><p>After login, Spring Boot creates a <strong>JWT (JSON Web Token)</strong>. It is a signed text that proves the admin is logged in. The server does not keep a login session.</p><figure class="flow" role="img" aria-label="The admin logs in, Spring Boot checks the password, signs a JWT, sends it in a cookie, and checks it on every request">
+ <div><b>1. Log in</b><span>Email and password</span></div><div><b>2. Check</b><span>Compare with the password hash</span></div><div><b>3. Sign</b><span>Create a JWT for 8 hours</span></div><div><b>4. Send</b><span>Return it, and set a safe cookie</span></div><div><b>5. Verify</b><span>Check it on every admin request</span></div></figure><h3>What is inside the token</h3><pre tabindex="0"><code>{
+  "iss": "flower-shop",
+  "sub": "admin",
+  "iat": 1797479307,
+  "exp": 1797508107,
+  "version": 1
+}</code></pre><div class="tw"><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>iss</code></td><td>Who made the token. It must be <code>flower-shop</code>.</td></tr><tr><td><code>sub</code></td><td>The account id</td></tr><tr><td><code>role</code></td><td><code>ADMIN</code> or <code>STAFF</code></td></tr><tr><td><code>iat</code> and <code>exp</code></td><td>When it was made, and when it ends 8 hours later</td></tr><tr><td><code>version</code></td><td>Must match <code>token_version</code> in <code>admin_users</code>. This lets us cancel old tokens.</td></tr></tbody></table></div><p>Anyone who has a token can read what is inside. Never put a password, phone number or other private data in it. They cannot change it, because the signature would then be wrong.</p><h3>Where the token is kept</h3><p>The token is in a cookie named <code>admin_token</code>. Do not put it in <code>localStorage</code>, because harmful page code could read and steal it there.</p><div class="tw"><table><thead><tr><th>Cookie setting</th><th>Why</th></tr></thead><tbody><tr><td><code>HttpOnly</code></td><td>JavaScript in the page cannot read the token</td></tr><tr><td><code>SameSite=Strict</code></td><td>Another website cannot send requests as the admin. This is why the separate CSRF token is off.</td></tr><tr><td><code>Secure</code></td><td>The cookie is sent only over HTTPS. It is off on your computer. Set <code>JWT_SECURE_COOKIE</code> to <code>true</code> when the website goes online.</td></tr><tr><td><code>Max-Age</code></td><td>The browser deletes it after 8 hours, the same time as the token</td></tr></tbody></table></div><h3>Login steps</h3><ol><li>The login page sends <code>email</code> and <code>password</code> as JSON to <code>POST /api/admin/login</code>.</li><li>Spring Security compares the password with the stored hash.</li><li>If wrong, the answer is 401 <code>WRONG_LOGIN</code>. It does not say which one is wrong.</li><li>If correct, <code>JwtService</code> signs a token with <code>JWT_SECRET</code> and returns it as <code>token</code>, and also in the cookie.</li></ol><h3>Every admin request</h3><ol><li>The website sends the cookie automatically. Swagger, Postman and other apps send the header <code>Authorization: Bearer &lt;token&gt;</code>. If both are sent, the header is used.</li><li>Spring Boot reads the token and checks the signature, end time, issuer and version.</li><li>If all are correct, the request continues. If not, the answer is 401 and the admin logs in again.</li></ol><h3>Log out and cancel</h3><div class="tw"><table><thead><tr><th>Action</th><th>What happens</th></tr></thead><tbody><tr><td>Log out</td><td>The browser deletes the cookie on this device. A copied token would still work until it ends.</td></tr><tr><td>Change password or email</td><td><code>token_version</code> goes up by 1. All old tokens stop immediately, on every device.</td></tr><tr><td>Change <code>JWT_SECRET</code></td><td>All tokens stop immediately. Do this if the secret was seen by someone.</td></tr></tbody></table></div><h3>Code</h3><details class="file"><summary><code>config/SecurityConfig.java</code></summary><pre tabindex="0"><code>package com.flowershop.config;
+
+import com.flowershop.common.ApiException;
+import com.flowershop.login.service.JwtService;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.authority.AuthorityUtils;
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
+import org.springframework.security.oauth2.server.resource.web.BearerTokenResolver;
+import org.springframework.security.oauth2.server.resource.web.DefaultBearerTokenResolver;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.web.servlet.HandlerExceptionResolver;
+import org.springframework.web.util.WebUtils;
+
+/** Decides who can open which URL. */
+@Configuration
+public class SecurityConfig {
+
+    @Bean
+    SecurityFilterChain security(HttpSecurity http,
+                                 @Value("${springdoc.api-docs.enabled}") boolean showApiDocs,
+                                 @Qualifier("handlerExceptionResolver") HandlerExceptionResolver errors) throws Exception {
+        http
+            .sessionManagement(s -&gt; s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .csrf(csrf -&gt; csrf.disable())     // safe here because the cookie is SameSite=Strict
+            .authorizeHttpRequests(auth -&gt; {
+                auth.requestMatchers("/api/store/**").permitAll();
+                auth.requestMatchers(HttpMethod.GET, "/images/**").permitAll();
+                auth.requestMatchers("/error").permitAll();
+                auth.requestMatchers(HttpMethod.POST, "/api/admin/login", "/api/admin/logout").permitAll();
+                // Everyone who is logged in
+                auth.requestMatchers("/api/admin/me/**").hasAnyRole("ADMIN", "STAFF");
+                // STAFF: orders and stock. Products, categories and customers are only for reading
+                auth.requestMatchers(HttpMethod.GET, "/api/admin/orders/**", "/api/admin/products/**",
+                        "/api/admin/categories", "/api/admin/customers/**").hasAnyRole("ADMIN", "STAFF");
+                auth.requestMatchers(HttpMethod.PATCH, "/api/admin/orders/*/status").hasAnyRole("ADMIN", "STAFF");
+                auth.requestMatchers(HttpMethod.POST, "/api/admin/orders/*/complete", "/api/admin/orders/*/cancel")
+                        .hasAnyRole("ADMIN", "STAFF");
+                auth.requestMatchers("/api/admin/variants/**").hasAnyRole("ADMIN", "STAFF");
+                // Everything else: refunds, dashboard, products, settings and staff accounts
+                auth.requestMatchers("/api/admin/**").hasRole("ADMIN");
+                if (showApiDocs) {
+                    auth.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll();
+                }
+                auth.anyRequest().denyAll();
+            })
+            .oauth2ResourceServer(server -&gt; server
+                .bearerTokenResolver(tokenFromHeaderOrCookie())
+                .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
+                .jwt(jwt -&gt; jwt.jwtAuthenticationConverter(token -&gt;
+                    new JwtAuthenticationToken(token, AuthorityUtils.createAuthorityList("ROLE_" + token.getClaimAsString("role"))))))
+            .exceptionHandling(e -&gt; e
+                .accessDeniedHandler((req, res, denied) -&gt; errors.resolveException(req, res, null,
+                        new ApiException(HttpStatus.FORBIDDEN, "FORBIDDEN", "អ្នកមិនមានសិទ្ធិធ្វើសកម្មភាពនេះទេ")))
+                .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)));
+        return http.build();
+    }
+
+    /** Reads the JWT from "Authorization: Bearer ...", or from the cookie. Only admin requests need it. */
+    private BearerTokenResolver tokenFromHeaderOrCookie() {
+        var header = new DefaultBearerTokenResolver();
+        return request -&gt; {
+            String path = request.getRequestURI();
+            if (!path.startsWith("/api/admin/")
+                    || path.equals("/api/admin/login") || path.equals("/api/admin/logout")) return null;
+            String token = header.resolve(request);
+            if (token != null) return token;
+            var cookie = WebUtils.getCookie(request, JwtService.COOKIE);
+            return cookie == null || cookie.getValue().isBlank() ? null : cookie.getValue();
+        };
+    }
+
+    @Bean
+    AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+        return config.getAuthenticationManager();
+    }
+
+    @Bean
+    PasswordEncoder passwordEncoder() {
+        return PasswordEncoderFactories.createDelegatingPasswordEncoder();
+    }
+}</code></pre></details><details class="file"><summary><code>login/config/JwtConfig.java</code></summary><pre tabindex="0"><code>package com.flowershop.login.config;
+
+import com.flowershop.login.service.JwtService;
+import com.flowershop.staff.repository.AdminUserRepository;
+import com.nimbusds.jose.jwk.source.ImmutableSecret;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.*;
+import org.springframework.security.oauth2.core.*;
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.oauth2.jwt.*;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.SecretKeySpec;
+import java.util.Base64;
+
+@Configuration
+public class JwtConfig {
+    private final SecretKey key;
+
+    JwtConfig(@Value("${app.jwt.secret}") String secret) {
+        byte[] bytes = Base64.getDecoder().decode(secret);
+        if (bytes.length &lt; 32) throw new IllegalStateException("JWT_SECRET needs at least 32 random bytes");
+        this.key = new SecretKeySpec(bytes, "HmacSHA256");
+    }
+
+    @Bean
+    JwtEncoder jwtEncoder() {
+        return new NimbusJwtEncoder(new ImmutableSecret&lt;&gt;(key));
+    }
+
+    /** Checks the signature, the end time, the issuer and that the account is active with the same token version. */
+    @Bean
+    JwtDecoder jwtDecoder(AdminUserRepository admins) {
+        var decoder = NimbusJwtDecoder.withSecretKey(key).macAlgorithm(MacAlgorithm.HS256).build();
+        OAuth2TokenValidator&lt;Jwt&gt; notCancelled = jwt -&gt; {
+            Number version = jwt.getClaim("version");
+            String id = jwt.getSubject();
+            boolean valid = version != null &amp;&amp; id != null &amp;&amp; id.matches("[0-9]{1,18}")
+                    &amp;&amp; admins.findById(Long.valueOf(id))
+                    .filter(a -&gt; a.isActive() &amp;&amp; a.getTokenVersion() == version.intValue()).isPresent();
+            return valid ? OAuth2TokenValidatorResult.success()
+                         : OAuth2TokenValidatorResult.failure(new OAuth2Error("invalid_token"));
+        };
+        decoder.setJwtValidator(new DelegatingOAuth2TokenValidator&lt;&gt;(
+                JwtValidators.createDefaultWithIssuer(JwtService.ISSUER), notCancelled));
+        return decoder;
+    }
+}</code></pre></details><details class="file"><summary><code>login/service/JwtService.java</code></summary><pre tabindex="0"><code>package com.flowershop.login.service;
+
+import com.flowershop.login.dto.LoginResponse;
+import com.flowershop.staff.entity.AdminUser;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ResponseCookie;
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.oauth2.jwt.*;
+import org.springframework.stereotype.Service;
+import java.time.*;
+
+@Service
+public class JwtService {
+    public static final String COOKIE = "admin_token";
+    public static final String ISSUER = "flower-shop";
+
+    private final JwtEncoder encoder;
+    private final Duration life;
+    private final boolean secureCookie;
+
+    JwtService(JwtEncoder encoder, @Value("${app.jwt.hours}") long hours,
+               @Value("${app.jwt.secure-cookie}") boolean secureCookie) {
+        this.encoder = encoder;
+        this.life = Duration.ofHours(hours);
+        this.secureCookie = secureCookie;
+    }
+
+    /** Creates a signed token for one person. */
+    public LoginResponse createToken(AdminUser admin) {
+        Instant now = Instant.now();
+        var claims = JwtClaimsSet.builder()
+                .issuer(ISSUER)
+                .subject(admin.getId().toString())
+                .issuedAt(now)
+                .expiresAt(now.plus(life))
+                .claim("version", admin.getTokenVersion())
+                .claim("role", admin.getRole().getName().name())
+                .build();
+        var header = JwsHeader.with(MacAlgorithm.HS256).build();
+        String token = encoder.encode(JwtEncoderParameters.from(header, claims)).getTokenValue();
+        return new LoginResponse(token, "Bearer", life.toSeconds(), admin.getRole().getName());
+    }
+
+    /** Keeps the same token in a cookie for the website. */
+    public ResponseCookie loginCookie(String token) {
+        return cookie(token, life);
+    }
+
+    /** An empty cookie that ends immediately. The browser deletes the token. */
+    public ResponseCookie logoutCookie() {
+        return cookie("", Duration.ZERO);
+    }
+
+    private ResponseCookie cookie(String value, Duration maxAge) {
+        return ResponseCookie.from(COOKIE, value)
+                .httpOnly(true)            // page scripts cannot read it
+                .secure(secureCookie)      // sent only over HTTPS when true
+                .sameSite("Strict")        // other websites cannot use it
+                .path("/")
+                .maxAge(maxAge)
+                .build();
+    }
+}</code></pre></details><details class="file"><summary><code>login/controller/AdminLoginController.java</code></summary><pre tabindex="0"><code>package com.flowershop.login.controller;
+
+import com.flowershop.login.dto.LoginRequest;
+import com.flowershop.login.dto.LoginResponse;
+import com.flowershop.me.service.AdminAccountService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@Tag(name = "Admin: login")
+@RestController
+@RequestMapping("/api/admin")
+public class AdminLoginController {
+    private final AdminAccountService account;
+
+    public AdminLoginController(AdminAccountService account) { this.account = account; }
+
+    @Operation(summary = "Log in", description = """
+            Returns the JWT. Send it with every admin request: "Authorization: Bearer (token)". It ends after
+            8 hours. The website gets the same token in a cookie. Code: WRONG_LOGIN.""")
+    @PostMapping("/login")
+    public ResponseEntity&lt;LoginResponse&gt; login(@Valid @RequestBody LoginRequest req) {
+        LoginResponse login = account.login(req);
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, account.loginCookie(login.token()).toString())
+                .header(HttpHeaders.CACHE_CONTROL, "no-store")
+                .body(login);
+    }
+
+    @Operation(summary = "Log out", description = "Removes the login cookie. Also delete any token you saved yourself.")
+    @PostMapping("/logout")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public ResponseEntity&lt;Void&gt; logout() {
+        return ResponseEntity.noContent()
+                .header(HttpHeaders.SET_COOKIE, account.logout().toString()).build();
+    }
+}</code></pre></details><details class="file"><summary><code>me/controller/AdminMeController.java</code></summary><pre tabindex="0"><code>package com.flowershop.me.controller;
+
+import com.flowershop.image.ImageResponse;
+import com.flowershop.me.dto.ChangePasswordRequest;
+import com.flowershop.me.dto.ChangeProfileRequest;
+import com.flowershop.me.dto.MeResponse;
+import com.flowershop.me.service.AdminAccountService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import java.security.Principal;
+
+@Tag(name = "Admin: my account")
+@RestController
+@RequestMapping("/api/admin/me")
+public class AdminMeController {
+    private final AdminAccountService account;
+
+    public AdminMeController(AdminAccountService account) { this.account = account; }
+
+    @Operation(summary = "Get my profile")
+    @GetMapping
+    public MeResponse me(Principal user) {
+        return account.me(id(user));
+    }
+
+    @Operation(summary = "Change my name and email", description = """
+            Needs the current password. A new email logs you out. Codes: WRONG_PASSWORD, EMAIL_USED.""")
+    @PutMapping
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public ResponseEntity&lt;Void&gt; changeProfile(Principal user, @Valid @RequestBody ChangeProfileRequest req) {
+        return account.changeProfile(id(user), req) ? loggedOut() : ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "Change my password", description = """
+            12 characters or more. Logs you out everywhere. Code: WRONG_PASSWORD.""")
+    @PutMapping("/password")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public ResponseEntity&lt;Void&gt; changePassword(Principal user, @Valid @RequestBody ChangePasswordRequest req) {
+        account.changePassword(id(user), req);
+        return loggedOut();
+    }
+
+    @Operation(summary = "Change my photo", description = """
+            JPG, PNG or WebP, up to 5 MB. Codes: INVALID_IMAGE, IMAGE_TOO_LARGE, FILE_TOO_LARGE.""")
+    @PostMapping(value = "/avatar", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ImageResponse changeAvatar(Principal user, @RequestParam MultipartFile file) {
+        return account.changeAvatar(id(user), file);
+    }
+
+    /** The name of a JWT user is the account id. */
+    private static long id(Principal user) {
+        return Long.parseLong(user.getName());
+    }
+
+    private ResponseEntity&lt;Void&gt; loggedOut() {
+        return ResponseEntity.noContent()
+                .header(HttpHeaders.SET_COOKIE, account.logout().toString()).build();
+    }
+}</code></pre></details><details class="file"><summary><code>me/service/AdminAccountService.java</code></summary><pre tabindex="0"><code>package com.flowershop.me.service;
+
+import com.flowershop.common.ApiException;
+import com.flowershop.image.ImageFolder;
+import com.flowershop.image.ImageResponse;
+import com.flowershop.image.ImageService;
+import com.flowershop.login.dto.LoginRequest;
+import com.flowershop.login.dto.LoginResponse;
+import com.flowershop.login.service.JwtService;
+import com.flowershop.me.dto.ChangePasswordRequest;
+import com.flowershop.me.dto.ChangeProfileRequest;
+import com.flowershop.me.dto.MeResponse;
+import com.flowershop.staff.entity.AdminUser;
+import com.flowershop.staff.repository.AdminUserRepository;
+import com.flowershop.staff.service.StaffService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseCookie;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
+import java.time.Instant;
+
+/** Login, and the account of the person who is logged in. */
+@Service
+public class AdminAccountService {
+    private final AuthenticationManager authentication;
+    private final AdminUserRepository admins;
+    private final PasswordEncoder encoder;
+    private final JwtService jwt;
+    private final ImageService images;
+
+    public AdminAccountService(AuthenticationManager authentication, AdminUserRepository admins,
+                               PasswordEncoder encoder, JwtService jwt, ImageService images) {
+        this.authentication = authentication;
+        this.admins = admins;
+        this.encoder = encoder;
+        this.jwt = jwt;
+        this.images = images;
+    }
+
+    /** Checks the email and password, and returns the JWT. */
+    @Transactional
+    public LoginResponse login(LoginRequest req) {
+        try {
+            authentication.authenticate(
+                    UsernamePasswordAuthenticationToken.unauthenticated(req.email(), req.password()));
+        } catch (AuthenticationException e) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "WRONG_LOGIN", "អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ");
+        }
+        AdminUser admin = admins.findByEmailIgnoreCase(req.email().strip()).orElseThrow();
+        admins.saveLogin(admin.getId(), Instant.now());
+        return jwt.createToken(admin);
+    }
+
+    public ResponseCookie loginCookie(String token) {
+        return jwt.loginCookie(token);
+    }
+
+    public ResponseCookie logout() {
+        return jwt.logoutCookie();
+    }
+
+    @Transactional(readOnly = true)
+    public MeResponse me(long id) {
+        AdminUser a = admins.get(id);
+        return new MeResponse(a.getFullName(), a.getEmail(), images.url(a.getAvatarPath()),
+                a.getRole().getName());
+    }
+
+    /** Returns true if the person must log in again. */
+    @Transactional
+    public boolean changeProfile(long id, ChangeProfileRequest req) {
+        AdminUser admin = admins.get(id);
+        checkPassword(admin, req.currentPassword());
+        String email = req.email().strip();
+        if (admins.existsByEmailIgnoreCaseAndIdNot(email, id)) throw StaffService.emailUsed();
+        return admin.changeProfile(req.fullName().strip(), email);
+    }
+
+    @Transactional
+    public void changePassword(long id, ChangePasswordRequest req) {
+        AdminUser admin = admins.get(id);
+        checkPassword(admin, req.currentPassword());
+        admin.changePassword(encoder.encode(req.newPassword()));     // also cancels all old tokens
+    }
+
+    @Transactional
+    public ImageResponse changeAvatar(long id, MultipartFile file) {
+        AdminUser admin = admins.get(id);
+        String oldPath = admin.getAvatarPath();
+        String newPath = images.save(file, ImageFolder.ADMIN);
+        admin.changeAvatar(newPath);
+        images.deleteAfterCommit(oldPath);
+        return new ImageResponse(images.url(newPath));
+    }
+
+    private void checkPassword(AdminUser admin, String password) {
+        if (!encoder.matches(password, admin.getPasswordHash()))
+            throw ApiException.badRequest("WRONG_PASSWORD", "ពាក្យសម្ងាត់បច្ចុប្បន្នមិនត្រឹមត្រូវ");
+    }
+}</code></pre></details><details class="file"><summary><code>staff/entity/AdminUser.java</code></summary><pre tabindex="0"><code>package com.flowershop.staff.entity;
+
+import com.flowershop.audit.Audited;
+import jakarta.persistence.*;
+import java.time.Instant;
+
+/** A person who can log in to the admin pages: the one admin, or a staff member. */
+@Entity
+@Table(name = "admin_users")
+public class AdminUser extends Audited {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @ManyToOne(optional = false)
+    private Role role;
+    private String fullName;
+    private String email;
+    private String passwordHash;
+    private String avatarPath;
+    private int tokenVersion = 1;
+    @Column(name = "is_active")
+    private boolean active = true;
+    private Instant lastLoginAt;
+
+    protected AdminUser() {}           // JPA needs an empty constructor
+
+    public AdminUser(String fullName, String email, String passwordHash, Role role) {
+        this.fullName = fullName;
+        this.email = email;
+        this.passwordHash = passwordHash;
+        this.role = role;
+    }
+
+    public void changePassword(String newHash) {
+        passwordHash = newHash;
+        tokenVersion++;                // every token made before now stops working
+    }
+
+    /** Returns true if the email changed. The person must then log in again. */
+    public boolean changeProfile(String newName, String newEmail) {
+        fullName = newName;
+        if (email.equalsIgnoreCase(newEmail)) return false;
+        email = newEmail;
+        tokenVersion++;
+        return true;
+    }
+
+    /** A stopped account is logged out now and cannot log in. */
+    public void changeActive(boolean newActive) {
+        if (active &amp;&amp; !newActive) tokenVersion++;
+        active = newActive;
+    }
+
+    public void changeAvatar(String path) {
+        avatarPath = path;
+    }
+
+    public Long getId() { return id; }
+    public Role getRole() { return role; }
+    public boolean isActive() { return active; }
+    public Instant getLastLoginAt() { return lastLoginAt; }
+    public String getFullName() { return fullName; }
+    public String getEmail() { return email; }
+    public String getPasswordHash() { return passwordHash; }
+    public String getAvatarPath() { return avatarPath; }
+    public int getTokenVersion() { return tokenVersion; }
+}</code></pre></details><details class="file"><summary><code>staff/repository/AdminUserRepository.java</code></summary><pre tabindex="0"><code>package com.flowershop.staff.repository;
+
+import com.flowershop.common.ApiException;
+import com.flowershop.staff.entity.AdminUser;
+import com.flowershop.staff.entity.RoleName;
+import org.springframework.data.jpa.repository.*;
+import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
+
+public interface AdminUserRepository extends JpaRepository&lt;AdminUser, Long&gt; {
+
+    Optional&lt;AdminUser&gt; findByEmailIgnoreCase(String email);
+
+    Optional&lt;AdminUser&gt; findFirstByRoleName(RoleName role);
+
+    List&lt;AdminUser&gt; findByRoleNameOrderById(RoleName role);
+
+    Optional&lt;AdminUser&gt; findByIdAndRoleName(long id, RoleName role);
+
+    boolean existsByEmailIgnoreCaseAndIdNot(String email, long id);
+
+    boolean existsByEmailIgnoreCase(String email);
+
+    /** A direct update, so a login does not count as a change of the account. */
+    @Modifying
+    @Query("update AdminUser u set u.lastLoginAt = :now where u.id = :id")
+    void saveLogin(long id, Instant now);
+
+    default AdminUser get(long id) {
+        return findById(id).orElseThrow(() -&gt; ApiException.notFound("គណនី"));
+    }
+}</code></pre></details><details class="file"><summary><code>login/config/AdminAccountConfig.java</code></summary><pre tabindex="0"><code>package com.flowershop.login.config;
+
+import com.flowershop.staff.entity.AdminUser;
+import com.flowershop.staff.entity.RoleName;
+import com.flowershop.staff.repository.AdminUserRepository;
+import com.flowershop.staff.repository.RoleRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.core.userdetails.*;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+@Configuration
+public class AdminAccountConfig {
+    private static final Logger log = LoggerFactory.getLogger(AdminAccountConfig.class);
+    private static final int MIN_PASSWORD = 12;
+
+    /** Spring Security uses this to find the person at login. */
+    @Bean
+    UserDetailsService adminLogin(AdminUserRepository admins) {
+        return email -&gt; admins.findByEmailIgnoreCase(email.strip())
+                .map(a -&gt; User.withUsername(a.getEmail())
+                        .password(a.getPasswordHash()).roles(a.getRole().getName().name())
+                        .disabled(!a.isActive()).build())
+                .orElseThrow(() -&gt; new UsernameNotFoundException("Not found"));
+    }
+
+    /** First start: creates the one admin. Later: resets the password, only if asked. */
+    @Bean
+    ApplicationRunner prepareAdmin(AdminUserRepository admins, RoleRepository roles, PasswordEncoder encoder,
+                                   @Value("${app.admin.email}") String email,
+                                   @Value("${app.admin.password}") String password,
+                                   @Value("${app.admin.reset-password}") String resetPassword) {
+        return args -&gt; {
+            AdminUser admin = admins.findFirstByRoleName(RoleName.ADMIN).orElse(null);
+            if (admin == null) {
+                if (email.isBlank() || password.length() &lt; MIN_PASSWORD)
+                    throw new IllegalStateException(
+                            "Set ADMIN_EMAIL and ADMIN_PASSWORD (12 characters or more) for the first start");
+                admins.save(new AdminUser("Admin", email.strip(), encoder.encode(password),
+                        roles.get(RoleName.ADMIN)));
+                log.info("The admin account was created");
+            } else if (!resetPassword.isBlank()) {
+                if (resetPassword.length() &lt; MIN_PASSWORD)
+                    throw new IllegalStateException("ADMIN_RESET_PASSWORD needs 12 characters or more");
+                admin.changePassword(encoder.encode(resetPassword));
+                admins.save(admin);
+                log.warn("The admin password was reset. Remove ADMIN_RESET_PASSWORD now");
+            }
+        };
+    }
+}</code></pre></details><p>Login attempts are limited with Redis. See section 10.</p><h3>Also included</h3><ul><li><strong>Forgotten password:</strong> set <code>ADMIN_RESET_PASSWORD</code> in <code>.env</code>, restart, then delete it.</li><li><strong>Swagger page:</strong> set <code>API_DOCS=true</code> in <code>.env</code>, then open <code>http://localhost:8080/swagger-ui.html</code>. Keep it off on a public server.</li><li><strong>Messages:</strong> every error message (<code>detail</code> and <code>fields</code>) is in Khmer. The <code>code</code> stays in English, because the website reads it.</li></ul></section>
+<section id="rules"><h2>6. Rules for every endpoint</h2><ul><li><strong>Money is in whole cents.</strong> <code>2500</code> means $25.00.</li><li><strong>Lists are in pages:</strong> <code>?page=0&amp;size=20</code>. The size cannot be more than 100.</li><li><strong>Never trust the browser.</strong> Prices and totals are always calculated again on the server.</li><li><strong>One transaction for each change.</strong> <code>@Transactional</code> saves everything together, or nothing.</li><li><strong>Image paths</strong> are stored like <code>products/8f3c2a.webp</code> and shown as <code>/images/products/8f3c2a.webp</code>.</li></ul><h3>Answer codes</h3><div class="tw"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>200, 201, 204</td><td>Success. 201 means created. 204 means success with no content.</td></tr><tr><td>400</td><td>A field is missing or wrong</td></tr><tr><td>401</td><td>The JWT is missing, ended or cancelled, or the email or password is wrong</td></tr><tr><td>403</td><td><code>FORBIDDEN</code>: the role is not allowed to do this</td></tr><tr><td>404</td><td>Not found</td></tr><tr><td>409</td><td>A shop rule refuses it, such as sold out or a wrong status change</td></tr><tr><td>413</td><td>The image is larger than 5 MB</td></tr><tr><td>429</td><td><code>TOO_MANY_REQUESTS</code>. Too many attempts, limited with Redis.</td></tr></tbody></table></div><h3>Every error has the same form</h3><p>Next.js reads <code>code</code> and shows the correct Khmer message.</p><pre tabindex="0"><code>{
+  "title": "Conflict",
+  "status": 409,
+  "detail": "Monstera (S) does not have enough stock",
+  "code": "OUT_OF_STOCK"
+}</code></pre><details class="file"><summary><code>common/ApiException.java</code></summary><pre tabindex="0"><code>package com.flowershop.common;
+
+import org.springframework.http.HttpStatus;
+
+/** A shop rule refused the request. The code tells the website which message to show. */
+public class ApiException extends RuntimeException {
+    private final HttpStatus status;
+    private final String code;
+
+    public ApiException(HttpStatus status, String code, String message) {
+        super(message);
+        this.status = status;
+        this.code = code;
+    }
+
+    public static ApiException badRequest(String code, String message) {
+        return new ApiException(HttpStatus.BAD_REQUEST, code, message);
+    }
+
+    public static ApiException notFound(String what) {
+        return new ApiException(HttpStatus.NOT_FOUND, "NOT_FOUND", "រកមិនឃើញ" + what + "ទេ");
+    }
+
+    public static ApiException conflict(String code, String message) {
+        return new ApiException(HttpStatus.CONFLICT, code, message);
+    }
+
+    public HttpStatus status() { return status; }
+    public String code() { return code; }
+}</code></pre></details><details class="file"><summary><code>common/ApiExceptionHandler.java</code></summary><pre tabindex="0"><code>package com.flowershop.common;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.*;
+import org.springframework.web.ErrorResponse;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+import org.springframework.web.util.DisconnectedClientHelper;
+import java.util.LinkedHashMap;
+
+/** Turns every error into the same JSON form, always with a "code". */
+@RestControllerAdvice
+public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
+    private static final Logger log = LoggerFactory.getLogger(ApiExceptionHandler.class);
+
+    @ExceptionHandler(ApiException.class)
+    public ProblemDetail shopRule(ApiException e) {
+        return problem(e.status(), e.code(), e.getMessage());
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ProblemDetail databaseRule(DataIntegrityViolationException e) {
+        log.warn("The database refused a change: {}", e.getMostSpecificCause().getMessage());
+        return problem(HttpStatus.CONFLICT, "CONFLICT", "ការផ្លាស់ប្តូរនេះមិនត្រូវគ្នានឹងទិន្នន័យផ្សេង");
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ProblemDetail unexpected(Exception e) {
+        // The visitor closed or refreshed the page before the answer was finished. Nothing is wrong
+        if (DisconnectedClientHelper.isClientDisconnectedException(e)) return null;
+        log.error("Unexpected error", e);       // details stay in the log, never in the answer
+        return problem(HttpStatus.INTERNAL_SERVER_ERROR, "SERVER_ERROR", "មានបញ្ហាកើតឡើង សូមព្យាយាមម្តងទៀត");
+    }
+
+    @Override
+    protected ResponseEntity&lt;Object&gt; handleMethodArgumentNotValid(
+            MethodArgumentNotValidException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        var fields = new LinkedHashMap&lt;String, String&gt;();
+        e.getFieldErrors().forEach(f -&gt; fields.putIfAbsent(f.getField(), f.getDefaultMessage()));
+        var problem = problem(status, "INVALID_INPUT", "ព័ត៌មានខ្លះមិនត្រឹមត្រូវ");
+        problem.setProperty("fields", fields);
+        return ResponseEntity.status(status).body(problem);
+    }
+
+    @Override
+    protected ResponseEntity&lt;Object&gt; handleMaxUploadSizeExceededException(
+            MaxUploadSizeExceededException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        return ResponseEntity.status(status).body(problem(status, "FILE_TOO_LARGE", "ឯកសារធំជាង 5 MB"));
+    }
+
+    /** Other Spring errors, such as broken JSON or a wrong number in the URL. */
+    @Override
+    protected ResponseEntity&lt;Object&gt; handleExceptionInternal(
+            Exception e, Object body, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        if (body == null &amp;&amp; e instanceof ErrorResponse error) body = error.getBody();
+        if (body instanceof ProblemDetail problem &amp;&amp; status.is4xxClientError()) {
+            problem.setDetail(status.value() == 404 ? "រកមិនឃើញទិន្នន័យ" : "សំណើមិនត្រឹមត្រូវ");
+            problem.setProperty("code", status.value() == 404 ? "NOT_FOUND" : "INVALID_REQUEST");
+        }
+        return super.handleExceptionInternal(e, body, headers, status, request);
+    }
+
+    private static ProblemDetail problem(HttpStatusCode status, String code, String message) {
+        var problem = ProblemDetail.forStatusAndDetail(status, message);
+        problem.setProperty("code", code);
+        return problem;
+    }
+}</code></pre></details></section>
+<section id="store"><h2>7. Customer endpoints</h2><p>No login. Select an endpoint to see its logic.</p><details class="ep"><summary><b class="m GET">GET</b><code>/api/store/shop</code><span>Shop name, logo, colors, banner, contact and delivery fee</span></summary><div><h4>Logic</h4><ol><li>Look in Redis first. If it is there, return it.</li><li>If not, read the single row in <code>shop_settings</code>, and save the answer in Redis for 60 seconds.</li><li>Return only public fields.</li></ol><h4>Returns</h4><p>The shop details.</p></div></details><details class="ep"><summary><b class="m GET">GET</b><code>/api/store/delivery-slots?date=2026-12-20</code><span>Delivery times for one day</span></summary><div><h4>Logic</h4><ol><li>Refuse a date in the past.</li><li>Read the active slots in display order.</li><li>If the date is today, remove slots that have already started, using Phnom Penh time.</li></ol><h4>Returns</h4><p>A list of slots with <code>id</code>, <code>name</code>, <code>startTime</code> and <code>endTime</code>.</p></div></details><details class="ep"><summary><b class="m GET">GET</b><code>/api/store/categories</code><span>Categories for the homepage</span></summary><div><h4>Logic</h4><ol><li>Look in Redis first.</li><li>If not there, read active categories in display order and count the products for sale in each one. Save the answer in Redis for 60 seconds.</li></ol><h4>Returns</h4><p>A list with <code>id</code>, <code>name</code>, <code>imageUrl</code> and <code>productCount</code>.</p></div></details><details class="ep"><summary><b class="m GET">GET</b><code>/api/store/products</code><span>Product list, search and filter</span></summary><div><h4>Receives</h4><p>Optional: <code>search</code>, <code>categoryId</code>, <code>sort</code> (<code>newest</code>, <code>price</code> or <code>best-selling</code>), <code>page</code>, <code>size</code>.</p><h4>Logic</h4><ol><li>Look in Redis first, using the filters and page as part of the key. Do not cache free text searches, because every search is different.</li><li>Keep only products that are visible, not deleted, in an active category, and have at least one active size.</li><li>Apply the search and category.</li><li>Find the lowest price. If sizes have different prices, set <code>priceFrom</code> to true so the card can show "from".</li><li>Best-selling counts the quantity in completed orders.</li></ol><h4>Returns</h4><p>One page of products with the small main photo, lowest price, <code>priceFrom</code> and <code>soldOut</code>.</p></div></details><details class="ep"><summary><b class="m GET">GET</b><code>/api/store/products/{id}</code><span>One product page</span></summary><div><h4>Logic</h4><ol><li>Look in Redis first.</li><li>Find the product using the same "for sale" rules.</li><li>Load its photos and active sizes in display order.</li><li>Mark a size as sold out when its stock is zero. Do not send the exact stock number.</li></ol><h4>Returns</h4><p>Name, description, care guide, photos and sizes with prices.</p><h4>Errors</h4><ul><li>404 if the product is hidden, deleted or does not exist.</li></ul></div></details><details class="ep"><summary><b class="m POST">POST</b><code>/api/store/cart/check</code><span>Check the cart before checkout</span></summary><div><h4>Receives</h4><pre tabindex="0"><code>{ "items": [ { "variantId": 1, "quantity": 2 } ] }</code></pre><h4>Logic</h4><ol><li>Always read PostgreSQL here, never the cache.</li><li>Read the current name, price and stock of every size.</li><li>Mark items that are sold out or no longer for sale.</li><li>Calculate the subtotal, delivery fee and total.</li><li>Save nothing. Stock is not held yet.</li></ol><h4>Returns</h4><pre tabindex="0"><code>{
+  "items": [ { "variantId": 1, "name": "Monstera", "size": "S",
+               "imageUrl": "/images/products/8f3c2a_small.jpg",
+               "unitPriceCents": 2500, "quantity": 2, "available": true } ],
+  "subtotalCents": 5000,
+  "deliveryFeeCents": 0,
+  "totalCents": 5000
+}</code></pre></div></details><details class="ep"><summary><b class="m POST">POST</b><code>/api/store/orders</code><span>Place an order</span></summary><div><h4>Receives</h4><pre tabindex="0"><code>{
+  "checkoutKey": "0b9d6d0e-6f0f-4a55-9d0c-2a7f5a1f3c11",
+  "name": "Dara",
+  "phone": "012 345 678",
+  "address": "Phnom Penh",
+  "deliveryDate": "2026-12-20",
+  "deliverySlotId": 1,
+  "items": [ { "variantId": 1, "quantity": 1 } ],
+  "expectedTotalCents": 2700
+}</code></pre><h4>Logic</h4><ol><li>Check the limit of 30 requests a minute for each visitor address.</li><li>Ask Redis if a size is marked as sold out. If yes, stop quickly.</li><li>If this <code>checkoutKey</code> was already used, return the first order. A double click never creates two orders.</li><li>Change the phone to one format, and check the date and slot.</li><li>Read prices from the database and calculate the total.</li><li>If the total is different from what the customer saw, stop and ask them to check it.</li><li>Take the stock. If one item is not available, undo everything.</li><li>Create or update the customer by phone number.</li><li>Save the order, items, history and stock records.</li></ol><h4>Returns</h4><pre tabindex="0"><code>{
+  "orderNumber": 1001,
+  "trackingCode": "PNxxiAJJYdn2UxEvf8GqtD2WSuS8bfb0",
+  "totalCents": 2700
+}</code></pre><h4>Errors</h4><ul><li>400 <code>INVALID_INPUT</code> or <code>INVALID_PHONE</code></li><li>409 <code>SLOT_UNAVAILABLE</code>, <code>ITEM_UNAVAILABLE</code>, <code>TOTAL_CHANGED</code> or <code>OUT_OF_STOCK</code></li><li>429 <code>TOO_MANY_REQUESTS</code></li></ul></div></details><details class="ep"><summary><b class="m GET">GET</b><code>/api/store/orders/{trackingCode}</code><span>Track an order</span></summary><div><h4>Logic</h4><ol><li>Check the limit of 60 requests a minute for each visitor address. Do not cache orders in Redis.</li><li>Find the order by its long random code, never by order number.</li><li>Return only this order. Do not show other orders of the same customer.</li></ol><h4>Returns</h4><p>Order number, status, delivery date and time, items, and the cash to pay.</p><h4>Errors</h4><ul><li>404 if the code is wrong.</li></ul></div></details><details class="ep"><summary><b class="m GET">GET</b><code>/images/{folder}/{file}</code><span>Show an image</span></summary><div><h4>Logic</h4><ol><li>Read the file from <code>backend/uploads</code>. <code>WebConfig</code> does this, so no controller is needed.</li><li>Let the browser keep it for one year. This is safe because a new image always has a new name.</li></ol><h4>Returns</h4><p>The image file. Folders cannot be listed.</p></div></details></section>
+<section id="admin"><h2>8. Admin endpoints</h2><p>All of these need a valid JWT, except login and logout. Without it, the answer is 401. If the role is not allowed, the answer is 403 <code>FORBIDDEN</code>.</p><h3>Roles</h3><div class="tw"><table><thead><tr><th>Work</th><th>ADMIN</th><th>STAFF</th></tr></thead><tbody><tr><td>See orders, move them forward, receive cash, cancel</td><td>Yes</td><td>Yes</td></tr><tr><td>Change stock and see its history</td><td>Yes</td><td>Yes</td></tr><tr><td>See products, categories and customers</td><td>Yes</td><td>Yes</td></tr><tr><td>Own name, email, password and photo</td><td>Yes</td><td>Yes</td></tr><tr><td>Refund or reopen an order</td><td>Yes</td><td>No</td></tr><tr><td>Add, change or delete products and categories</td><td>Yes</td><td>No</td></tr><tr><td>Dashboard</td><td>Yes</td><td>No</td></tr><tr><td>Shop settings and delivery times</td><td>Yes</td><td>No</td></tr><tr><td>Staff accounts</td><td>Yes</td><td>No</td></tr></tbody></table></div><p>The rules are in one place: <code>SecurityConfig</code>. Roles are in the <code>roles</code> table, and each account has one <code>role_id</code>. The database allows only one ADMIN.</p><h3>Author and dates</h3><p>Answers for products, categories, orders, delivery times, settings and staff contain <code>audit</code>:</p><pre tabindex="0"><code>"audit": {
+  "createdAt": "2026-12-17T03:10:00Z", "createdBy": "Dara",
+  "updatedAt": "2026-12-17T04:25:00Z", "updatedBy": "Sok"
+}</code></pre><ul><li>Spring fills in these fields on every save. The account comes from the JWT, never from the request.</li><li>An empty author means a customer or the system.</li><li>Each line of the order history has <code>by</code>, and each line of the stock history has <code>createdBy</code>.</li><li>Customers never receive these names. <code>/api/store/...</code> does not contain <code>audit</code>.</li></ul><details class="file"><summary><code>audit/Created.java</code></summary><pre tabindex="0"><code>package com.flowershop.audit;
+
+import com.flowershop.staff.entity.AdminUser;
+import jakarta.persistence.*;
+import org.springframework.data.annotation.CreatedBy;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import java.time.Instant;
+
+/** For rows that never change, such as history. Spring fills in both fields when the row is saved. */
+@MappedSuperclass
+@EntityListeners(AuditingEntityListener.class)
+public abstract class Created {
+    @CreatedDate
+    @Column(updatable = false)
+    private Instant createdAt;
+
+    /** Empty when a customer or the system created the row. */
+    @CreatedBy
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "created_by", updatable = false)
+    private AdminUser createdBy;
+
+    public Instant getCreatedAt() { return createdAt; }
+    public AdminUser getCreatedBy() { return createdBy; }
+}</code></pre></details><details class="file"><summary><code>audit/Audited.java</code></summary><pre tabindex="0"><code>package com.flowershop.audit;
+
+import com.flowershop.staff.entity.AdminUser;
+import jakarta.persistence.*;
+import org.springframework.data.annotation.LastModifiedBy;
+import org.springframework.data.annotation.LastModifiedDate;
+import java.time.Instant;
+
+/** For rows that can change. Spring fills in the fields on every save. */
+@MappedSuperclass
+public abstract class Audited extends Created {
+    @LastModifiedDate
+    private Instant updatedAt;
+
+    @LastModifiedBy
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "updated_by")
+    private AdminUser updatedBy;
+
+    /** Use it when only a part changed, such as a product's price or photo. */
+    public void markChanged() { updatedAt = Instant.now(); }
+
+    public Instant getUpdatedAt() { return updatedAt; }
+    public AdminUser getUpdatedBy() { return updatedBy; }
+}</code></pre></details><details class="file"><summary><code>audit/AuditConfig.java</code></summary><pre tabindex="0"><code>package com.flowershop.audit;
+
+import com.flowershop.staff.entity.AdminUser;
+import com.flowershop.staff.repository.AdminUserRepository;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.data.domain.AuditorAware;
+import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
+import java.util.Optional;
+
+@Configuration
+@EnableJpaAuditing
+public class AuditConfig {
+
+    /** The person who is logged in. Customers do not log in, so their changes have no author. */
+    @Bean
+    AuditorAware&lt;AdminUser&gt; currentUser(AdminUserRepository users) {
+        return () -&gt; SecurityContextHolder.getContext().getAuthentication() instanceof JwtAuthenticationToken login
+                ? Optional.of(users.getReferenceById(Long.valueOf(login.getName())))
+                : Optional.empty();
+    }
+}</code></pre></details><details class="file"><summary><code>audit/AuditResponse.java</code></summary><pre tabindex="0"><code>package com.flowershop.audit;
+
+import com.flowershop.staff.entity.AdminUser;
+import java.time.Instant;
+
+/** Who and when, for the admin pages only. Never send this to customers. */
+public record AuditResponse(Instant createdAt, String createdBy, Instant updatedAt, String updatedBy) {
+
+    public static AuditResponse of(Audited row) {
+        return new AuditResponse(row.getCreatedAt(), nameOf(row.getCreatedBy()),
+                row.getUpdatedAt(), nameOf(row.getUpdatedBy()));
+    }
+
+    /** Empty when there is no author. */
+    public static String nameOf(AdminUser user) {
+        return user == null ? null : user.getFullName();
+    }
+}</code></pre></details><h3>Login and profile</h3><details class="ep"><summary><b class="m POST">POST</b><code>/api/admin/login</code><span>Log in</span></summary><div><h4>Receives</h4><pre tabindex="0"><code>{ "email": "admin@example.com", "password": "..." }</code></pre><h4>Logic</h4><ol><li>Check the limit of 10 attempts in 15 minutes for each visitor address.</li><li>Compare the password with the hash.</li><li>Sign a JWT that ends after 8 hours.</li><li>Save <code>last_login_at</code>.</li></ol><h4>Returns</h4><p><code>{ "token": "eyJ...", "tokenType": "Bearer", "expiresInSeconds": 28800, "role": "ADMIN" }</code>, and the same JWT in the <code>admin_token</code> cookie.</p><h4>Errors</h4><ul><li>401 <code>WRONG_LOGIN</code>. Do not say if the email or the password is wrong.</li><li>429 after too many attempts.</li></ul></div></details><details class="ep"><summary><b class="m POST">POST</b><code>/api/admin/logout</code><span>Log out</span></summary><div><h4>Logic</h4><ol><li>Send an empty <code>admin_token</code> cookie, so the browser deletes the JWT.</li><li>This works even if the token has already ended.</li></ol><h4>Returns</h4><p>204</p></div></details><details class="ep"><summary><b class="m GET">GET</b><code>/api/admin/me</code><span>Who is logged in</span></summary><div><h4>Logic</h4><ol><li>Check the JWT, then read the account from the database.</li></ol><h4>Returns</h4><p>Name, email, photo and role. Never the password hash.</p></div></details><details class="ep"><summary><b class="m PUT">PUT</b><code>/api/admin/me</code><span>Change name or email</span></summary><div><h4>Receives</h4><pre tabindex="0"><code>{ "fullName": "Dara", "email": "admin@example.com", "currentPassword": "..." }</code></pre><h4>Logic</h4><ol><li>Check the current password.</li><li>Save the new name and email.</li><li>If the email changed, add 1 to <code>token_version</code>, so the admin logs in again.</li></ol><h4>Returns</h4><p>204</p></div></details><details class="ep"><summary><b class="m PUT">PUT</b><code>/api/admin/me/password</code><span>Change password</span></summary><div><h4>Receives</h4><pre tabindex="0"><code>{ "currentPassword": "...", "newPassword": "..." }</code></pre><h4>Logic</h4><ol><li>Check the current password.</li><li>The new password needs at least 12 characters.</li><li>Save its hash and add 1 to <code>token_version</code>. All old tokens stop.</li><li>Delete the cookie, so the admin logs in again.</li></ol><h4>Returns</h4><p>204</p><h4>Errors</h4><ul><li>400 <code>WRONG_PASSWORD</code> if the current password is wrong.</li></ul></div></details><details class="ep"><summary><b class="m POST">POST</b><code>/api/admin/me/avatar</code><span>Change profile photo</span></summary><div><h4>Receives</h4><p>An image file named <code>file</code>.</p><h4>Logic</h4><ol><li>Follow the image steps in the next section, in the folder <code>admin</code>.</li></ol><h4>Returns</h4><p>The new image URL.</p></div></details><h3>Staff (ADMIN only)</h3><details class="ep"><summary><b class="m GET">GET</b><code>/api/admin/staff</code><span>List the staff</span></summary><div><h4>Logic</h4><ol><li>Read the accounts with the role STAFF. The admin is not in this list.</li></ol><h4>Returns</h4><p>Id, name, email, role, active, last login and created date.</p></div></details><details class="ep"><summary><b class="m POST">POST</b><code>/api/admin/staff</code><span>Add a staff account</span></summary><div><h4>Receives</h4><pre tabindex="0"><code>{ "fullName": "Sok", "email": "sok@example.com", "password": "..." }</code></pre><h4>Logic</h4><ol><li>The password needs at least 12 characters.</li><li>The role is always STAFF.</li></ol><h4>Returns</h4><p>201 and the new account.</p><h4>Errors</h4><ul><li>409 <code>EMAIL_USED</code> if the email is already used.</li></ul></div></details><details class="ep"><summary><b class="m PUT">PUT</b><code>/api/admin/staff/{id}</code><span>Change or stop a staff account</span></summary><div><h4>Receives</h4><pre tabindex="0"><code>{ "fullName": "Sok", "email": "sok@example.com", "active": false }</code></pre><h4>Logic</h4><ol><li>If <code>active</code> is false, the person is logged out now and cannot log in.</li><li>Accounts are stopped, not deleted.</li></ol><h4>Returns</h4><p>The saved account.</p><h4>Errors</h4><ul><li>404 for the admin account, so it can never be stopped here.</li><li>409 <code>EMAIL_USED</code>.</li></ul></div></details><details class="ep"><summary><b class="m PUT">PUT</b><code>/api/admin/staff/{id}/password</code><span>Set a new staff password</span></summary><div><h4>Receives</h4><pre tabindex="0"><code>{ "newPassword": "..." }</code></pre><h4>Logic</h4><ol><li>Save its hash and add 1 to <code>token_version</code>. The person logs in again.</li></ol><h4>Returns</h4><p>204</p></div></details><h3>Dashboard (ADMIN only)</h3><details class="ep"><summary><b class="m GET">GET</b><code>/api/admin/dashboard</code><span>Figures for the first page</span></summary><div><h4>Logic</h4><ol><li>Orders today: created today, not cancelled.</li><li>Waiting: status is <code>pending</code>.</li><li>Monthly revenue: cash received this month, minus refunds made this month.</li><li>Low stock: active sizes at or below their low-stock level.</li><li>Also load the latest orders.</li><li>"Today" and "this month" use Phnom Penh time.</li></ol><h4>Returns</h4><pre tabindex="0"><code>{
+  "ordersToday": 8,
+  "waiting": 3,
+  "revenueThisMonthCents": 125000,
+  "lowStockCount": 4,
+  "latestOrders": [ ]
+}</code></pre></div></details><h3>Orders</h3><details class="ep"><summary><b class="m GET">GET</b><code>/api/admin/orders</code><span>Order list</span></summary><div><h4>Receives</h4><p>Optional: <code>status</code>, <code>search</code> (order number, name or phone), <code>from</code>, <code>to</code>, <code>page</code>, <code>size</code>.</p><h4>Logic</h4><ol><li>Apply the filters, newest first.</li><li>Count the orders in each status for the filter buttons.</li></ol><h4>Returns</h4><p>One page of orders and the counts.</p></div></details><details class="ep"><summary><b class="m GET">GET</b><code>/api/admin/orders/pending-count</code><span>Number on the new order badge</span></summary><div><h4>Logic</h4><ol><li>Count <code>pending</code> orders and find the newest order ID.</li><li>The admin page calls this every 30 seconds. If the newest ID is higher than before, it shows a message.</li></ol><h4>Returns</h4><pre tabindex="0"><code>{ "pending": 3, "newestOrderId": 57 }</code></pre></div></details><details class="ep"><summary><b class="m GET">GET</b><code>/api/admin/orders/{id}</code><span>Order detail</span></summary><div><h4>Logic</h4><ol><li>Load the order, items, cash information and history.</li></ol><h4>Returns</h4><p>All details of the order.</p><h4>Errors</h4><ul><li>404 if it does not exist.</li></ul></div></details><details class="ep"><summary><b class="m PATCH">PATCH</b><code>/api/admin/orders/{id}/status</code><span>Move to preparing or delivering</span></summary><div><h4>Receives</h4><pre tabindex="0"><code>{ "status": "preparing" }</code></pre><h4>Logic</h4><ol><li>Lock the order, so two changes cannot run together.</li><li>Allow only the next step: pending to preparing, or preparing to delivering.</li><li>Save the new status and a history record.</li></ol><h4>Returns</h4><p>The updated order.</p><h4>Errors</h4><ul><li>409 <code>INVALID_STATUS</code> if a step is skipped.</li></ul></div></details><details class="ep"><summary><b class="m POST">POST</b><code>/api/admin/orders/{id}/complete</code><span>Record the cash and finish</span></summary><div><h4>Receives</h4><pre tabindex="0"><code>{ "cashReceivedCents": 2700, "note": null }</code></pre><h4>Logic</h4><ol><li>Lock the order. It must be <code>delivering</code>.</li><li>If the cash is different from the total, a note is required.</li><li>Save the amount, time and note.</li><li>Change the status to <code>completed</code> and add history.</li></ol><h4>Returns</h4><p>The updated order.</p><h4>Errors</h4><ul><li>400 <code>NOTE_REQUIRED</code></li><li>409 <code>INVALID_STATUS</code></li></ul></div></details><details class="ep"><summary><b class="m POST">POST</b><code>/api/admin/orders/{id}/cancel</code><span>Cancel an order</span></summary><div><h4>Receives</h4><pre tabindex="0"><code>{ "reason": "Customer did not answer", "returnStock": true }</code></pre><h4>Logic</h4><ol><li>Lock the order. A completed or cancelled order cannot be cancelled.</li><li>A reason is required.</li><li>Before delivery, always return the stock. During delivery, return it only if <code>returnStock</code> is true.</li><li>Add a stock record and a history record.</li><li>If stock returned, remove the sold-out mark and clear the shop cache.</li></ol><h4>Returns</h4><p>The updated order.</p><h4>Errors</h4><ul><li>400 <code>REASON_REQUIRED</code></li><li>409 <code>INVALID_STATUS</code></li></ul></div></details><details class="ep"><summary><b class="m POST">POST</b><code>/api/admin/orders/{id}/refund</code><span>Record cash given back</span></summary><div><h4>Receives</h4><pre tabindex="0"><code>{ "amountCents": 2700, "reason": "Plant was damaged" }</code></pre><h4>Logic</h4><ol><li>The order must be <code>completed</code> and not refunded before.</li><li>The amount must be above zero, and not more than the cash received.</li><li>Save the amount, reason and time. The status stays <code>completed</code>.</li></ol><h4>Returns</h4><p>The updated order.</p><h4>Errors</h4><ul><li>409 if it was already refunded.</li></ul></div></details><details class="ep"><summary><b class="m POST">POST</b><code>/api/admin/orders/{id}/reopen</code><span>Correct a mistake on a finished order</span></summary><div><h4>Receives</h4><pre tabindex="0"><code>{ "reason": "Completed the wrong order" }</code></pre><h4>Logic</h4><ol><li>The order must be <code>completed</code> or <code>cancelled</code>, with no refund. A reason is required.</li><li>Return to the status before it was finished, found in <code>order_history</code>.</li><li>If it was completed, clear the cash fields.</li><li>If cancelling returned stock, take that stock again. Stop if not enough is left.</li><li>Save a history record with the reason.</li></ol><h4>Returns</h4><p>The updated order.</p><h4>Errors</h4><ul><li>409 <code>OUT_OF_STOCK</code> if the stock was sold to someone else.</li></ul></div></details><h3>Products and stock</h3><details class="ep"><summary><b class="m GET">GET</b><code>/api/admin/products</code><span>Product list</span></summary><div><h4>Receives</h4><p>Optional: <code>search</code>, <code>categoryId</code>, <code>stock</code> (<code>low</code> or <code>out</code>), <code>page</code>, <code>size</code>.</p><h4>Logic</h4><ol><li>Include hidden products, but not deleted ones.</li><li>Show the total stock and a low-stock mark.</li></ol><h4>Returns</h4><p>One page of products.</p></div></details><details class="ep"><summary><b class="m GET">GET</b><code>/api/admin/products/{id}</code><span>Product for the edit form</span></summary><div><h4>Logic</h4><ol><li>Load the product, all sizes and photos.</li></ol><h4>Returns</h4><p>All product fields with exact stock numbers.</p></div></details><details class="ep"><summary><b class="m POST">POST</b><code>/api/admin/products</code><span>Add a product</span></summary><div><h4>Receives</h4><pre tabindex="0"><code>{
+  "name": "Monstera",
+  "categoryId": 1,
+  "description": "...",
+  "unitLabel": "...",
+  "visible": false,
+  "variants": [
+    { "sizeName": "S", "priceCents": 2500, "stockQty": 10, "lowStockLevel": 3 }
+  ]
+}</code></pre><h4>Logic</h4><ol><li>Check that the category exists and there is at least one size.</li><li>Two sizes cannot have the same name.</li><li>Save the product and its sizes.</li><li>Record the first stock as a <code>restock</code> movement.</li></ol><h4>Returns</h4><p>201 with the new product. Photos are added next.</p></div></details><details class="ep"><summary><b class="m PUT">PUT</b><code>/api/admin/products/{id}</code><span>Edit a product</span></summary><div><h4>Receives</h4><p>The same fields, without <code>stockQty</code>. Existing sizes include their <code>id</code>.</p><h4>Logic</h4><ol><li>Update the product and existing sizes, and add new sizes.</li><li>A size missing from the list is switched off, not deleted, because old orders use it.</li><li>Stock is changed only by the stock endpoint, so every change has a reason.</li></ol><h4>Returns</h4><p>The updated product.</p></div></details><details class="ep"><summary><b class="m PATCH">PATCH</b><code>/api/admin/products/{id}/visibility</code><span>Show or hide</span></summary><div><h4>Receives</h4><pre tabindex="0"><code>{ "visible": true }</code></pre><h4>Logic</h4><ol><li>Save the switch. Old orders do not change.</li></ol><h4>Returns</h4><p>204</p></div></details><details class="ep"><summary><b class="m DELETE">DELETE</b><code>/api/admin/products/{id}</code><span>Delete a product</span></summary><div><h4>Logic</h4><ol><li>Set <code>deleted_at</code> and hide it. Do not erase the row, because old orders use it.</li></ol><h4>Returns</h4><p>204</p></div></details><details class="ep"><summary><b class="m POST">POST</b><code>/api/admin/variants/{id}/stock</code><span>Add or correct stock</span></summary><div><h4>Receives</h4><pre tabindex="0"><code>{ "changeQty": 20, "reason": "restock", "note": null }</code></pre><h4>Logic</h4><ol><li>The reason must be <code>restock</code> or <code>correction</code>. The change cannot be zero.</li><li>Add or subtract in one database step. Stock cannot go below zero.</li><li>Save a stock record.</li><li>Remove the sold-out mark and clear the shop cache.</li></ol><h4>Returns</h4><p>The new stock number.</p><h4>Errors</h4><ul><li>409 if stock would go below zero.</li></ul></div></details><details class="ep"><summary><b class="m GET">GET</b><code>/api/admin/variants/{id}/stock-movements</code><span>Why the stock changed</span></summary><div><h4>Logic</h4><ol><li>Read the stock records, newest first.</li></ol><h4>Returns</h4><p>One page of changes with reason, time and order number.</p></div></details><details class="ep"><summary><b class="m POST">POST</b><code>/api/admin/products/{id}/images</code><span>Add a photo</span></summary><div><h4>Receives</h4><p>An image file named <code>file</code>, and optional <code>altText</code>.</p><h4>Logic</h4><ol><li>Follow the image steps in the next section, in the folder <code>products</code>.</li><li>Put the new photo last.</li></ol><h4>Returns</h4><p>201 with the image ID and URL.</p></div></details><details class="ep"><summary><b class="m PUT">PUT</b><code>/api/admin/products/{id}/images/order</code><span>Change the photo order</span></summary><div><h4>Receives</h4><pre tabindex="0"><code>{ "imageIds": [12, 10, 11] }</code></pre><h4>Logic</h4><ol><li>All IDs must belong to this product.</li><li>Save the new order. The first is the main photo.</li></ol><h4>Returns</h4><p>204</p></div></details><details class="ep"><summary><b class="m DELETE">DELETE</b><code>/api/admin/products/{id}/images/{imageId}</code><span>Delete a photo</span></summary><div><h4>Logic</h4><ol><li>Check that the photo belongs to the product.</li><li>Delete the row first, then the file after the database has saved.</li></ol><h4>Returns</h4><p>204</p></div></details><h3>Categories</h3><details class="ep"><summary><b class="m GET">GET</b><code>/api/admin/categories</code><span>Category list</span></summary><div><h4>Logic</h4><ol><li>Read all categories with their number of products.</li></ol><h4>Returns</h4><p>A list in display order.</p></div></details><details class="ep"><summary><b class="m POST">POST</b><code>/api/admin/categories</code><span>Add a category</span></summary><div><h4>Receives</h4><pre tabindex="0"><code>{ "name": "Indoor plants", "description": "...", "active": true, "sortOrder": 1 }</code></pre><h4>Logic</h4><ol><li>The name must be new.</li><li>Save it.</li></ol><h4>Returns</h4><p>201 with the new category.</p><h4>Errors</h4><ul><li>409 if the name is already used.</li></ul></div></details><details class="ep"><summary><b class="m PUT">PUT</b><code>/api/admin/categories/{id}</code><span>Edit a category</span></summary><div><h4>Receives</h4><p>The same fields.</p><h4>Logic</h4><ol><li>Check the name again, then save.</li><li>Switching it off also hides its products in the shop.</li></ol><h4>Returns</h4><p>The updated category.</p></div></details><details class="ep"><summary><b class="m POST">POST</b><code>/api/admin/categories/{id}/image</code><span>Change the category photo</span></summary><div><h4>Receives</h4><p>An image file named <code>file</code>.</p><h4>Logic</h4><ol><li>Follow the image steps, in the folder <code>categories</code>.</li></ol><h4>Returns</h4><p>The new image URL.</p></div></details><details class="ep"><summary><b class="m DELETE">DELETE</b><code>/api/admin/categories/{id}</code><span>Delete a category</span></summary><div><h4>Logic</h4><ol><li>If any product uses it, including a deleted one, refuse.</li><li>Otherwise delete the row, then its photo.</li></ol><h4>Returns</h4><p>204</p><h4>Errors</h4><ul><li>409. Move the products, or switch the category off.</li></ul></div></details><h3>Customers</h3><details class="ep"><summary><b class="m GET">GET</b><code>/api/admin/customers</code><span>Customer list</span></summary><div><h4>Receives</h4><p>Optional: <code>search</code> (name or phone), <code>page</code>, <code>size</code>.</p><h4>Logic</h4><ol><li>Count each customer's orders.</li><li>Add up the cash received, minus refunds.</li><li>Frequent means 3 or more completed orders.</li></ol><h4>Returns</h4><p>One page of customers, with total, new and frequent counts.</p></div></details><details class="ep"><summary><b class="m GET">GET</b><code>/api/admin/customers/{id}</code><span>Customer and order history</span></summary><div><h4>Logic</h4><ol><li>Load the customer and their orders, newest first.</li></ol><h4>Returns</h4><p>Contact details and orders.</p></div></details><h3>Settings</h3><details class="ep"><summary><b class="m GET">GET</b><code>/api/admin/settings</code><span>Read the settings</span></summary><div><h4>Logic</h4><ol><li>Read the single settings row.</li></ol><h4>Returns</h4><p><code>shop</code> with all settings, and <code>audit</code>.</p></div></details><details class="ep"><summary><b class="m PUT">PUT</b><code>/api/admin/settings</code><span>Save the settings</span></summary><div><h4>Receives</h4><p>Shop name, colors, banner text, contact, hours, delivery fee, free delivery rule and social links.</p><h4>Logic</h4><ol><li>Check the color format, links and amounts.</li><li>Update the same row. Never create a second one.</li><li>Old orders keep their old delivery fee.</li></ol><h4>Returns</h4><p>The saved <code>shop</code> and <code>audit</code>.</p></div></details><details class="ep"><summary><b class="m POST">POST</b><code>/api/admin/settings/images/{type}</code><span>Change the logo or banner</span></summary><div><h4>Receives</h4><p><code>type</code> is <code>logo</code> or <code>hero</code>, with an image file named <code>file</code>.</p><h4>Logic</h4><ol><li>Follow the image steps, in the folder <code>branding</code>.</li></ol><h4>Returns</h4><p>The new image URL.</p></div></details><details class="ep"><summary><b class="m GET">GET</b><code>/api/admin/delivery-slots</code><span>All delivery times</span></summary><div><h4>Logic</h4><ol><li>Read active and inactive slots in display order.</li></ol><h4>Returns</h4><p>A list of slots.</p></div></details><details class="ep"><summary><b class="m POST">POST</b><code>/api/admin/delivery-slots</code><span>Add a delivery time</span></summary><div><h4>Receives</h4><pre tabindex="0"><code>{ "name": "Morning", "startTime": "08:00", "endTime": "11:00", "active": true }</code></pre><h4>Logic</h4><ol><li>The end must be after the start.</li><li>Save it.</li></ol><h4>Returns</h4><p>201 with the new slot.</p></div></details><details class="ep"><summary><b class="m PUT">PUT</b><code>/api/admin/delivery-slots/{id}</code><span>Edit or switch off a delivery time</span></summary><div><h4>Receives</h4><p>The same fields.</p><h4>Logic</h4><ol><li>Save the change. Old orders keep their own copy of the time.</li><li>There is no delete, because orders use the slot.</li></ol><h4>Returns</h4><p>The updated slot.</p></div></details></section>
+<section id="images"><h2>9. Image upload logic</h2><p>Every upload endpoint uses one shared <code>ImageService</code>.</p><ol><li>Check that the file is not empty and not above 5 MB.</li><li>Read the real content. Accept only JPG, PNG and WebP. Do not trust the file name.</li><li>Check the width and height before opening the full image. Refuse more than 8000 pixels on one side, so a harmful file cannot use all the memory.</li><li>Create a random name, such as <code>8f3c2a.webp</code>. Never use the name from the browser.</li><li>Save the original in the correct folder.</li><li>Make a smaller copy for fast loading, such as <code>8f3c2a_small.jpg</code>. Use PNG if the image has a transparent background. The library reads WebP but does not write it.</li><li>Save the path in PostgreSQL.</li><li>If the database fails, delete the new files. If it succeeds, delete the old ones.</li></ol><details class="file"><summary><code>image/ImageService.java</code></summary><pre tabindex="0"><code>package com.flowershop.image;
+
+import com.flowershop.common.ApiException;
+import net.coobird.thumbnailator.Thumbnails;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
+import org.springframework.web.multipart.MultipartFile;
+import javax.imageio.ImageIO;
+import javax.imageio.ImageReader;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.nio.file.*;
+import java.util.Map;
+import java.util.UUID;
+
+/** Checks, saves and deletes image files in backend/uploads. The database keeps only the path. */
+@Service
+public class ImageService {
+    private static final Logger log = LoggerFactory.getLogger(ImageService.class);
+    private static final Map&lt;String, String&gt; EXTENSIONS = Map.of("jpeg", "jpg", "png", "png", "webp", "webp");
+    private static final int MAX_SIDE = 8000;
+    private static final long MAX_PIXELS = 40_000_000;      // larger images would use too much memory
+    private static final int SMALL_SIDE = 600;
+
+    private final Path root;
+
+    public ImageService(@Value("${app.upload-dir}") String uploadDir) {
+        this.root = Path.of(uploadDir).toAbsolutePath().normalize();
+    }
+
+    /**
+     * Saves the image and a small copy, and returns the path for the database,
+     * such as "products/8f3c2a.webp". If the transaction fails, the files are deleted again.
+     */
+    public String save(MultipartFile file, ImageFolder folder) {
+        byte[] content = read(file);
+        String extension = checkImage(content);
+        String path = folder.folderName() + "/" + UUID.randomUUID().toString().replace("-", "") + "." + extension;
+        deleteAfterRollback(path);
+        try {
+            Path target = root.resolve(path);
+            Files.createDirectories(target.getParent());
+            Files.write(target, content, StandardOpenOption.CREATE_NEW);
+            saveSmallCopy(target);
+            return path;
+        } catch (ApiException e) {
+            delete(path);
+            throw e;
+        } catch (IOException | RuntimeException e) {
+            delete(path);
+            throw new IllegalStateException("The image could not be saved", e);
+        }
+    }
+
+    /** Deletes the old file, but only after the database has saved the new path. */
+    public void deleteAfterCommit(String path) {
+        if (path == null) return;
+        onTransactionEnd(path, TransactionSynchronization.STATUS_COMMITTED);
+    }
+
+    /** The address of the large image, or null. */
+    public String url(String path) {
+        return path == null ? null : "/images/" + path;
+    }
+
+    /** The address of the small copy. Without a small copy, the large image is used. */
+    public String smallUrl(String path) {
+        if (path == null) return null;
+        for (String extension : new String[]{".jpg", ".png"}) {
+            String small = smallPath(path, extension);
+            if (Files.exists(root.resolve(small))) return url(small);
+        }
+        return url(path);
+    }
+
+    private static byte[] read(MultipartFile file) {
+        if (file.isEmpty()) throw ApiException.badRequest("INVALID_IMAGE", "សូមជ្រើសរើសរូបភាព");
+        try {
+            return file.getBytes();
+        } catch (IOException e) {
+            throw new IllegalStateException("The upload could not be read", e);
+        }
+    }
+
+    /** Looks at the real content, not the file name, and returns the correct file extension. */
+    private static String checkImage(byte[] content) {
+        try (var input = ImageIO.createImageInputStream(new ByteArrayInputStream(content))) {
+            var readers = ImageIO.getImageReaders(input);
+            if (readers.hasNext()) {
+                ImageReader reader = readers.next();
+                try {
+                    String extension = EXTENSIONS.get(reader.getFormatName().toLowerCase());
+                    if (extension != null) {
+                        reader.setInput(input);
+                        checkSize(reader.getWidth(0), reader.getHeight(0));
+                        return extension;
+                    }
+                } finally {
+                    reader.dispose();
+                }
+            }
+        } catch (IOException | IndexOutOfBoundsException e) {
+            log.info("An upload was refused: {}", e.getMessage());
+        }
+        throw ApiException.badRequest("INVALID_IMAGE", "ទទួលយកតែរូបភាព JPG, PNG និង WebP ប៉ុណ្ណោះ");
+    }
+
+    private static void checkSize(int width, int height) {
+        if (width &gt; MAX_SIDE || height &gt; MAX_SIDE || (long) width * height &gt; MAX_PIXELS)
+            throw ApiException.badRequest("IMAGE_TOO_LARGE", "ទំហំរូបភាពធំពេក");
+    }
+
+    private static void saveSmallCopy(Path original) throws IOException {
+        BufferedImage image;
+        try {
+            image = Thumbnails.of(original.toFile()).scale(1).asBufferedImage();    // also turns phone photos upright
+        } catch (IOException | RuntimeException e) {
+            throw ApiException.badRequest("INVALID_IMAGE", "ឯកសាររូបភាពខូច");
+        }
+        if (image.getWidth() &gt; SMALL_SIDE || image.getHeight() &gt; SMALL_SIDE) {
+            image = Thumbnails.of(image).size(SMALL_SIDE, SMALL_SIDE).asBufferedImage();
+        }
+        boolean transparent = image.getColorModel().hasAlpha();
+        String extension = transparent ? ".png" : ".jpg";
+        Path small = original.resolveSibling(smallPath(original.getFileName().toString(), extension));
+        Thumbnails.of(image).scale(1).outputQuality(0.85)
+                .outputFormat(extension.substring(1)).toFile(small.toFile());
+    }
+
+    /** "products/8f3c2a.webp" becomes "products/8f3c2a_small.jpg". */
+    private static String smallPath(String path, String extension) {
+        return path.substring(0, path.lastIndexOf('.')) + "_small" + extension;
+    }
+
+    private void deleteAfterRollback(String path) {
+        if (TransactionSynchronizationManager.isSynchronizationActive())
+            onTransactionEnd(path, TransactionSynchronization.STATUS_ROLLED_BACK);
+    }
+
+    private void onTransactionEnd(String path, int wantedStatus) {
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCompletion(int status) {
+                if (status == wantedStatus) delete(path);
+            }
+        });
+    }
+
+    private void delete(String path) {
+        try {
+            Files.deleteIfExists(root.resolve(path));
+            Files.deleteIfExists(root.resolve(smallPath(path, ".jpg")));
+            Files.deleteIfExists(root.resolve(smallPath(path, ".png")));
+        } catch (IOException e) {
+            log.warn("The image {} could not be deleted: {}", path, e.getMessage());
+        }
+    }
+}</code></pre></details><details class="file"><summary><code>config/WebConfig.java</code></summary><pre tabindex="0"><code>package com.flowershop.config;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.CacheControl;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import java.nio.file.Path;
+import java.time.Duration;
+
+/** Shows the files in backend/uploads at /images/... */
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+    private final String uploadDir;
+
+    public WebConfig(@Value("${app.upload-dir}") String uploadDir) {
+        // toUri() gives a correct address on Windows and Linux. The "/" at the end is required
+        String uri = Path.of(uploadDir).toAbsolutePath().normalize().toUri().toString();
+        this.uploadDir = uri.endsWith("/") ? uri : uri + "/";
+    }
+
+    @Override
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        registry.addResourceHandler("/images/**")
+                .addResourceLocations(uploadDir)
+                .setCacheControl(CacheControl.maxAge(Duration.ofDays(365)).cachePublic());
+    }
+}</code></pre></details><p><strong>About copying photos into the folder by hand:</strong> the file will open at its <code>/images/...</code> address, but it will not appear on a product until its path is also saved in <code>product_images</code>. Uploading from the admin page does both. For many existing photos, make a one-time import.</p></section>
+<section id="redis"><h2>10. Redis</h2><p>Redis keeps small pieces of data in memory, so it answers very quickly. <strong>PostgreSQL is still the only database.</strong> Everything in Redis is temporary and can be deleted at any time.</p><h3>Three jobs</h3><div class="tw"><table><thead><tr><th>Job</th><th>What it does</th><th>Kept for</th></tr></thead><tbody><tr><td><strong>Cache</strong></td><td>Keeps shop details, categories and products, so PostgreSQL is not asked every time</td><td>60 seconds</td></tr><tr><td><strong>Sold-out marks</strong></td><td>Refuses a sold-out size before a PostgreSQL transaction starts. This helps when many people order the same plant.</td><td>30 seconds</td></tr><tr><td><strong>Request limits</strong></td><td>Counts requests from each visitor address, to stop password guessing and spam</td><td>1 or 15 minutes</td></tr></tbody></table></div><h3>How an order uses Redis</h3><figure class="flow" style="--n:4" role="img" aria-label="An order passes the limit check, then the sold-out check in Redis, then PostgreSQL takes the stock and saves the order">
+ <div><b>1. Limit</b><span>Redis: too many requests? Answer 429</span></div><div><b>2. Sold out?</b><span>Redis: marked? Answer 409</span></div><div><b>3. Take stock</b><span>PostgreSQL decides, always</span></div><div><b>4. Save</b><span>PostgreSQL keeps the order</span></div></figure><p>When PostgreSQL finds that a size has no stock left, it marks that size in Redis. The next customers get a fast answer. If a mark is wrong, it ends by itself after 30 seconds.</p><h3>What must never be only in Redis</h3><ul><li>Orders, cash records, customers and the real stock number. If Redis restarts, these would be lost.</li><li>Passwords and login tokens.</li></ul><h3>Start Redis on your computer</h3><p>Your computer already runs Redis 3.0.504 on port 6379. That version is very old and no longer gets security updates. Docker is also installed, so start a new Redis on port 6380 and leave the old one alone:</p><pre tabindex="0"><code>docker run -d --name flower-redis -p 127.0.0.1:6380:6379 redis:8-alpine redis-server --save "" --maxmemory 128mb --maxmemory-policy volatile-ttl</code></pre><ul><li><code>127.0.0.1</code> means only your own computer can connect. Never open Redis to the internet.</li><li><code>--save ""</code> means nothing is written to disk, because the data is temporary.</li><li>When the website goes online, also set a password in <code>REDIS_PASSWORD</code>.</li></ul><h3>When to clear the cache</h3><p>Do this in the service, inside the same <code>@Transactional</code> method. The code waits until PostgreSQL has saved the change.</p><div class="tw"><table><thead><tr><th>Admin change</th><th>Call</th></tr></thead><tbody><tr><td>Shop settings, category, product or photo</td><td><code>cache.clear()</code></td></tr><tr><td>Restock, correction, or an order cancelled with stock returned</td><td><code>StockService</code> does both: <code>soldOut.remove(variantId)</code> and <code>cache.clear()</code></td></tr></tbody></table></div><p>Next.js also keeps pages for a short time. A product that sells out can still look available for about two minutes. This is safe, because checkout always uses the real stock.</p><h3>Limits</h3><div class="tw"><table><thead><tr><th>Request</th><th>Limit for each visitor address</th></tr></thead><tbody><tr><td>Login</td><td>10 attempts in 15 minutes</td></tr><tr><td>Checkout</td><td>30 in 1 minute</td></tr><tr><td>Tracking</td><td>60 in 1 minute</td></tr></tbody></table></div><ul><li>Many phone customers can share one address, so do not make the checkout limit too low.</li><li>The limit does not lock the admin account. A stranger cannot lock out the admin from another address.</li><li>Only Next.js should be able to reach port 8080. Otherwise, a visitor could send a false address. When Next.js is connected, check that each visitor has a different address in the Redis keys.</li></ul><h3>If Redis stops</h3><p>The shop continues to work with PostgreSQL only. Pages are a little slower, and the limits are off until Redis returns. Watch the log for the Redis warnings.</p><h3>Code</h3><details class="file"><summary><code>redis/ShopCache.java</code></summary><pre tabindex="0"><code>package com.flowershop.redis;
+
+import org.slf4j.*;
+import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.support.*;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.json.JsonMapper;
+import java.time.Duration;
+import java.util.function.Supplier;
+
+/** Keeps public shop data in Redis for a short time, so PostgreSQL has less work. */
+@Component
+public class ShopCache {
+    private static final Logger log = LoggerFactory.getLogger(ShopCache.class);
+    private static final String VERSION = "shop:version";
+    private static final Duration LIFE = Duration.ofSeconds(60);
+
+    private final StringRedisTemplate redis;
+    private final JsonMapper json;
+
+    ShopCache(StringRedisTemplate redis, JsonMapper json) {
+        this.redis = redis;
+        this.json = json;
+    }
+
+    /** Returns the saved answer, or loads it from PostgreSQL and saves it. */
+    public &lt;T&gt; T get(String name, TypeReference&lt;T&gt; type, Supplier&lt;T&gt; loadFromDatabase) {
+        String key = null;
+        try {
+            key = "shop:" + redis.opsForValue().get(VERSION) + ":" + name;
+            String saved = redis.opsForValue().get(key);
+            if (saved != null) return json.readValue(saved, type);
+        } catch (RuntimeException e) {
+            log.warn("Redis read failed, using PostgreSQL: {}", e.getMessage());
+            key = null;
+        }
+        T data = loadFromDatabase.get();
+        if (key != null) {
+            try {
+                redis.opsForValue().set(key, json.writeValueAsString(data), LIFE);
+            } catch (RuntimeException e) {
+                log.warn("Redis write failed: {}", e.getMessage());
+            }
+        }
+        return data;
+    }
+
+    /** Call this in every admin change. New requests then use a new version of the keys. */
+    public void clear() {
+        afterCommit(() -&gt; redis.opsForValue().increment(VERSION));
+    }
+
+    /** Waits until PostgreSQL has saved the change. A Redis problem never breaks the request. */
+    static void afterCommit(Runnable work) {
+        Runnable safe = () -&gt; {
+            try {
+                work.run();
+            } catch (RuntimeException e) {
+                log.warn("Redis update failed: {}", e.getMessage());
+            }
+        };
+        if (!TransactionSynchronizationManager.isSynchronizationActive()) {
+            safe.run();
+            return;
+        }
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override public void afterCommit() { safe.run(); }
+        });
+    }
+}</code></pre></details><details class="file"><summary><code>redis/SoldOutMarks.java</code></summary><pre tabindex="0"><code>package com.flowershop.redis;
+
+import org.slf4j.*;
+import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.stereotype.Component;
+import java.time.Duration;
+import java.util.*;
+
+/** Remembers which sizes are sold out, so checkout can refuse them without a transaction. */
+@Component
+public class SoldOutMarks {
+    private static final Logger log = LoggerFactory.getLogger(SoldOutMarks.class);
+    private static final Duration LIFE = Duration.ofSeconds(30);   // a wrong mark ends by itself
+
+    private final StringRedisTemplate redis;
+
+    SoldOutMarks(StringRedisTemplate redis) { this.redis = redis; }
+
+    public boolean anySoldOut(Collection&lt;Long&gt; variantIds) {
+        try {
+            var marks = redis.opsForValue().multiGet(variantIds.stream().map(SoldOutMarks::key).toList());
+            return marks != null &amp;&amp; marks.stream().anyMatch(Objects::nonNull);
+        } catch (RuntimeException e) {
+            log.warn("Redis is not available, PostgreSQL will check the stock: {}", e.getMessage());
+            return false;
+        }
+    }
+
+    public void mark(long variantId) {
+        try {
+            redis.opsForValue().set(key(variantId), "1", LIFE);
+        } catch (RuntimeException e) {
+            log.warn("Redis write failed: {}", e.getMessage());
+        }
+    }
+
+    /** Call this when stock comes back: cancelled order, restock or correction. */
+    public void remove(long variantId) {
+        ShopCache.afterCommit(() -&gt; redis.delete(key(variantId)));
+    }
+
+    private static String key(long variantId) { return "soldout:" + variantId; }
+}</code></pre></details><details class="file"><summary><code>redis/RateLimiter.java</code></summary><pre tabindex="0"><code>package com.flowershop.redis;
+
+import org.slf4j.*;
+import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.data.redis.core.script.*;
+import org.springframework.stereotype.Component;
+import java.time.Duration;
+import java.util.List;
+
+/** Counts requests. All Spring Boot servers share the same count. */
+@Component
+public class RateLimiter {
+    private static final Logger log = LoggerFactory.getLogger(RateLimiter.class);
+
+    // Adds 1 and sets the end time in one step
+    private static final RedisScript&lt;Long&gt; COUNT = new DefaultRedisScript&lt;&gt;("""
+            local n = redis.call('INCR', KEYS[1])
+            if n == 1 then redis.call('PEXPIRE', KEYS[1], ARGV[1]) end
+            return n
+            """, Long.class);
+
+    private final StringRedisTemplate redis;
+
+    RateLimiter(StringRedisTemplate redis) { this.redis = redis; }
+
+    public boolean allow(String name, int max, Duration time) {
+        try {
+            Long count = redis.execute(COUNT, List.of("limit:" + name), String.valueOf(time.toMillis()));
+            return count == null || count &lt;= max;
+        } catch (RuntimeException e) {
+            log.warn("Redis is not available, the limit is off: {}", e.getMessage());
+            return true;
+        }
+    }
+}</code></pre></details><details class="file"><summary><code>redis/RateLimitConfig.java</code></summary><pre tabindex="0"><code>package com.flowershop.redis;
+
+import com.flowershop.common.ApiException;
+import jakarta.servlet.http.*;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.servlet.HandlerInterceptor;
+import org.springframework.web.servlet.config.annotation.*;
+import java.time.Duration;
+
+@Configuration
+public class RateLimitConfig implements WebMvcConfigurer {
+    private final RateLimiter limiter;
+
+    RateLimitConfig(RateLimiter limiter) { this.limiter = limiter; }
+
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(limit("login", 10, Duration.ofMinutes(15))).addPathPatterns("/api/admin/login");
+        registry.addInterceptor(limit("checkout", 30, Duration.ofMinutes(1))).addPathPatterns("/api/store/orders");
+        registry.addInterceptor(limit("tracking", 60, Duration.ofMinutes(1))).addPathPatterns("/api/store/orders/*");
+    }
+
+    private HandlerInterceptor limit(String name, int max, Duration time) {
+        return new HandlerInterceptor() {
+            @Override
+            public boolean preHandle(HttpServletRequest req, HttpServletResponse res, Object handler) {
+                if (limiter.allow(name + ":" + visitorAddress(req), max, time)) return true;
+                throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "TOO_MANY_REQUESTS",
+                        "អ្នកបានព្យាយាមច្រើនដងពេក សូមរង់ចាំ ហើយព្យាយាមម្តងទៀត");
+            }
+        };
+    }
+
+    /** Next.js adds the visitor address at the end of this header. */
+    private static String visitorAddress(HttpServletRequest req) {
+        String forwarded = req.getHeader("X-Forwarded-For");
+        if (forwarded == null || forwarded.isBlank()) return req.getRemoteAddr();
+        return forwarded.substring(forwarded.lastIndexOf(',') + 1).trim();
+    }
+}</code></pre></details><details class="file"><summary><code>catalog/service/StoreProductService.java</code></summary><pre tabindex="0"><code>package com.flowershop.catalog.service;
+
+import com.flowershop.catalog.dto.ProductCardResponse;
+import com.flowershop.catalog.dto.ProductPageResponse;
+import com.flowershop.common.ApiException;
+import com.flowershop.common.PageQuery;
+import com.flowershop.common.PageResponse;
+import com.flowershop.common.Texts;
+import com.flowershop.image.ImageService;
+import com.flowershop.product.dto.ProductSort;
+import com.flowershop.product.entity.Product;
+import com.flowershop.product.repository.ProductRepository;
+import com.flowershop.product.repository.ProductSearch;
+import com.flowershop.redis.ShopCache;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.support.TransactionTemplate;
+import tools.jackson.core.type.TypeReference;
+
+/** Products for customers. */
+@Service
+public class StoreProductService {
+    private final ProductSearch search;
+    private final ProductRepository products;
+    private final ImageService images;
+    private final ShopCache cache;
+    private final TransactionTemplate transaction;
+
+    public StoreProductService(ProductSearch search, ProductRepository products, ImageService images,
+                               ShopCache cache, TransactionTemplate transaction) {
+        this.search = search;
+        this.products = products;
+        this.images = images;
+        this.cache = cache;
+        this.transaction = transaction;
+    }
+
+    public PageResponse&lt;ProductCardResponse&gt; find(String text, Long categoryId, ProductSort sort, PageQuery page) {
+        String words = Texts.clean(text);
+        if (words != null) return load(words, categoryId, sort, page);      // every search is different, so no cache
+        String key = "products:%s:%s:%d:%d".formatted(categoryId, sort, page.page(), page.size());
+        return cache.get(key, new TypeReference&lt;&gt;() {}, () -&gt; load(null, categoryId, sort, page));
+    }
+
+    public ProductPageResponse findOne(long id) {
+        // The transaction starts only when Redis does not have the answer
+        return cache.get("product:" + id, new TypeReference&lt;&gt;() {}, () -&gt; transaction.execute(t -&gt; loadOne(id)));
+    }
+
+    private PageResponse&lt;ProductCardResponse&gt; load(String words, Long categoryId, ProductSort sort, PageQuery page) {
+        var result = search.forShop(words, categoryId, sort, page);
+        var cards = result.rows().stream()
+                .map(r -&gt; new ProductCardResponse(r.id(), r.name(), r.unitLabel(), images.smallUrl(r.imagePath()),
+                        r.minPrice(), r.minPrice() != r.maxPrice(), r.stock() == 0))
+                .toList();
+        return PageResponse.of(cards, page, result.total());
+    }
+
+    private ProductPageResponse loadOne(long id) {
+        Product p = products.findById(id).filter(Product::isOnSale)
+                .filter(x -&gt; !x.activeVariants().isEmpty())
+                .orElseThrow(() -&gt; ApiException.notFound("ផលិតផល"));
+        var photos = p.getImages().stream()
+                .map(i -&gt; new ProductPageResponse.Photo(images.url(i.getImagePath()),
+                        images.smallUrl(i.getImagePath()), i.getAltText()))
+                .toList();
+        var sizes = p.activeVariants().stream()
+                .map(v -&gt; new ProductPageResponse.ShopSize(v.getId(), v.getSizeName(),
+                        v.getPriceCents(), v.getStockQty() == 0))
+                .toList();
+        return new ProductPageResponse(p.getId(), p.getCategory().getId(), p.getCategory().getName(),
+                p.getName(), p.getDescription(), p.getUnitLabel(),
+                p.getCareLight(), p.getCareWater(), p.getCarePlacement(), photos, sizes);
+    }
+}</code></pre></details><details class="file"><summary><code>category/service/CategoryService.java</code></summary><pre tabindex="0"><code>package com.flowershop.category.service;
+
+import com.flowershop.audit.AuditResponse;
+import com.flowershop.catalog.dto.StoreCategoryResponse;
+import com.flowershop.category.dto.CategoryRequest;
+import com.flowershop.category.dto.CategoryResponse;
+import com.flowershop.category.entity.Category;
+import com.flowershop.category.repository.CategoryRepository;
+import com.flowershop.common.ApiException;
+import com.flowershop.image.ImageFolder;
+import com.flowershop.image.ImageResponse;
+import com.flowershop.image.ImageService;
+import com.flowershop.product.repository.ProductRepository;
+import com.flowershop.redis.ShopCache;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
+import tools.jackson.core.type.TypeReference;
+import java.util.List;
+
+@Service
+public class CategoryService {
+    private final CategoryRepository categories;
+    private final ProductRepository products;
+    private final ImageService images;
+    private final ShopCache cache;
+
+    public CategoryService(CategoryRepository categories, ProductRepository products,
+                           ImageService images, ShopCache cache) {
+        this.categories = categories;
+        this.products = products;
+        this.images = images;
+        this.cache = cache;
+    }
+
+    /** For customers, from Redis when possible. */
+    public List&lt;StoreCategoryResponse&gt; findForShop() {
+        return cache.get("categories", new TypeReference&lt;&gt;() {}, () -&gt;
+                categories.findForShop().stream()
+                        .map(c -&gt; new StoreCategoryResponse(c.category().getId(), c.category().getName(),
+                                images.smallUrl(c.category().getImagePath()), c.productCount()))
+                        .toList());
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;CategoryResponse&gt; findForAdmin() {
+        return categories.findForAdmin().stream()
+                .map(c -&gt; toResponse(c.category(), c.productCount())).toList();
+    }
+
+    @Transactional
+    public CategoryResponse add(CategoryRequest req) {
+        if (categories.existsByNameIgnoreCase(req.name().strip())) throw nameUsed();
+        var category = new Category();
+        category.update(req);
+        categories.save(category);
+        cache.clear();
+        return toResponse(category, 0);
+    }
+
+    @Transactional
+    public CategoryResponse update(long id, CategoryRequest req) {
+        Category category = find(id);
+        if (categories.existsByNameIgnoreCaseAndIdNot(req.name().strip(), id)) throw nameUsed();
+        category.update(req);
+        categories.flush();     // sets the change date and author
+        cache.clear();
+        return toResponse(category, products.countByCategoryIdAndDeletedAtIsNull(id));
+    }
+
+    @Transactional
+    public ImageResponse changeImage(long id, MultipartFile file) {
+        Category category = find(id);
+        String oldPath = category.getImagePath();
+        String newPath = images.save(file, ImageFolder.CATEGORIES);
+        category.changeImage(newPath);
+        images.deleteAfterCommit(oldPath);
+        cache.clear();
+        return new ImageResponse(images.url(newPath));
+    }
+
+    @Transactional
+    public void delete(long id) {
+        Category category = find(id);
+        if (products.existsByCategoryId(id))       // also counts deleted products, because the rows still exist
+            throw ApiException.conflict("CATEGORY_IN_USE", "សូមប្តូរផលិតផលទៅប្រភេទផ្សេងជាមុនសិន ឬបិទប្រភេទនេះ");
+        categories.delete(category);
+        images.deleteAfterCommit(category.getImagePath());
+        cache.clear();
+    }
+
+    private Category find(long id) {
+        return categories.findById(id).orElseThrow(() -&gt; ApiException.notFound("ប្រភេទ"));
+    }
+
+    private CategoryResponse toResponse(Category c, long productCount) {
+        return new CategoryResponse(c.getId(), c.getName(), c.getDescription(),
+                images.url(c.getImagePath()), c.isActive(), c.getSortOrder(), productCount, AuditResponse.of(c));
+    }
+
+    private static ApiException nameUsed() {
+        return ApiException.conflict("NAME_USED", "ឈ្មោះប្រភេទនេះមានរួចហើយ");
+    }
+}</code></pre></details><p><code>findForShop</code> in <code>CategoryService</code> is the simplest example of using the cache.</p><h3>What Redis does not do</h3><p>Redis makes reading fast and stops sold-out requests early. It does not make saving real orders faster, because PostgreSQL still saves each one. For example, 1,000,000 clicks for 500 plants becomes much easier. 1,000,000 real orders in one minute would still need a queue and many more servers. Always measure with a load test.</p></section>
+<section id="code"><h2>11. Main code: checkout and orders</h2><p>These are the most important rules in the shop. Read them in this order.</p><h3>Placing an order</h3><details class="file"><summary><code>checkout/dto/PlaceOrderRequest.java</code></summary><pre tabindex="0"><code>package com.flowershop.checkout.dto;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
+import java.time.LocalDate;
+import java.util.*;
+
+public record PlaceOrderRequest(
+        @NotNull UUID checkoutKey,
+        @NotBlank @Size(max = 100) String name,
+        @NotBlank @Size(max = 30) String phone,
+        @NotBlank @Size(max = 500) String address,
+        @NotNull LocalDate deliveryDate,
+        @NotNull Long deliverySlotId,
+        @NotEmpty @Size(max = 50) List&lt;@Valid @NotNull CartItemRequest&gt; items,
+        @NotNull Integer expectedTotalCents) {}</code></pre></details><details class="file"><summary><code>checkout/controller/StoreOrderController.java</code></summary><pre tabindex="0"><code>package com.flowershop.checkout.controller;
+
+import com.flowershop.checkout.dto.CartRequest;
+import com.flowershop.checkout.dto.CartResponse;
+import com.flowershop.checkout.dto.OrderPlacedResponse;
+import com.flowershop.checkout.dto.PlaceOrderRequest;
+import com.flowershop.checkout.dto.TrackingResponse;
+import com.flowershop.checkout.service.CartService;
+import com.flowershop.checkout.service.StoreOrderService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import org.springframework.http.*;
+import org.springframework.web.bind.annotation.*;
+
+@Tag(name = "Shop: cart and orders")
+@RestController
+@RequestMapping("/api/store")
+public class StoreOrderController {
+    private final CartService cart;
+    private final StoreOrderService orders;
+
+    public StoreOrderController(CartService cart, StoreOrderService orders) {
+        this.cart = cart;
+        this.orders = orders;
+    }
+
+    @Operation(summary = "Check a cart", description = """
+            Gives the current prices and total. Nothing is saved, and no stock is held.""")
+    @PostMapping("/cart/check")
+    public CartResponse checkCart(@Valid @RequestBody CartRequest req) {
+        return cart.check(req);
+    }
+
+    @Operation(summary = "Place an order", description = """
+            Create one checkoutKey (a UUID) for each checkout, and send the same key again after a network
+            problem. This way an order is never saved twice. expectedTotalCents is the total the customer
+            saw. Codes: OUT_OF_STOCK, TOTAL_CHANGED, ITEM_UNAVAILABLE, SLOT_UNAVAILABLE, DATE_IN_PAST,
+            INVALID_PHONE, ORDER_TOO_LARGE.""")
+    @PostMapping("/orders")
+    @ResponseStatus(HttpStatus.CREATED)
+    public OrderPlacedResponse place(@Valid @RequestBody PlaceOrderRequest req) {
+        return orders.place(req);
+    }
+
+    @Operation(summary = "Track an order", description = "Uses the tracking code from the placed order.")
+    @GetMapping("/orders/{trackingCode}")
+    public TrackingResponse track(@PathVariable String trackingCode) {
+        return orders.track(trackingCode);
+    }
+}</code></pre></details><details class="file"><summary><code>checkout/service/StoreOrderService.java</code></summary><pre tabindex="0"><code>package com.flowershop.checkout.service;
+
+import com.flowershop.checkout.dto.CartItemRequest;
+import com.flowershop.checkout.dto.OrderPlacedResponse;
+import com.flowershop.checkout.dto.PlaceOrderRequest;
+import com.flowershop.checkout.dto.TrackingResponse;
+import com.flowershop.common.ApiException;
+import com.flowershop.order.repository.OrderRepository;
+import com.flowershop.redis.SoldOutMarks;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/** Orders for customers: a fast check before checkout, and tracking. */
+@Service
+public class StoreOrderService {
+    private final CheckoutService checkout;
+    private final OrderRepository orders;
+    private final SoldOutMarks soldOut;
+
+    public StoreOrderService(CheckoutService checkout, OrderRepository orders, SoldOutMarks soldOut) {
+        this.checkout = checkout;
+        this.orders = orders;
+        this.soldOut = soldOut;
+    }
+
+    /** Not transactional: after a failed checkout, the first order is read in a new transaction. */
+    public OrderPlacedResponse place(PlaceOrderRequest req) {
+        try {
+            // Fast answer from Redis, before a PostgreSQL transaction starts
+            if (soldOut.anySoldOut(req.items().stream().map(CartItemRequest::variantId).toList()))
+                throw ApiException.conflict("OUT_OF_STOCK", "មានទំនិញមួយអស់ស្តុកហើយ");
+            return checkout.placeOrder(req);
+        } catch (DataIntegrityViolationException | ApiException e) {
+            // Two clicks at the same moment: if the first one worked, return that order
+            return orders.findByCheckoutKey(req.checkoutKey()).map(OrderPlacedResponse::of).orElseThrow(() -&gt; e);
+        }
+    }
+
+    @Transactional(readOnly = true)
+    public TrackingResponse track(String trackingCode) {
+        return orders.findByTrackingCode(trackingCode).map(TrackingResponse::of)
+                .orElseThrow(() -&gt; ApiException.notFound("ការកម្ម៉ង់"));
+    }
+}</code></pre></details><details class="file"><summary><code>checkout/service/CheckoutService.java</code></summary><pre tabindex="0"><code>package com.flowershop.checkout.service;
+
+import com.flowershop.checkout.dto.OrderPlacedResponse;
+import com.flowershop.checkout.dto.PlaceOrderRequest;
+import com.flowershop.common.ApiException;
+import com.flowershop.common.ShopTime;
+import com.flowershop.customer.repository.CustomerRepository;
+import com.flowershop.customer.service.PhoneNumber;
+import com.flowershop.order.entity.Order;
+import com.flowershop.order.entity.OrderHistory;
+import com.flowershop.order.entity.OrderItem;
+import com.flowershop.order.entity.OrderStatus;
+import com.flowershop.order.repository.OrderHistoryRepository;
+import com.flowershop.order.repository.OrderRepository;
+import com.flowershop.product.entity.ProductVariant;
+import com.flowershop.product.repository.ProductVariantRepository;
+import com.flowershop.settings.entity.DeliverySlot;
+import com.flowershop.settings.repository.DeliverySlotRepository;
+import com.flowershop.settings.repository.ShopSettingsRepository;
+import com.flowershop.stock.service.StockService;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import java.security.SecureRandom;
+import java.util.Base64;
+import java.util.stream.Collectors;
+
+@Service
+public class CheckoutService {
+    private static final SecureRandom RANDOM = new SecureRandom();
+
+    private final OrderRepository orders;
+    private final OrderHistoryRepository history;
+    private final ProductVariantRepository variants;
+    private final StockService stock;
+    private final CustomerRepository customers;
+    private final ShopSettingsRepository settings;
+    private final DeliverySlotRepository slots;
+    private final ShopTime time;
+
+    public CheckoutService(OrderRepository orders, OrderHistoryRepository history,
+                           ProductVariantRepository variants, StockService stock,
+                           CustomerRepository customers, ShopSettingsRepository settings,
+                           DeliverySlotRepository slots, ShopTime time) {
+        this.orders = orders;
+        this.history = history;
+        this.variants = variants;
+        this.stock = stock;
+        this.customers = customers;
+        this.settings = settings;
+        this.slots = slots;
+        this.time = time;
+    }
+
+    /** Everything in this method is saved together, or nothing is saved. */
+    @Transactional
+    public OrderPlacedResponse placeOrder(PlaceOrderRequest req) {
+
+        // 1. Same checkout sent twice: return the first order
+        var existing = orders.findByCheckoutKey(req.checkoutKey());
+        if (existing.isPresent()) return OrderPlacedResponse.of(existing.get());
+
+        // 2. Check the phone number, date and delivery time
+        String phone = PhoneNumber.standardize(req.phone());
+        DeliverySlot slot = slots.findById(req.deliverySlotId())
+                .filter(s -&gt; s.isAvailable(req.deliveryDate(), time.now()))
+                .orElseThrow(() -&gt; ApiException.conflict("SLOT_UNAVAILABLE", "សូមជ្រើសរើសម៉ោងដឹកជញ្ជូនផ្សេង"));
+
+        // 3. Read names and prices from the database, never from the browser
+        var order = new Order(req, phone, slot, orders.nextOrderNumber(), newTrackingCode());
+        addItems(order, req);
+
+        // 4. Calculate the totals. The customer must have seen the same total
+        long subtotal = order.getItems().stream().mapToLong(OrderItem::getLineTotalCents).sum();
+        order.setTotals(OrderTotals.of(subtotal, settings.get()));
+        if (order.getTotalCents() != req.expectedTotalCents())
+            throw ApiException.conflict("TOTAL_CHANGED", "តម្លៃបានផ្លាស់ប្តូរ សូមពិនិត្យចំនួនសរុបថ្មី");
+
+        // 5. Take the stock. If one item is sold out, the whole order is undone
+        for (OrderItem item : order.getItems()) {
+            if (!stock.take(item.getVariantId(), item.getQuantity()))
+                throw ApiException.conflict("OUT_OF_STOCK",
+                        item.getProductName() + " (" + item.getSizeName() + ") មិនមានស្តុកគ្រប់គ្រាន់ទេ");
+        }
+
+        // 6. Save the customer, order, history and stock records
+        customers.saveByPhone(req.name().strip(), phone, req.address().strip());
+        order.setCustomer(customers.findByPhone(phone).orElseThrow().getId());
+        orders.save(order);
+        history.save(new OrderHistory(order.getId(), null, OrderStatus.pending, null));
+        order.getItems().forEach(i -&gt;
+                stock.recordTaken(i.getVariantId(), i.getQuantity(), order.getId(), null));
+        return OrderPlacedResponse.of(order);
+    }
+
+    private void addItems(Order order, PlaceOrderRequest req) {
+        var quantities = Quantities.of(req.items());
+        var found = variants.findWithProduct(quantities.keySet()).stream()
+                .collect(Collectors.toMap(ProductVariant::getId, v -&gt; v));
+        quantities.forEach((variantId, quantity) -&gt; {
+            ProductVariant variant = found.get(variantId);
+            if (variant == null || !variant.isOnSale())
+                throw ApiException.conflict("ITEM_UNAVAILABLE", "មានទំនិញមួយឈប់លក់ហើយ");
+            order.addItem(variant, quantity);
+        });
+    }
+
+    private static String newTrackingCode() {
+        byte[] bytes = new byte[24];
+        RANDOM.nextBytes(bytes);
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+    }
+}</code></pre></details><details class="file"><summary><code>stock/service/StockService.java</code></summary><pre tabindex="0"><code>package com.flowershop.stock.service;
+
+import com.flowershop.common.ApiException;
+import com.flowershop.common.PageQuery;
+import com.flowershop.common.PageResponse;
+import com.flowershop.common.Texts;
+import com.flowershop.product.repository.ProductVariantRepository;
+import com.flowershop.redis.ShopCache;
+import com.flowershop.redis.SoldOutMarks;
+import com.flowershop.stock.dto.StockMovementResponse;
+import com.flowershop.stock.dto.StockRequest;
+import com.flowershop.stock.dto.StockResponse;
+import com.flowershop.stock.entity.StockMovement;
+import com.flowershop.stock.entity.StockReason;
+import com.flowershop.stock.repository.StockMovementRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/** The only place that changes stock. Every change is also recorded. */
+@Service
+public class StockService {
+    private final ProductVariantRepository variants;
+    private final StockMovementRepository movements;
+    private final SoldOutMarks soldOut;
+    private final ShopCache cache;
+
+    public StockService(ProductVariantRepository variants, StockMovementRepository movements,
+                        SoldOutMarks soldOut, ShopCache cache) {
+        this.variants = variants;
+        this.movements = movements;
+        this.soldOut = soldOut;
+        this.cache = cache;
+    }
+
+    /** Takes stock for an order. Returns false if not enough is left. */
+    @Transactional
+    public boolean take(long variantId, int quantity) {
+        if (variants.changeStock(variantId, -quantity) == 1) return true;
+        if (variants.stockOf(variantId) == 0) soldOut.mark(variantId);
+        return false;
+    }
+
+    @Transactional
+    public void recordTaken(long variantId, int quantity, long orderId, String note) {
+        movements.save(new StockMovement(variantId, orderId, -quantity, StockReason.order, note));
+    }
+
+    /** Gives stock back when an order is cancelled. */
+    @Transactional
+    public void giveBack(long variantId, int quantity, long orderId, String note) {
+        variants.changeStock(variantId, quantity);
+        movements.save(new StockMovement(variantId, orderId, quantity, StockReason.cancel, note));
+        stockCameBack(variantId);
+    }
+
+    public boolean wasGivenBack(long variantId, long orderId) {
+        return movements.totalForOrder(orderId, variantId) == 0;
+    }
+
+    /** The admin adds new stock, or corrects a wrong number. */
+    @Transactional
+    public StockResponse change(long variantId, StockRequest req) {
+        if (!variants.existsById(variantId)) throw ApiException.notFound("ទំហំ");
+        if (req.reason() != StockReason.restock &amp;&amp; req.reason() != StockReason.correction)
+            throw ApiException.badRequest("INVALID_REASON", "មូលហេតុត្រូវតែជា restock ឬ correction");
+        if (req.changeQty() == 0)
+            throw ApiException.badRequest("INVALID_QUANTITY", "ចំនួនដែលប្តូរមិនអាចជាសូន្យទេ");
+        if (variants.changeStock(variantId, req.changeQty()) == 0)
+            throw ApiException.conflict("OUT_OF_STOCK", "ស្តុកមិនអាចតិចជាងសូន្យទេ");
+        movements.save(new StockMovement(variantId, null, req.changeQty(), req.reason(), Texts.clean(req.note())));
+        stockCameBack(variantId);
+        return new StockResponse(variantId, variants.stockOf(variantId));
+    }
+
+    @Transactional(readOnly = true)
+    public PageResponse&lt;StockMovementResponse&gt; history(long variantId, PageQuery page) {
+        if (!variants.existsById(variantId)) throw ApiException.notFound("ទំហំ");
+        return PageResponse.of(movements.findByVariant(variantId, page.unsorted()));
+    }
+
+    private void stockCameBack(long variantId) {
+        soldOut.remove(variantId);
+        cache.clear();
+    }
+}</code></pre></details><details class="file"><summary><code>product/entity/ProductVariant.java</code></summary><pre tabindex="0"><code>package com.flowershop.product.entity;
+
+import com.flowershop.audit.Audited;
+import jakarta.persistence.*;
+import org.hibernate.annotations.DynamicUpdate;
+
+/**
+ * One size of a product. The price and stock belong to the size.
+ * DynamicUpdate saves only the changed columns. Without it, editing a price could
+ * overwrite the stock number while a customer is ordering.
+ */
+@Entity
+@Table(name = "product_variants")
+@DynamicUpdate
+public class ProductVariant extends Audited {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    private Product product;
+    private String sizeName;
+    private int priceCents;             // $25.00 = 2500
+    private int stockQty;               // change it only with ProductVariantRepository.changeStock
+    private int lowStockLevel;
+    @Column(name = "is_active")
+    private boolean active = true;
+    private int sortOrder;
+
+    protected ProductVariant() {}
+
+    public ProductVariant(Product product, int firstStock) {
+        this.product = product;
+        this.stockQty = firstStock;
+    }
+
+    public void update(String sizeName, int priceCents, int lowStockLevel, int sortOrder) {
+        this.sizeName = sizeName;
+        this.priceCents = priceCents;
+        this.lowStockLevel = lowStockLevel;
+        this.sortOrder = sortOrder;
+        this.active = true;
+    }
+
+    /** The row stays, because old orders use it. */
+    public void switchOff() { active = false; }
+
+    public boolean isOnSale() { return active &amp;&amp; product.isOnSale(); }
+
+    public Long getId() { return id; }
+    public Product getProduct() { return product; }
+    public String getSizeName() { return sizeName; }
+    public int getPriceCents() { return priceCents; }
+    public int getStockQty() { return stockQty; }
+    public int getLowStockLevel() { return lowStockLevel; }
+    public boolean isActive() { return active; }
+}</code></pre></details><details class="file"><summary><code>product/repository/ProductVariantRepository.java</code></summary><pre tabindex="0"><code>package com.flowershop.product.repository;
+
+import com.flowershop.product.entity.ProductVariant;
+import org.springframework.data.jpa.repository.*;
+import java.util.*;
+
+public interface ProductVariantRepository extends JpaRepository&lt;ProductVariant, Long&gt; {
+
+    /** Loads the sizes with their product and category in one query. */
+    @Query("""
+           select v from ProductVariant v join fetch v.product p join fetch p.category
+           where v.id in :ids
+           """)
+    List&lt;ProductVariant&gt; findWithProduct(Collection&lt;Long&gt; ids);
+
+    /**
+     * Adds or takes stock in one database step, so two customers can never buy the same last plant.
+     * Returns 1 if it worked, or 0 if the stock would go below zero.
+     */
+    @Modifying
+    @Query("""
+           update ProductVariant v set v.stockQty = v.stockQty + :change
+           where v.id = :id and v.stockQty + :change &gt;= 0
+           """)
+    int changeStock(long id, int change);
+
+    @Query("select v.stockQty from ProductVariant v where v.id = :id")
+    int stockOf(long id);
+
+    @Query("""
+           select count(v) from ProductVariant v
+           where v.active = true and v.product.deletedAt is null and v.stockQty &lt;= v.lowStockLevel
+           """)
+    long countLowStock();
+}</code></pre></details><p><strong>Why stock is safe:</strong> <code>changeStock</code> checks and reduces the stock in one database step. If two customers buy the last plant together, one gets 1 and succeeds. The other gets 0 and sees "sold out".</p><h3>Changing an order</h3><details class="file"><summary><code>order/entity/OrderStatus.java</code></summary><pre tabindex="0"><code>package com.flowershop.order.entity;
+
+/** Lowercase names, because the database stores them this way. */
+public enum OrderStatus {
+    pending("រង់ចាំ"),
+    preparing("កំពុងរៀបចំ"),
+    delivering("កំពុងដឹកជញ្ជូន"),
+    completed("បានបញ្ចប់"),
+    cancelled("បានបោះបង់");
+
+    private final String khmer;
+
+    OrderStatus(String khmer) { this.khmer = khmer; }
+
+    /** For messages. The database and the JSON use the English name. */
+    public String khmer() { return khmer; }
+
+    public boolean canMoveTo(OrderStatus next) {
+        return switch (this) {
+            case pending    -&gt; next == preparing  || next == cancelled;
+            case preparing  -&gt; next == delivering || next == cancelled;
+            case delivering -&gt; next == completed  || next == cancelled;
+            case completed, cancelled -&gt; false;
+        };
+    }
+}</code></pre></details><details class="file"><summary><code>order/service/AdminOrderService.java</code></summary><pre tabindex="0"><code>package com.flowershop.order.service;
+
+import com.flowershop.common.ApiException;
+import com.flowershop.common.PageQuery;
+import com.flowershop.common.PageResponse;
+import com.flowershop.common.ShopTime;
+import com.flowershop.common.Texts;
+import com.flowershop.order.dto.CancelOrderRequest;
+import com.flowershop.order.dto.CompleteOrderRequest;
+import com.flowershop.order.dto.OrderFilters;
+import com.flowershop.order.dto.OrderListResponse;
+import com.flowershop.order.dto.OrderResponse;
+import com.flowershop.order.dto.OrderRowResponse;
+import com.flowershop.order.dto.PendingCountResponse;
+import com.flowershop.order.dto.RefundRequest;
+import com.flowershop.order.dto.ReopenRequest;
+import com.flowershop.order.entity.Order;
+import com.flowershop.order.entity.OrderHistory;
+import com.flowershop.order.entity.OrderItem;
+import com.flowershop.order.entity.OrderStatus;
+import com.flowershop.order.repository.OrderHistoryRepository;
+import com.flowershop.order.repository.OrderRepository;
+import com.flowershop.redis.ShopCache;
+import com.flowershop.stock.service.StockService;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import java.util.*;
+
+/** Orders for the admin. Every status change is recorded in the history. */
+@Service
+public class AdminOrderService {
+    private final OrderRepository orders;
+    private final OrderHistoryRepository history;
+    private final StockService stock;
+    private final ShopCache cache;
+    private final ShopTime time;
+
+    public AdminOrderService(OrderRepository orders, OrderHistoryRepository history,
+                             StockService stock, ShopCache cache, ShopTime time) {
+        this.orders = orders;
+        this.history = history;
+        this.stock = stock;
+        this.cache = cache;
+        this.time = time;
+    }
+
+    @Transactional(readOnly = true)
+    public OrderListResponse find(OrderFilters filters, PageQuery page) {
+        var rows = orders.findAll(filters.toSpecification(time), page.sortedBy(Sort.by("id").descending()))
+                .map(OrderRowResponse::of);
+        var counts = new EnumMap&lt;OrderStatus, Long&gt;(OrderStatus.class);
+        for (OrderStatus s : OrderStatus.values()) counts.put(s, 0L);
+        orders.countEachStatus().forEach(c -&gt; counts.put(c.status(), c.count()));
+        return new OrderListResponse(PageResponse.of(rows), counts);
+    }
+
+    @Transactional(readOnly = true)
+    public PendingCountResponse pendingCount() {
+        return new PendingCountResponse(orders.countByStatus(OrderStatus.pending), orders.newestId());
+    }
+
+    @Transactional(readOnly = true)
+    public OrderResponse findOne(long id) {
+        return toResponse(orders.findById(id).orElseThrow(() -&gt; ApiException.notFound("ការកម្ម៉ង់")));
+    }
+
+    /** Moves to preparing or delivering. Finishing has its own methods, because it needs more details. */
+    @Transactional
+    public OrderResponse changeStatus(long id, OrderStatus next) {
+        if (next != OrderStatus.preparing &amp;&amp; next != OrderStatus.delivering)
+            throw ApiException.badRequest("INVALID_STATUS", "សូមប្រើ complete ឬ cancel ដើម្បីបញ្ចប់ការកម្ម៉ង់");
+        Order order = findAndLock(id);
+        move(order, next, null);
+        return toResponse(order);
+    }
+
+    @Transactional
+    public OrderResponse complete(long id, CompleteOrderRequest req) {
+        Order order = findAndLock(id);
+        String note = Texts.clean(req.note());
+        if (req.cashReceivedCents() != order.getTotalCents() &amp;&amp; note == null)
+            throw ApiException.badRequest("NOTE_REQUIRED", "សូមបញ្ជាក់មូលហេតុដែលសាច់ប្រាក់ខុសពីចំនួនសរុប");
+        move(order, OrderStatus.completed, note);
+        order.receiveCash(req.cashReceivedCents(), note);
+        cache.clear();                  // the best-selling list can change
+        return toResponse(order);
+    }
+
+    @Transactional
+    public OrderResponse cancel(long id, CancelOrderRequest req) {
+        Order order = findAndLock(id);
+        String reason = requireReason(req.reason());
+        boolean hasLeftShop = order.getStatus() == OrderStatus.delivering;
+        move(order, OrderStatus.cancelled, reason);
+        order.cancelBecause(reason);
+
+        // Before delivery, stock always returns. During delivery, the admin decides
+        if (!hasLeftShop || req.returnStock()) {
+            for (OrderItem item : sortedItems(order))
+                stock.giveBack(item.getVariantId(), item.getQuantity(), id, reason);
+        }
+        return toResponse(order);
+    }
+
+    /** Records cash given back. The order stays completed. */
+    @Transactional
+    public OrderResponse refund(long id, RefundRequest req) {
+        Order order = findAndLock(id);
+        String reason = requireReason(req.reason());
+        if (order.getStatus() != OrderStatus.completed)
+            throw ApiException.conflict("INVALID_STATUS", "អាចសងប្រាក់វិញបានតែការកម្ម៉ង់ដែលបានបញ្ចប់ប៉ុណ្ណោះ");
+        if (order.isRefunded())
+            throw ApiException.conflict("ALREADY_REFUNDED", "ការកម្ម៉ង់នេះបានសងប្រាក់វិញរួចហើយ");
+        if (req.amountCents() &gt; order.getCashReceivedCents())
+            throw ApiException.badRequest("REFUND_TOO_LARGE", "ប្រាក់សងវិញច្រើនជាងសាច់ប្រាក់ដែលបានទទួល");
+        order.refund(req.amountCents(), reason);
+        return toResponse(order);
+    }
+
+    /** Corrects a mistake: a finished order goes back to the status it had before. */
+    @Transactional
+    public OrderResponse reopen(long id, ReopenRequest req) {
+        Order order = findAndLock(id);
+        String reason = requireReason(req.reason());
+        OrderStatus finished = order.getStatus();
+        if (finished != OrderStatus.completed &amp;&amp; finished != OrderStatus.cancelled)
+            throw ApiException.conflict("INVALID_STATUS", "ការកម្ម៉ង់នេះមិនទាន់បញ្ចប់ទេ");
+        if (order.isRefunded())
+            throw ApiException.conflict("ALREADY_REFUNDED", "ការកម្ម៉ង់ដែលបានសងប្រាក់វិញ មិនអាចបើកឡើងវិញបានទេ");
+
+        OrderStatus earlier = history.findFirstByOrderIdAndToStatusOrderByIdDesc(id, finished)
+                .orElseThrow(() -&gt; ApiException.notFound("ប្រវត្តិការកម្ម៉ង់")).getFromStatus();
+        if (finished == OrderStatus.cancelled) takeStockAgain(order, reason);
+        order.reopen(earlier);
+        history.save(new OrderHistory(id, finished, earlier, reason));
+        cache.clear();
+        return toResponse(order);
+    }
+
+    private void takeStockAgain(Order order, String reason) {
+        for (OrderItem item : sortedItems(order)) {
+            if (!stock.wasGivenBack(item.getVariantId(), order.getId())) continue;
+            if (!stock.take(item.getVariantId(), item.getQuantity()))
+                throw ApiException.conflict("OUT_OF_STOCK",
+                        item.getProductName() + " (" + item.getSizeName() + ") មិនមានស្តុកគ្រប់គ្រាន់ទេ");
+            stock.recordTaken(item.getVariantId(), item.getQuantity(), order.getId(), reason);
+        }
+    }
+
+    private void move(Order order, OrderStatus next, String note) {
+        if (!order.getStatus().canMoveTo(next))
+            throw ApiException.conflict("INVALID_STATUS",
+                    "ការកម្ម៉ង់មិនអាចប្តូរពី «" + order.getStatus().khmer() + "» ទៅ «" + next.khmer() + "» បានទេ");
+        history.save(new OrderHistory(order.getId(), order.getStatus(), next, note));
+        order.moveTo(next);        // JPA saves this change when the transaction ends
+    }
+
+    private Order findAndLock(long id) {
+        return orders.findForUpdate(id).orElseThrow(() -&gt; ApiException.notFound("ការកម្ម៉ង់"));
+    }
+
+    /** Always the same order as checkout, so two transactions never block each other. */
+    private static List&lt;OrderItem&gt; sortedItems(Order order) {
+        return order.getItems().stream().sorted(Comparator.comparing(OrderItem::getVariantId)).toList();
+    }
+
+    private static String requireReason(String text) {
+        String reason = Texts.clean(text);
+        if (reason == null) throw ApiException.badRequest("REASON_REQUIRED", "សូមបញ្ចូលមូលហេតុ");
+        return reason;
+    }
+
+    private OrderResponse toResponse(Order order) {
+        orders.flush();         // sets the change date and author
+        return OrderResponse.of(order, history.findByOrderIdOrderById(order.getId()));
+    }
+}</code></pre></details><details class="file"><summary><code>order/repository/OrderRepository.java</code></summary><pre tabindex="0"><code>package com.flowershop.order.repository;
+
+import com.flowershop.order.entity.Order;
+import com.flowershop.order.entity.OrderStatus;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.*;
+import java.time.Instant;
+import java.util.*;
+
+public interface OrderRepository extends JpaRepository&lt;Order, Long&gt;, JpaSpecificationExecutor&lt;Order&gt; {
+
+    /** Filled from the selected values, in the same order. */
+    record StatusCount(OrderStatus status, long count) {}
+
+    Optional&lt;Order&gt; findByCheckoutKey(UUID checkoutKey);
+
+    Optional&lt;Order&gt; findByTrackingCode(String trackingCode);
+
+    List&lt;Order&gt; findTop5ByOrderByIdDesc();
+
+    List&lt;Order&gt; findTop100ByCustomerIdOrderByIdDesc(long customerId);
+
+    @Query(nativeQuery = true, value = "select nextval('order_number_seq')")
+    int nextOrderNumber();
+
+    /** Locks the order, so two status changes cannot run at the same time. */
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select o from Order o where o.id = :id")
+    Optional&lt;Order&gt; findForUpdate(long id);
+
+    long countByStatus(OrderStatus status);
+
+    long countByCreatedAtGreaterThanEqualAndStatusNot(Instant start, OrderStatus status);
+
+    @Query("select coalesce(max(o.id), 0) from Order o")
+    long newestId();
+
+    @Query("""
+           select o.status, count(o) from Order o group by o.status
+           """)
+    List&lt;StatusCount&gt; countEachStatus();
+
+    @Query("select coalesce(sum(o.cashReceivedCents), 0) from Order o where o.cashReceivedAt &gt;= :start")
+    long cashReceivedSince(Instant start);
+
+    @Query("select coalesce(sum(o.refundCents), 0) from Order o where o.refundedAt &gt;= :start")
+    long refundedSince(Instant start);
+}</code></pre></details><h3>Other files used above</h3><details class="file"><summary><code>order/entity/Order.java</code></summary><pre tabindex="0"><code>package com.flowershop.order.entity;
+
+import com.flowershop.audit.Audited;
+import com.flowershop.checkout.dto.PlaceOrderRequest;
+import com.flowershop.checkout.service.OrderTotals;
+import com.flowershop.product.entity.ProductVariant;
+import com.flowershop.settings.entity.DeliverySlot;
+import jakarta.persistence.*;
+import java.time.*;
+import java.util.*;
+
+@Entity
+@Table(name = "orders")
+public class Order extends Audited {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private Long customerId;
+    private Long deliverySlotId;
+    private int orderNumber;
+    private String trackingCode;
+    private UUID checkoutKey;
+    private String contactName;
+    private String contactPhone;
+    private String deliveryAddress;
+    private LocalDate deliveryDate;
+    private String slotLabel;
+    private int subtotalCents;
+    private int deliveryFeeCents;
+    private int totalCents;
+    @Enumerated(EnumType.STRING)
+    private OrderStatus status = OrderStatus.pending;
+    private String cancelReason;
+    private Integer cashReceivedCents;
+    private Instant cashReceivedAt;
+    private String cashNote;
+    private Integer refundCents;
+    private String refundReason;
+    private Instant refundedAt;
+
+    @OneToMany(mappedBy = "order", cascade = CascadeType.PERSIST)
+    @OrderBy("id")
+    private List&lt;OrderItem&gt; items = new ArrayList&lt;&gt;();
+
+    protected Order() {}
+
+    /** Copies the contact and delivery details, so later changes never alter an old order. */
+    public Order(PlaceOrderRequest req, String phone, DeliverySlot slot, int orderNumber, String trackingCode) {
+        this.checkoutKey = req.checkoutKey();
+        this.contactName = req.name().strip();
+        this.contactPhone = phone;
+        this.deliveryAddress = req.address().strip();
+        this.deliveryDate = req.deliveryDate();
+        this.deliverySlotId = slot.getId();
+        this.slotLabel = slot.label();
+        this.orderNumber = orderNumber;
+        this.trackingCode = trackingCode;
+    }
+
+    public void addItem(ProductVariant variant, int quantity) {
+        items.add(new OrderItem(this, variant, quantity));
+    }
+
+    public void setTotals(OrderTotals totals) {
+        subtotalCents = totals.subtotalCents();
+        deliveryFeeCents = totals.deliveryFeeCents();
+        totalCents = totals.totalCents();
+    }
+
+    public void setCustomer(long id) { customerId = id; }
+
+    public void moveTo(OrderStatus next) { status = next; }
+
+    public void receiveCash(int cents, String note) {
+        cashReceivedCents = cents;
+        cashReceivedAt = Instant.now();
+        cashNote = note;
+    }
+
+    public void cancelBecause(String reason) { cancelReason = reason; }
+
+    public void refund(int cents, String reason) {
+        refundCents = cents;
+        refundReason = reason;
+        refundedAt = Instant.now();
+    }
+
+    /** Back to an earlier status. The cash and cancel details no longer apply. */
+    public void reopen(OrderStatus earlier) {
+        status = earlier;
+        cancelReason = null;
+        cashReceivedCents = null;
+        cashReceivedAt = null;
+        cashNote = null;
+    }
+
+    public boolean isRefunded() { return refundedAt != null; }
+
+    public Long getId() { return id; }
+    public Long getCustomerId() { return customerId; }
+    public int getOrderNumber() { return orderNumber; }
+    public String getTrackingCode() { return trackingCode; }
+    public String getContactName() { return contactName; }
+    public String getContactPhone() { return contactPhone; }
+    public String getDeliveryAddress() { return deliveryAddress; }
+    public LocalDate getDeliveryDate() { return deliveryDate; }
+    public String getSlotLabel() { return slotLabel; }
+    public int getSubtotalCents() { return subtotalCents; }
+    public int getDeliveryFeeCents() { return deliveryFeeCents; }
+    public int getTotalCents() { return totalCents; }
+    public OrderStatus getStatus() { return status; }
+    public String getCancelReason() { return cancelReason; }
+    public Integer getCashReceivedCents() { return cashReceivedCents; }
+    public Instant getCashReceivedAt() { return cashReceivedAt; }
+    public String getCashNote() { return cashNote; }
+    public Integer getRefundCents() { return refundCents; }
+    public String getRefundReason() { return refundReason; }
+    public Instant getRefundedAt() { return refundedAt; }
+    public List&lt;OrderItem&gt; getItems() { return items; }
+}</code></pre></details><details class="file"><summary><code>order/entity/OrderItem.java</code></summary><pre tabindex="0"><code>package com.flowershop.order.entity;
+
+import com.flowershop.product.entity.ProductVariant;
+import jakarta.persistence.*;
+
+/** The name and price are copied, so old orders never change. */
+@Entity
+@Table(name = "order_items")
+public class OrderItem {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    private Order order;
+    private Long variantId;
+    private String productName;
+    private String sizeName;
+    private int unitPriceCents;
+    private int quantity;
+    private int lineTotalCents;
+
+    protected OrderItem() {}
+
+    OrderItem(Order order, ProductVariant variant, int quantity) {
+        this.order = order;
+        this.variantId = variant.getId();
+        this.productName = variant.getProduct().getName();
+        this.sizeName = variant.getSizeName();
+        this.unitPriceCents = variant.getPriceCents();
+        this.quantity = quantity;
+        this.lineTotalCents = Math.multiplyExact(variant.getPriceCents(), quantity);
+    }
+
+    public Long getVariantId() { return variantId; }
+    public String getProductName() { return productName; }
+    public String getSizeName() { return sizeName; }
+    public int getUnitPriceCents() { return unitPriceCents; }
+    public int getQuantity() { return quantity; }
+    public int getLineTotalCents() { return lineTotalCents; }
+}</code></pre></details><details class="file"><summary><code>checkout/service/OrderTotals.java</code></summary><pre tabindex="0"><code>package com.flowershop.checkout.service;
+
+import com.flowershop.common.ApiException;
+import com.flowershop.settings.entity.ShopSettings;
+
+/** The same calculation for the cart and for checkout. */
+public record OrderTotals(int subtotalCents, int deliveryFeeCents, int totalCents) {
+    private static final long MAX_TOTAL = 1_000_000_000;
+
+    public static OrderTotals of(long subtotalCents, ShopSettings settings) {
+        if (subtotalCents &gt; MAX_TOTAL)
+            throw ApiException.badRequest("ORDER_TOO_LARGE", "ការកម្ម៉ង់ធំពេក");
+        int subtotal = (int) subtotalCents;
+        int fee = subtotal == 0 ? 0 : settings.deliveryFeeFor(subtotal);
+        return new OrderTotals(subtotal, fee, subtotal + fee);
+    }
+}</code></pre></details><details class="file"><summary><code>checkout/service/Quantities.java</code></summary><pre tabindex="0"><code>package com.flowershop.checkout.service;
+
+import com.flowershop.checkout.dto.CartItemRequest;
+import com.flowershop.common.ApiException;
+import java.util.*;
+
+/** Joins repeated sizes. Sorted by id, so two checkouts never block each other. */
+final class Quantities {
+    private static final int MAX_PER_SIZE = 99;
+
+    private Quantities() {}
+
+    static SortedMap&lt;Long, Integer&gt; of(List&lt;CartItemRequest&gt; items) {
+        var quantities = new TreeMap&lt;Long, Integer&gt;();
+        items.forEach(i -&gt; quantities.merge(i.variantId(), i.quantity(), Integer::sum));
+        if (quantities.values().stream().anyMatch(q -&gt; q &gt; MAX_PER_SIZE))
+            throw ApiException.badRequest("INVALID_QUANTITY", "ទំហំមួយអាចកម្ម៉ង់បានច្រើនបំផុត " + MAX_PER_SIZE);
+        return quantities;
+    }
+}</code></pre></details><details class="file"><summary><code>checkout/service/CartService.java</code></summary><pre tabindex="0"><code>package com.flowershop.checkout.service;
+
+import com.flowershop.checkout.dto.CartRequest;
+import com.flowershop.checkout.dto.CartResponse;
+import com.flowershop.image.ImageService;
+import com.flowershop.product.entity.ProductImage;
+import com.flowershop.product.entity.ProductVariant;
+import com.flowershop.product.repository.ProductImageRepository;
+import com.flowershop.product.repository.ProductVariantRepository;
+import com.flowershop.settings.repository.ShopSettingsRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import java.util.*;
+import java.util.stream.Collectors;
+
+/** Shows the current prices for a cart. Nothing is saved, and no stock is held. */
+@Service
+public class CartService {
+    private final ProductVariantRepository variants;
+    private final ProductImageRepository photos;
+    private final ShopSettingsRepository settings;
+    private final ImageService images;
+
+    public CartService(ProductVariantRepository variants, ProductImageRepository photos,
+                       ShopSettingsRepository settings, ImageService images) {
+        this.variants = variants;
+        this.photos = photos;
+        this.settings = settings;
+        this.images = images;
+    }
+
+    @Transactional(readOnly = true)
+    public CartResponse check(CartRequest req) {
+        var quantities = Quantities.of(req.items());
+        var found = variants.findWithProduct(quantities.keySet()).stream()
+                .collect(Collectors.toMap(ProductVariant::getId, v -&gt; v));
+        var mainPhotos = mainPhotos(found.values());
+
+        long subtotal = 0;
+        var items = new ArrayList&lt;CartResponse.Item&gt;();
+        for (var entry : quantities.entrySet()) {
+            ProductVariant v = found.get(entry.getKey());
+            int quantity = entry.getValue();
+            if (v == null) {
+                items.add(CartResponse.Item.unknown(entry.getKey(), quantity));
+                continue;
+            }
+            boolean available = v.isOnSale() &amp;&amp; v.getStockQty() &gt;= quantity;
+            if (available) subtotal += (long) v.getPriceCents() * quantity;
+            items.add(new CartResponse.Item(v.getId(), v.getProduct().getId(), v.getProduct().getName(),
+                    v.getSizeName(), images.smallUrl(mainPhotos.get(v.getProduct().getId())),
+                    v.getPriceCents(), quantity, available));
+        }
+        var totals = OrderTotals.of(subtotal, settings.get());
+        return new CartResponse(items, totals.subtotalCents(), totals.deliveryFeeCents(), totals.totalCents());
+    }
+
+    private Map&lt;Long, String&gt; mainPhotos(Collection&lt;ProductVariant&gt; found) {
+        var productIds = found.stream().map(v -&gt; v.getProduct().getId()).collect(Collectors.toSet());
+        var result = new HashMap&lt;Long, String&gt;();
+        for (ProductImage photo : photos.findByProductIdInOrderBySortOrderAscIdAsc(productIds)) {
+            result.putIfAbsent(photo.getProduct().getId(), photo.getImagePath());
+        }
+        return result;
+    }
+}</code></pre></details><details class="file"><summary><code>customer/repository/CustomerRepository.java</code></summary><pre tabindex="0"><code>package com.flowershop.customer.repository;
+
+import com.flowershop.customer.entity.Customer;
+import org.springframework.data.jpa.repository.*;
+import java.util.Optional;
+
+public interface CustomerRepository extends JpaRepository&lt;Customer, Long&gt; {
+
+    Optional&lt;Customer&gt; findByPhone(String phone);
+
+    /** Creates the customer, or updates the name and address if the phone already exists. */
+    @Modifying
+    @Query(nativeQuery = true, value = """
+           insert into customers (full_name, phone, latest_address) values (:name, :phone, :address)
+           on conflict (phone) do update
+             set full_name = excluded.full_name, latest_address = excluded.latest_address, updated_at = now()
+           """)
+    void saveByPhone(String name, String phone, String address);
+}</code></pre></details><details class="file"><summary><code>customer/service/PhoneNumber.java</code></summary><pre tabindex="0"><code>package com.flowershop.customer.service;
+
+import com.flowershop.common.ApiException;
+
+/** Cambodian phone numbers, always saved in one form. */
+public final class PhoneNumber {
+    private PhoneNumber() {}
+
+    /** "012 345 678" and "+855 12 345 678" both become "+85512345678". */
+    public static String standardize(String input) {
+        String digits = localDigits(input);
+        if (digits.length() &lt; 8 || digits.length() &gt; 9)
+            throw ApiException.badRequest("INVALID_PHONE", "លេខទូរស័ព្ទមិនត្រឹមត្រូវ");
+        return "+855" + digits;
+    }
+
+    /** The digits to search for, without 0 or 855 at the start. Empty if there are no digits. */
+    public static String localDigits(String input) {
+        String digits = input.replaceAll("[^0-9]", "");
+        if (digits.startsWith("855")) digits = digits.substring(3);
+        if (digits.startsWith("0")) digits = digits.substring(1);
+        return digits;
+    }
+}</code></pre></details><details class="file"><summary><code>settings/entity/DeliverySlot.java</code></summary><pre tabindex="0"><code>package com.flowershop.settings.entity;
+
+import com.flowershop.audit.Audited;
+import com.flowershop.settings.dto.SlotRequest;
+import jakarta.persistence.*;
+import java.time.*;
+
+@Entity
+@Table(name = "delivery_slots")
+public class DeliverySlot extends Audited {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String name;
+    private LocalTime startTime;
+    private LocalTime endTime;
+    @Column(name = "is_active")
+    private boolean active;
+    private int sortOrder;
+
+    public DeliverySlot() {}
+
+    public void update(SlotRequest req) {
+        name = req.name().strip();
+        startTime = req.startTime();
+        endTime = req.endTime();
+        active = req.active();
+        sortOrder = req.sortOrder();
+    }
+
+    /** A slot can be chosen until it starts. */
+    public boolean isAvailable(LocalDate date, LocalDateTime now) {
+        return active &amp;&amp; date.atTime(startTime).isAfter(now);
+    }
+
+    /** Copied into each order, such as "Morning (08:00 - 11:00)". */
+    public String label() { return name + " (" + startTime + " - " + endTime + ")"; }
+
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public LocalTime getStartTime() { return startTime; }
+    public LocalTime getEndTime() { return endTime; }
+    public boolean isActive() { return active; }
+    public int getSortOrder() { return sortOrder; }
+}</code></pre></details><details class="file"><summary><code>common/ShopTime.java</code></summary><pre tabindex="0"><code>package com.flowershop.common;
+
+import org.springframework.stereotype.Component;
+import java.time.*;
+
+/** "Today" and "this month" in the shop's own time zone. */
+@Component
+public class ShopTime {
+    private final Clock clock;
+
+    public ShopTime(Clock clock) { this.clock = clock; }
+
+    public LocalDateTime now() { return LocalDateTime.now(clock); }
+
+    public LocalDate today() { return LocalDate.now(clock); }
+
+    public Instant startOf(LocalDate day) { return day.atStartOfDay(clock.getZone()).toInstant(); }
+
+    public Instant startOfToday() { return startOf(today()); }
+
+    public Instant startOfMonth() { return startOf(today().withDayOfMonth(1)); }
+}</code></pre></details><p>All other files are in the <code>backend</code> folder.</p></section>
+<section id="order"><h2>12. Build order</h2><p>Build one step, test it, then start the next.</p><div class="tw"><table><thead><tr><th>Step</th><th>Build</th><th>Finished when</th></tr></thead><tbody><tr><td>1</td><td>Project, database, tables</td><td>The server starts and 13 shop tables exist</td></tr><tr><td>2</td><td>Security, JWT login and roles</td><td>Login sets the <code>admin_token</code> cookie, and <code>/api/admin/me</code> gives 401 without the token</td></tr><tr><td>3</td><td>Settings and delivery slots</td><td>The admin can change the delivery fee</td></tr><tr><td>4</td><td>Categories, products, sizes and stock</td><td>A visible product appears in the customer list</td></tr><tr><td>5</td><td>Image upload</td><td>A product photo opens at <code>/images/...</code></td></tr><tr><td>6</td><td>Cart check and checkout</td><td>An order is saved and the stock goes down</td></tr><tr><td>7</td><td>Tracking, order status and cash</td><td>An order goes from pending to completed</td></tr><tr><td>8</td><td>Customers and dashboard</td><td>The figures match the orders</td></tr><tr><td>9</td><td>Redis: cache, sold-out marks and limits</td><td>The shop works with Redis on, and also with Redis off</td></tr><tr><td>10</td><td>Final tests</td><td>All tests below pass</td></tr></tbody></table></div><h3>Tests you must have</h3><ul><li>Admin endpoints refuse a visitor who is not logged in.</li><li>STAFF gets 403 for refunds, products, settings and staff accounts.</li><li>A stopped staff account is logged out immediately.</li><li>A JWT that has ended, was changed, or was signed with another key is refused.</li><li>After a password change, the old JWT is refused.</li><li>$25.00 of items gives a $27.00 total. $30.00 gives $30.00.</li><li>A changed price stops the order.</li><li>Two customers buying the last plant: only one succeeds.</li><li>A double click creates one order.</li><li>Cancelling returns the stock.</li><li>An order cannot be completed without cash, or skip a step.</li><li>A file that is not an image is refused.</li><li>The 11th login attempt in 15 minutes is refused.</li><li>After an admin change, the shop shows the new data.</li><li>With Redis stopped, a customer can still order.</li></ul></section></main></div>
+<script>const ds=[...document.querySelectorAll('details')],b=document.getElementById('all');const set=o=>{ds.forEach(d=>d.open=o);b.setAttribute('aria-pressed',o);b.textContent=o?'Close all':'Open all'};
+b.onclick=()=>set(b.getAttribute('aria-pressed')!=='true');let was;addEventListener('beforeprint',()=>{was=ds.map(d=>d.open);ds.forEach(d=>d.open=true)});addEventListener('afterprint',()=>was&&ds.forEach((d,i)=>d.open=was[i]));document.getElementById('print').onclick=()=>print();</script></body></html>

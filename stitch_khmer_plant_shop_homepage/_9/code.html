@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="km"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ការកំណត់ — សួនធម្មជាតិ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#283618',
+        'warm-offwhite': '#FDF8F3',
+        'soft-sage': '#606C38',
+        'terracotta': '#BC6C25',
+        'light-primary': '#283618',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EAD9',
+        'light-on-primary-container': '#1B260F',
+        'light-secondary': '#606C38',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAEFE2',
+        'light-on-secondary-container': '#283618',
+        'light-tertiary': '#BC6C25',
+        'light-on-tertiary': '#171717',
+        'light-tertiary-container': '#F9EBDD',
+        'light-on-tertiary-container': '#6C3B0E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8F3',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#FDF8F3',
+        'light-surface-dim': '#EFE6DB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F1E8',
+        'light-surface-container': '#F1E9DD',
+        'light-surface-container-high': '#EAE0D2',
+        'light-surface-container-highest': '#E2D6C6',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#F1E9DD',
+        'light-on-surface-variant': '#4B5548',
+        'light-outline': '#8C857B',
+        'light-outline-variant': '#E6DDD0',
+        'light-inverse-surface': '#283618',
+        'light-inverse-on-surface': '#FDF8F3',
+        'light-inverse-primary': '#A2D2AC',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#A2D2AC',
+        'dark-on-primary': '#09381D',
+        'dark-primary-container': '#2E5A3C',
+        'dark-on-primary-container': '#D8E6DB',
+        'dark-secondary': '#B1CDB8',
+        'dark-on-secondary': '#1D3526',
+        'dark-secondary-container': '#364E3E',
+        'dark-on-secondary-container': '#CDEAD3',
+        'dark-tertiary': '#FCB3BE',
+        'dark-on-tertiary': '#50212B',
+        'dark-tertiary-container': '#77414B',
+        'dark-on-tertiary-container': '#FFECEE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111411',
+        'dark-on-background': '#E2E3DE',
+        'dark-surface': '#111411',
+        'dark-surface-dim': '#111411',
+        'dark-surface-bright': '#373A37',
+        'dark-surface-container-lowest': '#0C0F0C',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1E201E',
+        'dark-surface-container-high': '#282B28',
+        'dark-surface-container-highest': '#333532',
+        'dark-on-surface': '#E2E3DE',
+        'dark-surface-variant': '#414942',
+        'dark-on-surface-variant': '#C1C9BF',
+        'dark-outline': '#8B938A',
+        'dark-outline-variant': '#414942',
+        'dark-inverse-surface': '#E2E3DE',
+        'dark-inverse-on-surface': '#2E312E',
+        'dark-inverse-primary': '#3B6849',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '8px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '28px',
+        'gutter-xl': '40px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Kantumruy Pro"', 'sans-serif'],
+        'headline': ['"Kantumruy Pro"', 'sans-serif'],
+        'title': ['"Kantumruy Pro"', 'sans-serif'],
+        'body': ['"Noto Sans Khmer"', 'sans-serif'],
+        'label': ['"Kantumruy Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation (Exact Shell Parity) -->
+    <aside class="w-64 shrink-0 bg-light-primary text-light-on-primary min-h-[1024px] flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Logo -->
+        <a href="../home/CustomerHomePage.html" class="inline-flex items-center gap-gutter-sm px-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary rounded-md">
+          <span class="w-9 h-9 rounded-full bg-light-on-primary text-light-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">eco</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary">សួនធម្មជាតិ</span>
+        </a>
+
+        <!-- Nav Links -->
+        <nav aria-label="ម៉ឺនុយគ្រប់គ្រង" class="flex flex-col gap-gutter-xs">
+          <a href="AdminDashboard.html" class="flex items-center gap-gutter-md rounded-lg text-light-primary-container hover:bg-light-on-primary-container hover:text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">ផ្ទាំងគ្រប់គ្រង</span>
+          </a>
+
+          <a href="OrdersManagement.html" class="flex items-center gap-gutter-md rounded-lg text-light-primary-container hover:bg-light-on-primary-container hover:text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-lg">ការកុម្ម៉ង់</span>
+          </a>
+
+          <a href="ProductsInventory.html" class="flex items-center gap-gutter-md rounded-lg text-light-primary-container hover:bg-light-on-primary-container hover:text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">potted_plant</span>
+            <span data-design-text-token="label-lg">ផលិតផល និងស្តុក</span>
+          </a>
+
+          <a href="CategoriesManagement.html" class="flex items-center gap-gutter-md rounded-lg text-light-primary-container hover:bg-light-on-primary-container hover:text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg">ប្រភេទផលិតផល</span>
+          </a>
+
+          <a href="CustomersManagement.html" class="flex items-center gap-gutter-md rounded-lg text-light-primary-container hover:bg-light-on-primary-container hover:text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">អតិថិជន</span>
+          </a>
+
+          <a href="#settings" class="flex items-center gap-gutter-md rounded-lg bg-light-surface-container-lowest text-light-primary shadow-sm px-gutter-md py-gutter-sm font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">ការកំណត់</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Storefront Shortcut -->
+      <div class="pt-gutter-lg border-t border-light-on-primary-container">
+        <a href="../home/CustomerHomePage.html" class="flex items-center gap-gutter-sm rounded-lg bg-light-on-primary-container hover:bg-light-secondary text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-primary-container" aria-hidden="true">storefront</span>
+          <span data-design-text-token="label-md">មើលហាងអនឡាញ</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header Bar -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg sticky top-0 z-20">
+        <h1 id="settings" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">ការកំណត់</h1>
+
+        <!-- Primary Save Button -->
+        <!-- COMPONENT: button-primary -->
+        <button id="save-settings-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-lg bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-95">
+          <span id="save-settings-label" data-design-text-token="label-lg">រក្សាទុកការផ្លាស់ប្តូរ</span>
+        </button>
+      </header>
+
+      <!-- Settings Content -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg max-w-4xl">
+
+        <!-- Horizontal Sub-Navigation Tabs -->
+        <nav aria-label="ផ្នែកការកំណត់" class="flex flex-wrap items-center gap-gutter-sm border-b border-light-outline-variant pb-gutter-md">
+          <a href="#store-info" class="subtab-link rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg">
+            <span data-design-text-token="label-lg">ទូទៅ</span>
+          </a>
+          <a href="#delivery-settings" class="subtab-link rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">ការដឹកជញ្ជូន</span>
+          </a>
+          <a href="#payment-settings" class="subtab-link rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">ការទូទាត់</span>
+          </a>
+          <a href="#social-settings" class="subtab-link rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">គណនី Admin</span>
+          </a>
+        </nav>
+
+        <!-- Vertical Stack of Clean White Cards -->
+        <div class="flex flex-col gap-gutter-lg">
+
+          <!-- Card 1: ព័ត៌មានហាង -->
+          <section id="store-info" aria-labelledby="store-info-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+            <h2 id="store-info-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-gutter-md">ព័ត៌មានហាង</h2>
+
+            <!-- Store Logo Upload Box -->
+            <div class="flex items-center gap-gutter-lg">
+              <div class="w-16 h-16 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">eco</span>
+              </div>
+              <div class="flex flex-col items-start gap-gutter-xs">
+                <label for="store-logo-input" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-primary hover:text-light-on-primary cursor-pointer transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload</span>
+                  <span data-design-text-token="label-md">ផ្លាស់ប្តូររូបសញ្ញា</span>
+                </label>
+                <input id="store-logo-input" type="file" accept=".jpg,.jpeg,.png" class="sr-only">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">ទំហំដែលណែនាំ: 200x200px (PNG, JPG)</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="store-name" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">ឈ្មោះហាង</label>
+                <input id="store-name" type="text" value="សួនធម្មជាតិ" class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:bg-light-surface-container-lowest focus:ring-1 focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="store-phone" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">លេខទូរស័ព្ទទំនាក់ទំនង</label>
+                <input id="store-phone" type="tel" value="012 345 678" class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:bg-light-surface-container-lowest focus:ring-1 focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="store-address" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">អាសយដ្ឋានហាង</label>
+                <input id="store-address" type="text" value="ផ្ទះលេខ ៤៥, ផ្លូវ ៣១០, បឹងកេងកង ១, ភ្នំពេញ" class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:bg-light-surface-container-lowest focus:ring-1 focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="store-hours" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">ម៉ោងបើក-បិទ</label>
+                <input id="store-hours" type="text" value="8:00 ព្រឹក - 6:00 ល្ងាច" class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:bg-light-surface-container-lowest focus:ring-1 focus:ring-light-primary">
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 2: ការកំណត់ការដឹកជញ្ជូន -->
+          <section id="delivery-settings" aria-labelledby="delivery-settings-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+            <h2 id="delivery-settings-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-gutter-md">ការកំណត់ការដឹកជញ្ជូន</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-end">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="standard-fee" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">ថ្លៃដឹកជញ្ជូនស្តង់ដារ ($)</label>
+                <input id="standard-fee" type="text" value="$2.00" class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:bg-light-surface-container-lowest focus:ring-1 focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <label for="free-shipping-min" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">ដឹកជញ្ជូនឥតគិតថ្លៃសម្រាប់ការកុម្ម៉ង់ចាប់ពី</label>
+                  <button type="button" role="switch" aria-checked="true" aria-label="បើកការដឹកជញ្ជូនឥតគិតថ្លៃ" class="settings-toggle relative inline-flex h-6 w-11 shrink-0 rounded-full bg-light-primary p-0.5 cursor-pointer transition-colors duration-state-change ease-state-change">
+                    <span class="toggle-thumb inline-block h-5 w-5 rounded-full bg-light-on-primary transform translate-x-5 transition-transform duration-state-change ease-state-change"></span>
+                  </button>
+                </div>
+                <input id="free-shipping-min" type="text" value="$30.00" class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:bg-light-surface-container-lowest focus:ring-1 focus:ring-light-primary">
+              </div>
+            </div>
+
+            <!-- Delivery Time Slots -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">ម៉ោងដឹកជញ្ជូនដែលអាចជ្រើសរើសបាន</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <label class="flex items-center gap-gutter-sm rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm cursor-pointer hover:border-light-primary">
+                  <input type="checkbox" checked class="w-4 h-4 rounded text-light-primary border-light-outline focus:ring-light-primary">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">ព្រឹក (8:00 - 11:30)</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm cursor-pointer hover:border-light-primary">
+                  <input type="checkbox" checked class="w-4 h-4 rounded text-light-primary border-light-outline focus:ring-light-primary">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">រសៀល (1:00 - 4:30)</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm cursor-pointer hover:border-light-primary">
+                  <input type="checkbox" checked class="w-4 h-4 rounded text-light-primary border-light-outline focus:ring-light-primary">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">ល្ងាច (4:30 - 6:30)</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 3: មធ្យោបាយទូទាត់ (គ្មាន API ស្វ័យប្រវត្តិ) -->
+          <section id="payment-settings" aria-labelledby="payment-settings-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+            <h2 id="payment-settings-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-gutter-md">មធ្យោបាយទូទាត់ (គ្មាន API ស្វ័យប្រវត្តិ)</h2>
+
+            <!-- COD Toggle -->
+            <div class="flex items-center justify-between gap-gutter-md rounded-lg bg-light-surface-container-low p-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">payments</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">បង់ប្រាក់ពេលទទួលទំនិញ (COD)</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="បង់ប្រាក់ពេលទទួលទំនិញ (COD)" class="settings-toggle relative inline-flex h-6 w-11 shrink-0 rounded-full bg-light-primary p-0.5 cursor-pointer transition-colors duration-state-change ease-state-change">
+                <span class="toggle-thumb inline-block h-5 w-5 rounded-full bg-light-on-primary transform translate-x-5 transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </div>
+
+            <!-- Bank Transfer Toggle + Details -->
+            <div class="rounded-lg border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">account_balance</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">វេរប្រាក់តាមធនាគារ (Upload បង្កាន់ដៃ)</span>
+                </div>
+                <button type="button" role="switch" aria-checked="true" aria-label="វេរប្រាក់តាមធនាគារ" class="settings-toggle relative inline-flex h-6 w-11 shrink-0 rounded-full bg-light-primary p-0.5 cursor-pointer transition-colors duration-state-change ease-state-change">
+                  <span class="toggle-thumb inline-block h-5 w-5 rounded-full bg-light-on-primary transform translate-x-5 transition-transform duration-state-change ease-state-change"></span>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="bank-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">ឈ្មោះធនាគារ</label>
+                  <input id="bank-name" type="text" value="ធនាគារ ABA" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="account-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">ឈ្មោះគណនី</label>
+                  <input id="account-name" type="text" value="សួនធម្មជាតិ" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="account-number" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">លេខគណនី</label>
+                  <input id="account-number" type="text" value="001 234 567" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+              </div>
+
+              <!-- QR Code Upload Box -->
+              <label for="qr-upload" class="flex items-center justify-center gap-gutter-sm rounded-lg border-2 border-dashed border-light-outline bg-light-surface-container-lowest p-gutter-md text-center cursor-pointer hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">qr_code_2</span>
+                <span id="qr-upload-label" data-design-text-token="label-md" class="font-label text-label-md text-light-primary">រូបភាព QR Code ធនាគារ (សម្រាប់បង្ហាញលើទំព័រ Checkout)</span>
+                <input id="qr-upload" type="file" accept=".jpg,.jpeg,.png" class="sr-only">
+              </label>
+            </div>
+          </section>
+
+          <!-- Card 4: បណ្តាញសង្គម -->
+          <section id="social-settings" aria-labelledby="social-settings-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+            <h2 id="social-settings-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-gutter-md">បណ្តាញសង្គម</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="fb-link" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">តំណភ្ជាប់ Facebook</label>
+                <input id="fb-link" type="url" value="https://facebook.com/suonthommacheat" class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:bg-light-surface-container-lowest focus:ring-1 focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="tg-link" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">តំណភ្ជាប់ Telegram</label>
+                <input id="tg-link" type="url" value="https://t.me/suonthommacheat" class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:bg-light-surface-container-lowest focus:ring-1 focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="tt-link" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">តំណភ្ជាប់ TikTok</label>
+                <input id="tt-link" type="url" value="https://tiktok.com/@suonthommacheat" class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:bg-light-surface-container-lowest focus:ring-1 focus:ring-light-primary">
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggles = document.querySelectorAll('.settings-toggle');
+      toggles.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isChecked = btn.getAttribute('aria-checked') === 'true';
+          var next = !isChecked;
+          btn.setAttribute('aria-checked', String(next));
+          var thumb = btn.querySelector('.toggle-thumb');
+          if (next) {
+            btn.classList.remove('bg-light-surface-container-highest');
+            btn.classList.add('bg-light-primary');
+            if (thumb) {
+              thumb.classList.remove('translate-x-0', 'bg-light-surface-container-lowest');
+              thumb.classList.add('translate-x-5', 'bg-light-on-primary');
+            }
+          } else {
+            btn.classList.remove('bg-light-primary');
+            btn.classList.add('bg-light-surface-container-highest');
+            if (thumb) {
+              thumb.classList.remove('translate-x-5', 'bg-light-on-primary');
+              thumb.classList.add('translate-x-0', 'bg-light-surface-container-lowest');
+            }
+          }
+        });
+      });
+
+      var saveBtn = document.getElementById('save-settings-btn');
+      var saveLabel = document.getElementById('save-settings-label');
+      if (saveBtn && saveLabel) {
+        saveBtn.addEventListener('click', function () {
+          saveLabel.textContent = 'បានរក្សាទុកការផ្លាស់ប្តូរ ✓';
+          setTimeout(function () {
+            saveLabel.textContent = 'រក្សាទុកការផ្លាស់ប្តូរ';
+          }, 1200);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

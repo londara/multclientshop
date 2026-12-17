@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Next.js frontend guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet"><style>:root{--green:#283618;--sage:#606C38;--terra:#A0561A;--bg:#FDF8F3;--soft:#F7F1E8;--line:#E6DDD0;--ink:#1A1C1A;--muted:#4B5548}
+*{box-sizing:border-box}html{scroll-padding-top:72px}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Work Sans","Kantumruy Pro","Khmer UI",system-ui,"Segoe UI",sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:var(--green);color:#fff}.bar div{max-width:1240px;margin:auto;padding:10px 24px;display:flex;gap:8px;align-items:center}.bar b{margin-right:auto;font-weight:600}
+.bar button{font:inherit;font-size:14px;padding:4px 14px;border-radius:8px;border:1px solid #ffffff55;background:none;color:#fff;cursor:pointer}.bar button:hover{background:#ffffff1f}
+:focus-visible{outline:2px solid #BC6C25;outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:0 24px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px}
+nav{position:sticky;top:54px;align-self:start;max-height:calc(100vh - 54px);overflow:auto;padding:40px 0;font-size:14px;line-height:1.5}nav a{display:block;padding:6px 12px;border-radius:6px;color:var(--muted);text-decoration:none}nav a:hover{background:var(--soft)}
+main{padding:40px 0 96px;min-width:0}h1,h2,h3,h4{color:var(--green);line-height:1.35;text-wrap:balance}h1{font-size:34px;margin:0 0 12px}h2{font-size:25px;margin:64px 0 12px}h3{font-size:18px;margin:32px 0 10px}h4{font-size:14px;margin:16px 0 4px}
+p,ul,ol{margin:0 0 14px;max-width:74ch}ul,ol{padding-left:24px}li{margin:5px 0}a{color:var(--terra)}.meta{color:var(--muted)}
+code{font:.88em Consolas,Menlo,monospace;background:var(--soft);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:0 0 16px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow:auto;line-height:1.55;font-size:15px}pre code{background:none;padding:0;overflow-wrap:normal}
+.tw{overflow-x:auto;margin:0 0 20px;border:1px solid var(--line);border-radius:8px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}th,td{text-align:left;vertical-align:top;padding:9px 14px;border-top:1px solid var(--line)}thead th{border:0;background:var(--soft);color:var(--green)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;margin:20px 0 24px}.flow div{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px;line-height:1.45}.flow b{display:block;color:var(--green);font-size:15px}.flow span{color:var(--muted)}.flow div+div:before{content:"→";position:absolute;left:-21px;top:50%;transform:translateY(-50%);color:var(--sage)}
+details.file,details.ep{border:1px solid var(--line);border-radius:8px;background:#fff;margin:0 0 8px}details.file pre{border:0;border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin:0;max-height:640px}
+summary{cursor:pointer;padding:10px 14px}summary:hover{background:var(--soft);border-radius:8px}details.file+p,details.file+ul,details.ep+p{margin-top:16px}
+.ep summary{display:grid;grid-template-columns:64px minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:baseline;list-style:none}.ep summary::-webkit-details-marker{display:none}.ep summary code{background:none;padding:0;font-weight:600}.ep summary span{color:var(--muted);font-size:15px}.ep>div{padding:0 16px 8px;border-top:1px solid var(--line)}.ep pre{background:var(--bg)}
+.m{font-size:12px;text-align:center;border-radius:5px;padding:2px 0;color:#fff;background:#33607C}.POST{background:#4F6B2A}.PUT,.PATCH{background:#8A5A12}.DELETE{background:#A33A2C}
+@media(min-width:901px){.flow[style]{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:900px){.wrap{display:block;padding:0 16px}nav{position:static;max-height:none;padding:16px 0;border-bottom:1px solid var(--line);columns:2}main{padding-top:24px}h1{font-size:28px}.bar div{padding:10px 16px}.flow{grid-template-columns:1fr}.flow div+div:before{content:"↓";left:50%;top:-25px;transform:none}.ep summary{grid-template-columns:64px minmax(0,1fr)}.ep summary span{grid-column:2}}
+@media print{.bar,nav{display:none}.wrap{display:block;padding:0}body{background:#fff;font-size:10.5pt}details.file pre{max-height:none}pre{white-space:pre-wrap}tr{break-inside:avoid}h2,h3,h4{break-after:avoid}}
+td code{white-space:nowrap}
+@media(min-width:901px){.flow{grid-template-columns:repeat(4,1fr)}}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:0 0 20px}.sw div{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:14px;line-height:1.5;padding-bottom:8px}.sw i{display:block;height:52px;border-bottom:1px solid var(--line);margin-bottom:8px}.sw b,.sw span{display:block;padding:0 12px}.sw span{color:var(--muted)}
+details.pg{border:1px solid var(--line);border-radius:8px;background:#fff;margin:0 0 8px}.pg summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:baseline;list-style:none}.pg summary::-webkit-details-marker{display:none}.pg summary code{background:none;padding:0;font-weight:600}.pg summary span{color:var(--muted);font-size:15px}.pg>div{padding:0 16px 8px;border-top:1px solid var(--line)}
+@media(max-width:600px){.pg summary{grid-template-columns:1fr;gap:2px}}</style></head><body>
+<header class="bar"><div><b>Frontend guide</b><button id="all" aria-pressed="false">Open all</button><button id="print">Print</button></div></header>
+<div class="wrap"><nav aria-label="Contents"><a href="#overview">1. How the website works</a><a href="#create">2. Start the project</a><a href="#structure">3. Folder structure</a><a href="#design">4. Colors, fonts and layout</a><a href="#data">5. Getting data from Spring Boot</a><a href="#store">6. Storefront pages</a><a href="#cart">7. The cart</a><a href="#checkout">8. Checkout logic</a><a href="#motion">9. Smooth scrolling and animation</a><a href="#admin">10. Admin pages</a><a href="#changes">11. Every change and error</a><a href="#quality">12. Quality rules</a><a href="#order">13. Build order</a></nav><main>
+<h1>Next.js frontend guide</h1><p>How the website of the flower shop works, how its files are organized, and what each of its 19 pages does. One shop, one admin with staff, cash only.</p><p class="meta">The website is ready in the folder <code>frontend</code>. The code in this guide comes from its real files. To start it, read <a href="../frontend/README.md">README.md</a>.</p>
+<section id="overview"><h2>1. How the website works</h2><p>Next.js shows the pages. Spring Boot does the important work: prices, stock, orders and login. Next.js never connects to PostgreSQL.</p><figure class="flow" role="img" aria-label="The browser opens Next.js, which calls Spring Boot, which uses PostgreSQL and the uploads folder">
+ <div><b>Browser</b><span>The customer or the admin</span></div><div><b>Next.js, port 3000</b><span>Pages, design, cart and animation</span></div><div><b>Spring Boot, port 8080</b><span>Shop rules, login and images</span></div><div><b>Storage</b><span>PostgreSQL and the uploads folder</span></div></figure><p>One Next.js project holds two parts:</p><div class="tw"><table><thead><tr><th>Part</th><th>Who</th><th>Style</th></tr></thead><tbody><tr><td><strong>Storefront</strong>, such as <code>/products</code></td><td>Customers, without login</td><td>Large photos, smooth scrolling, gentle animation</td></tr><tr><td><strong>Admin panel</strong>, at <code>/admin</code></td><td>The admin and the staff, after login</td><td>Fast and simple, normal scrolling</td></tr></tbody></table></div><h3>Two kinds of components</h3><div class="tw"><table><thead><tr><th>Kind</th><th>Runs</th><th>Use it for</th></tr></thead><tbody><tr><td><strong>Server Component</strong> (the normal kind)</td><td>On the server</td><td>Showing products, categories and shop details. Pages open quickly, and Google can read them.</td></tr><tr><td><strong>Client Component</strong> (the file starts with <code>"use client"</code>)</td><td>In the browser too</td><td>Buttons, forms, the cart, animation, and all admin pages</td></tr></tbody></table></div><p>Use a Server Component first. Add <code>"use client"</code> only to the small part that needs a click, typing or animation.</p></section>
+<section id="create"><h2>2. Start the project</h2><h3>1. Check Node.js</h3><p>Next.js 16 needs Node.js 20.9 or newer. Your computer has version 26, so it is ready.</p><h3>2. Commands</h3><pre tabindex="0"><code>cd frontend
+npm install
+npm run dev</code></pre><p>The website then opens at <code>http://localhost:3000</code>.</p><div class="tw"><table><thead><tr><th>Package</th><th>Version checked</th><th>Why we need it</th></tr></thead><tbody><tr><td>Next.js</td><td>16.5.3</td><td>Pages, routing and images</td></tr><tr><td>React</td><td>19.3.1</td><td>Components</td></tr><tr><td>Tailwind CSS</td><td>4.3</td><td>Colors, spacing and layout</td></tr><tr><td>Lenis</td><td>1.3.31</td><td>Smooth scrolling</td></tr><tr><td>Motion</td><td>15.0.3</td><td>Gentle animation</td></tr><tr><td>Lucide</td><td>1.94</td><td>Icons</td></tr><tr><td>shadcn/ui</td><td>radix-nova</td><td>Buttons, fields, windows and tables. The code is copied into <code>src/components/ui</code>, so you can change it. Add another one with <code>npx shadcn add name</code></td></tr></tbody></table></div><h3>3. Connect to Spring Boot</h3><p>The <code>rewrites</code> make the connection. The browser sends everything to port 3000, and Next.js passes <code>/api</code> and <code>/images</code> to Spring Boot. The login cookie then works without CORS.</p><details class="file"><summary><code>next.config.ts</code></summary><pre tabindex="0"><code>import { networkInterfaces } from "node:os";
+import type { NextConfig } from "next";
+
+const BACKEND = process.env.BACKEND_URL ?? "http://localhost:8080";
+
+// The addresses of this computer, so a phone on the same Wi-Fi can use "npm run dev"
+const myAddresses = Object.values(networkInterfaces()).flatMap((list) =&gt; list ?? []).filter((a) =&gt; a.family === "IPv4").map((a) =&gt; a.address);
+
+const nextConfig: NextConfig = {
+  allowedDevOrigins: myAddresses,
+  cacheComponents: true,
+  partialPrefetching: true,
+  images: { unoptimized: true }, // Spring Boot already makes the small copies
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+
+  // The browser uses one address, so the login cookie works without CORS
+  async rewrites() {
+    return [
+      { source: "/api/:path*", destination: `${BACKEND}/api/:path*` },
+      { source: "/images/:path*", destination: `${BACKEND}/images/:path*` },
+    ];
+  },
+};
+
+export default nextConfig;</code></pre></details><p>Put the address in a file named <code>.env.local</code>:</p><pre tabindex="0"><code>BACKEND_URL=http://localhost:8080</code></pre><p><strong>Start Spring Boot first.</strong> Next.js needs it when showing pages. <code>npm run build</code> works without it.</p></section>
+<section id="structure"><h2>3. Folder structure</h2><pre tabindex="0"><code>frontend/
+  components.json                     settings of shadcn/ui
+  next.config.ts                      connection to Spring Boot
+  .env.local                          backend address (not in Git)
+  public/
+    hero.svg                          home picture until you upload a photo
+  src/
+    app/
+      (store)/                        STOREFRONT
+        (main)/                       pages with the full header and footer
+          care/
+            page.tsx
+          order/
+            [code]/
+              page.tsx
+          products/
+            [id]/
+              page.tsx
+            page.tsx
+          layout.tsx
+          page.tsx
+        checkout/
+          layout.tsx
+          page.tsx
+        layout.tsx
+      admin/
+        (panel)/                      pages that need login
+          account/
+            page.tsx
+          categories/
+            page.tsx
+          customers/
+            [id]/
+              page.tsx
+            page.tsx
+          orders/
+            [id]/
+              page.tsx
+            page.tsx
+          products/
+            [id]/
+              page.tsx
+            new/
+              page.tsx
+            page.tsx
+          settings/
+            page.tsx
+          staff/
+            page.tsx
+          layout.tsx
+          page.tsx
+        login/
+          page.tsx
+        layout.tsx
+      error.tsx                       shown when the backend is off
+      globals.css                     colors of the design and Tailwind
+      layout.tsx
+      not-found.tsx                   "page not found"
+      robots.ts                       keeps Google out of the admin
+    components/
+      admin/
+        account.tsx
+        categories.tsx
+        customer-view.tsx
+        customers.tsx
+        dashboard.tsx
+        delivery-slots.tsx
+        image-button.tsx
+        login-form.tsx
+        new-product.tsx
+        order-actions.tsx             complete, cancel, refund, reopen
+        order-status-select.tsx       change the status in the list
+        order-table.tsx
+        order-view.tsx
+        orders.tsx
+        parts.tsx
+        product-editor.tsx
+        product-form.tsx              new and edit product
+        product-photos.tsx            photos: one or many at once
+        product-stock.tsx
+        products.tsx
+        settings.tsx
+        shell.tsx                     login check, side menu, new order alert
+        staff.tsx
+        table.tsx
+        use-pending-orders.ts
+      shared/                         parts for the shop and the admin
+        date-button.tsx
+        dialog.tsx
+        feedback.tsx
+        fields.tsx
+        icon-button.tsx
+        logo.tsx
+        photo.tsx
+        search-form.tsx
+        status-badge.tsx
+      store/                          parts of the shop
+        care-cards.tsx
+        cart-button.tsx
+        cart-drawer.tsx
+        cart-lines.tsx
+        checkout.tsx                  the checkout form
+        footer.tsx
+        header.tsx
+        nav.tsx
+        product-card.tsx
+        product-view.tsx
+        quantity.tsx
+        quick-add.tsx
+        reveal.tsx
+        smooth-scroll.tsx
+        sort-select.tsx
+        tracking.tsx
+        use-cart-check.ts             asks for new prices and stock
+      ui/                             shadcn/ui components
+        alert.tsx
+        avatar.tsx
+        badge.tsx
+        breadcrumb.tsx
+        button.tsx
+        card.tsx
+        checkbox.tsx
+        dialog.tsx
+        empty.tsx
+        field.tsx
+        input-group.tsx
+        input.tsx
+        label.tsx
+        native-select.tsx
+        pagination.tsx
+        radio-group.tsx
+        separator.tsx
+        sheet.tsx
+        skeleton.tsx
+        sonner.tsx
+        spinner.tsx
+        switch.tsx
+        table.tsx
+        textarea.tsx
+    lib/
+      actions.ts                      refreshes the shop after an admin change
+      cart.ts                         the cart
+      client-api.ts                   sends requests from the browser
+      format.ts                       money, dates and order numbers
+      messages.ts                     the Khmer message of an error
+      notice.ts                       small messages at the top
+      status.ts                       order status names and colors
+      store-api.ts                    reads shop data on the server
+      types.ts                        types for the JSON from Spring Boot
+      use-api.ts                      loading and saving in a component
+      use-filters.ts                  list filters in the address
+      utils.ts
+    proxy.ts</code></pre><ul><li>A folder in round brackets, such as <code>(store)</code>, does not appear in the URL. It only gives a group of pages the same layout.</li><li>A folder in square brackets, such as <code>[id]</code>, is a changing value.</li><li>The login page is outside <code>(panel)</code>, so it does not ask for login before showing itself.</li></ul></section>
+<section id="design"><h2>4. Colors, fonts and layout</h2><p>These values come from your <a href="../stitch_khmer_plant_shop_homepage/design_system.md">design system</a>.</p><div class="sw"><div><i style="background:#283618"></i><b>Forest green</b><span>#283618</span><span>Headings, main buttons</span></div><div><i style="background:#606C38"></i><b>Soft sage</b><span>#606C38</span><span>Secondary items</span></div><div><i style="background:#BC6C25"></i><b>Terracotta</b><span>#BC6C25</span><span>Prices and badges</span></div><div><i style="background:#FDF8F3"></i><b>Cream</b><span>#FDF8F3</span><span>Page background</span></div><div><i style="background:#F7F1E8"></i><b>Soft surface</b><span>#F7F1E8</span><span>Panels, table headers</span></div><div><i style="background:#E6DDD0"></i><b>Line</b><span>#E6DDD0</span><span>Borders</span></div></div><details class="file"><summary><code>src/app/globals.css</code></summary><pre tabindex="0"><code>@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&amp;:is(.dark *));
+
+/* ---------- 1. The colors of the design (stitch .../design_system.md) ---------- */
+:root {
+  --forest: #283618;
+  --terracotta: #bc6c25;
+  --forest-dark: color-mix(in oklab, var(--forest) 75%, black);
+  --price: color-mix(in oklab, var(--terracotta) 65%, black);
+
+  /* ---------- 2. The same colors for the shadcn components ---------- */
+  --background: #fdf8f3;
+  --foreground: #1a1c1a;
+  --card: #ffffff;
+  --card-foreground: #1a1c1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1c1a;
+  --primary: var(--forest);
+  --primary-foreground: #ffffff;
+  --secondary: #eaefe2;
+  --secondary-foreground: var(--forest);
+  --muted: #f7f1e8;
+  --muted-foreground: #4b5548;
+  --accent: #eaefe2;
+  --accent-foreground: var(--forest);
+  --destructive: #ba1a1a;
+  --border: #e6ddd0;
+  --input: #e6ddd0;
+  --ring: var(--forest);
+  --radius: 8px;
+}
+
+/* "inline" keeps the formula, so the shop colors from the settings also work here */
+@theme inline {
+  --color-forest: var(--forest);
+  --color-forest-dark: var(--forest-dark);
+  --color-terracotta: var(--terracotta);
+  --color-price: var(--price);
+  --color-sage: #606c38;
+  --color-cream: #fdf8f3;
+  --color-soft: #f7f1e8;
+  --color-sand: #f1e9dd;
+  --color-leaf: #eaefe2;
+  --color-mist: #e4ead9;
+  --color-peach: #f9ebdd;
+  --color-peach-ink: #6c3b0e;
+  --color-line: #e6ddd0;
+  --color-ink: #1a1c1a;
+  --color-danger-soft: #ffdad6;
+  --color-danger-ink: #93000a;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-4xl: 9999px;
+
+  --font-sans: var(--font-noto-khmer), sans-serif;
+  --font-heading: var(--font-kantumruy), sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground;
+    line-height: 1.65; /* Khmer vowels need space above and below */
+  }
+
+  h1,
+  h2,
+  h3,
+  label,
+  legend,
+  th {
+    @apply font-heading;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  a:focus-visible {
+    @apply rounded-sm outline-2 outline-offset-2 outline-terracotta;
+  }
+
+  /* No small arrows in number fields */
+  input[type="number"] {
+    appearance: textfield;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="search"]::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.65;
+  }
+}
+
+/* Admin tables: on a phone every row is a card, with the column name before each value */
+@layer components {
+  /* Below 1280px there is no room for a wide table: each row becomes a small card */
+  @media (width &lt; 80rem) {
+    .cards,
+    .cards tbody {
+      display: block;
+    }
+
+    .cards thead {
+      display: none;
+    }
+
+    .cards tr {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+      gap: 0.875rem 1rem;
+      padding: 1.125rem 1.25rem;
+    }
+
+    .cards td {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .cards td::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--muted-foreground);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 400;
+    }
+  }
+}
+
+/* The open list of a dropdown. Phones and older browsers show their own list */
+@supports (appearance: base-select) {
+  @media (pointer: fine) {
+    select,
+    ::picker(select) {
+      appearance: base-select;
+    }
+
+    select {
+      align-items: center;
+    }
+
+    /* The components draw their own arrow */
+    select::picker-icon {
+      display: none;
+    }
+
+    ::picker(select) {
+      margin-block: 0.375rem;
+      padding: 0.375rem;
+      border: 1px solid #b9ab94;
+      border-radius: 0.75rem;
+      background: white;
+      color: var(--foreground);
+      box-shadow: 0 10px 28px rgb(26 28 22 / 0.14);
+    }
+
+    select option {
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+    }
+
+    select option:hover,
+    select option:focus-visible {
+      background: var(--muted);
+      outline: none;
+    }
+
+    select option:checked {
+      background: var(--secondary);
+      color: var(--forest);
+      font-weight: 600;
+    }
+  }
+}
+
+/* A product description can have empty lines */
+@utility text-lines {
+  white-space: pre-line;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}</code></pre></details><p>Tailwind then creates classes such as <code>bg-forest</code>, <code>text-terracotta</code>, <code>border-line</code> and <code>font-heading</code>.</p><details class="file"><summary><code>src/app/layout.tsx</code></summary><pre tabindex="0"><code>import type { Metadata } from "next";
+import { Kantumruy_Pro, Noto_Sans_Khmer } from "next/font/google";
+import "./globals.css";
+
+const heading = Kantumruy_Pro({ subsets: ["khmer", "latin"], variable: "--font-kantumruy" });
+const body = Noto_Sans_Khmer({ subsets: ["khmer", "latin"], variable: "--font-noto-khmer" });
+
+export const metadata: Metadata = {
+  title: { default: "សួនធម្មជាតិ", template: "%s | សួនធម្មជាតិ" },
+  description: "ហាងលក់ដើមឈើ និងផ្កា ដឹកជញ្ជូនដល់ផ្ទះ",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    &lt;html lang="km" className={`${heading.variable} ${body.variable}`}&gt;
+      &lt;body&gt;{children}&lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre></details><h3>Layout rules</h3><ul><li>Below 1280px, each row of an admin table becomes a small card, so nothing is cut off on a phone or tablet.</li><li>Content is at most 1280px wide, with 32px side space on a computer and 16px on a phone.</li><li>Design the phone first. Products show 2 in a row on a phone, 3 on a tablet and 4 on a computer.</li><li>Corners are 8px, borders are 1px, and shadows are very light.</li><li>Buttons and fields are 40px high with a mouse. On a phone the main buttons and fields are at least 44px, so they are easy to tap.</li><li>For small text, use a darker terracotta such as <code>#A0561A</code>. The normal one is hard to read at small sizes on cream.</li><li>If the admin changes the shop colors in settings, the storefront layout sets <code>--color-forest</code> and <code>--color-terracotta</code> from those settings.</li></ul></section>
+<section id="data"><h2>5. Getting data from Spring Boot</h2><div class="tw"><table><thead><tr><th>Where</th><th>File</th><th>Use it for</th></tr></thead><tbody><tr><td>On the server</td><td><code>store-api.ts</code></td><td>Shop details, categories and products</td></tr><tr><td>In the browser</td><td><code>client-api.ts</code></td><td>Cart check, checkout, order tracking, and everything in the admin panel</td></tr></tbody></table></div><h3>Reading shop data on the server</h3><p><code>"use cache"</code> keeps the answer for a short time, so pages open quickly. A tag lets us refresh it when the admin changes something.</p><details class="file"><summary><code>src/lib/store-api.ts</code></summary><pre tabindex="0"><code>import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+import { connection } from "next/server";
+import type { Category, Page, ProductCard, ProductDetail, Shop } from "./types";
+
+const BACKEND = process.env.BACKEND_URL ?? "http://localhost:8080";
+
+async function read&lt;T&gt;(path: string): Promise&lt;T | null&gt; {
+  const res = await fetch(`${BACKEND}/api/store${path}`);
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`Backend error ${res.status}: ${path}`);
+  return res.json();
+}
+
+/** Kept for about one minute. The admin pages refresh it earlier with refreshShop(). */
+async function readCached&lt;T&gt;(path: string): Promise&lt;T | null&gt; {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("shop");
+  return read&lt;T&gt;(path);
+}
+
+// connection() waits for a real visitor, so "npm run build" works without Spring Boot
+
+export async function getShop() {
+  await connection();
+  const shop = await readCached&lt;Shop&gt;("/shop");
+  if (!shop) throw new Error("The shop settings are missing");
+  return shop;
+}
+
+export async function getCategories() {
+  await connection();
+  return (await readCached&lt;Category[]&gt;("/categories")) ?? [];
+}
+
+export type ProductQuery = { search?: string; categoryId?: number; sort?: string; page?: number; size?: number };
+
+export async function getProducts(query: ProductQuery) {
+  await connection();
+  const params = new URLSearchParams();
+  for (const [name, value] of Object.entries(query)) {
+    if (value !== undefined &amp;&amp; value !== "") params.set(name, String(value));
+  }
+  const path = `/products?${params}`;
+  // Every search is different, so it is not kept
+  const products = query.search ? await read&lt;Page&lt;ProductCard&gt;&gt;(path) : await readCached&lt;Page&lt;ProductCard&gt;&gt;(path);
+  return products ?? { items: [], page: 0, size: 0, totalItems: 0, totalPages: 0 };
+}
+
+export async function getProduct(id: string) {
+  await connection();
+  if (!/^\d{1,15}$/.test(id)) return null;
+  return readCached&lt;ProductDetail&gt;(`/products/${id}`);
+}</code></pre></details><p>Next.js and Spring Boot each keep shop data for about a minute, so a sold-out label can be about two minutes late. A visitor who returns after a quiet time can see an older page once. This is safe, because price and stock are always checked live at checkout.</p><h3>Types for every answer</h3><p>These names and fields match the Java classes in the backend. <code>| null</code> means that the value can be empty, so the page must handle it. For example, a product without a photo has <code>imageUrl: null</code>, and needs a placeholder picture.</p><details class="file"><summary><code>src/lib/types.ts</code></summary><pre tabindex="0"><code>// Money is always in cents. Dates are "2026-12-31", delivery times "08:00:00", and moments ISO text in UTC.
+export type OrderStatus = "pending" | "preparing" | "delivering" | "completed" | "cancelled";
+export type Role = "ADMIN" | "STAFF";
+
+export type Page&lt;T&gt; = { items: T[]; page: number; size: number; totalItems: number; totalPages: number };
+export type Audit = { createdAt: string; createdBy: string | null; updatedAt: string; updatedBy: string | null };
+export type ImageSaved = { imageUrl: string };
+
+// ---------- Shop ----------
+export type Shop = {
+  shopName: string; logoUrl: string | null; themePrimary: string | null; themeAccent: string | null;
+  heroTitle: string | null; heroText: string | null; heroImageUrl: string | null;
+  phone: string | null; email: string | null; address: string | null; openingHours: string | null;
+  deliveryFeeCents: number; freeDeliveryOn: boolean; freeDeliveryMinCents: number;
+  facebookUrl: string | null; tiktokUrl: string | null; instagramUrl: string | null;
+};
+export type Category = { id: number; name: string; imageUrl: string | null; productCount: number };
+export type ProductCard = {
+  id: number; name: string; unitLabel: string | null; imageUrl: string | null;
+  priceCents: number; priceFrom: boolean; soldOut: boolean;
+};
+export type Photo = { imageUrl: string; smallImageUrl: string; altText: string | null };
+export type ShopSize = { variantId: number; sizeName: string; priceCents: number; soldOut: boolean };
+export type ProductDetail = {
+  id: number; categoryId: number; categoryName: string; name: string; description: string | null;
+  unitLabel: string | null; careLight: string | null; careWater: string | null; carePlacement: string | null;
+  images: Photo[]; variants: ShopSize[];
+};
+export type DeliveryTime = { id: number; name: string; startTime: string; endTime: string };
+
+// ---------- Cart and orders ----------
+export type CartLine = {
+  variantId: number; productId: number | null; name: string | null; size: string | null;
+  imageUrl: string | null; unitPriceCents: number; quantity: number; available: boolean;
+};
+export type CartResult = { items: CartLine[]; subtotalCents: number; deliveryFeeCents: number; totalCents: number };
+export type OrderPlaced = { orderNumber: number; trackingCode: string; totalCents: number };
+export type OrderItem = { name: string; size: string; unitPriceCents: number; quantity: number; lineTotalCents: number };
+export type Tracking = {
+  orderNumber: number; status: OrderStatus; deliveryDate: string; deliveryTime: string; items: OrderItem[];
+  subtotalCents: number; deliveryFeeCents: number; totalCents: number; createdAt: string;
+};
+
+// ---------- Admin ----------
+export type Login = { token: string; tokenType: string; expiresInSeconds: number; role: Role };
+export type Me = { fullName: string; email: string; avatarUrl: string | null; role: Role };
+export type Staff = {
+  id: number; fullName: string; email: string; role: Role; active: boolean; lastLoginAt: string | null; audit: Audit;
+};
+export type OrderRow = {
+  id: number; orderNumber: number; contactName: string; contactPhone: string; totalCents: number;
+  status: OrderStatus; cashReceivedCents: number | null; refundCents: number | null;
+  deliveryDate: string; deliveryTime: string; createdAt: string;
+};
+export type OrderList = { orders: Page&lt;OrderRow&gt;; statusCounts: Record&lt;OrderStatus, number&gt; };
+export type PendingCount = { pending: number; newestOrderId: number };
+export type Dashboard = {
+  ordersToday: number; waiting: number; revenueThisMonthCents: number; lowStockCount: number; latestOrders: OrderRow[];
+};
+export type OrderEvent = { from: OrderStatus | null; to: OrderStatus; note: string | null; at: string; by: string | null };
+export type OrderDetail = {
+  id: number; orderNumber: number; trackingCode: string; status: OrderStatus; customerId: number;
+  contactName: string; contactPhone: string; deliveryAddress: string; deliveryDate: string; deliveryTime: string;
+  items: OrderItem[]; subtotalCents: number; deliveryFeeCents: number; totalCents: number;
+  cancelReason: string | null; cashReceivedCents: number | null; cashReceivedAt: string | null; cashNote: string | null;
+  refundCents: number | null; refundReason: string | null; refundedAt: string | null;
+  createdAt: string; history: OrderEvent[]; audit: Audit;
+};
+export type ProductRow = {
+  id: number; name: string; categoryName: string; imageUrl: string | null; minPriceCents: number;
+  maxPriceCents: number; totalStock: number; lowStock: boolean; visible: boolean;
+};
+export type AdminSize = { id: number; sizeName: string; priceCents: number; stockQty: number; lowStockLevel: number };
+export type AdminPhoto = { id: number; imageUrl: string; smallImageUrl: string; altText: string | null };
+export type AdminProduct = {
+  id: number; categoryId: number; name: string; description: string | null; unitLabel: string | null;
+  careLight: string | null; careWater: string | null; carePlacement: string | null; visible: boolean;
+  variants: AdminSize[]; images: AdminPhoto[]; audit: Audit;
+};
+export type Stock = { variantId: number; stockQty: number };
+export type StockMovement = {
+  id: number; changeQty: number; reason: "order" | "cancel" | "restock" | "correction"; note: string | null;
+  orderNumber: number | null; createdAt: string; createdBy: string | null;
+};
+export type AdminCategory = {
+  id: number; name: string; description: string | null; imageUrl: string | null;
+  active: boolean; sortOrder: number; productCount: number; audit: Audit;
+};
+export type CustomerRow = {
+  id: number; fullName: string; phone: string; latestAddress: string | null; orderCount: number;
+  totalSpentCents: number; frequent: boolean; createdAt: string;
+};
+export type CustomerList = {
+  customers: Page&lt;CustomerRow&gt;; totalCustomers: number; newThisMonth: number; frequentCustomers: number;
+};
+export type CustomerDetail = {
+  id: number; fullName: string; phone: string; latestAddress: string | null;
+  createdAt: string; updatedAt: string; orders: OrderRow[];
+};
+export type Settings = { shop: Shop; audit: Audit };
+export type AdminDeliveryTime = {
+  id: number; name: string; startTime: string; endTime: string; active: boolean; sortOrder: number; audit: Audit;
+};</code></pre></details><h3>Sending requests from the browser</h3><p>This one function handles JSON, images and errors for the whole website. The browser adds the JWT cookie by itself, so there is no token in this code.</p><details class="file"><summary><code>src/lib/client-api.ts</code></summary><pre tabindex="0"><code>export class ApiError extends Error {
+  constructor(
+    public status: number,
+    public code: string,
+    public detail: string | null = null, // Khmer message from Spring Boot
+    public fields: Record&lt;string, string&gt; = {}, // Khmer message for each wrong field
+  ) {
+    super(code);
+  }
+}
+
+/** Sends a request from the browser. The browser adds the login cookie by itself. */
+export async function api&lt;T = void&gt;(method: string, path: string, body?: unknown): Promise&lt;T&gt; {
+  const headers: Record&lt;string, string&gt; = {};
+  let payload: BodyInit | undefined;
+  if (body instanceof FormData) {
+    payload = body; // image upload
+  } else if (body !== undefined) {
+    headers["Content-Type"] = "application/json";
+    payload = JSON.stringify(body);
+  }
+
+  let res: Response;
+  try {
+    res = await fetch(path, { method, headers, body: payload, cache: "no-store" });
+  } catch {
+    throw new ApiError(0, "NETWORK"); // no internet
+  }
+  const text = await res.text();
+
+  if (!res.ok) {
+    let problem: { code?: string; detail?: string; fields?: Record&lt;string, string&gt; } = {};
+    try {
+      problem = JSON.parse(text);
+    } catch {
+      /* the answer was not JSON */
+    }
+    // A missing or old login gives 401 with an empty answer
+    const code = problem.code ?? (res.status === 401 ? "LOGIN_REQUIRED" : "UNKNOWN");
+    if (code === "LOGIN_REQUIRED") openLoginPage(true);
+    throw new ApiError(res.status, code, problem.code ? problem.detail : null, problem.fields);
+  }
+  return (text ? JSON.parse(text) : undefined) as T;
+}
+
+/** A full page load, so private data from the old login is removed from the browser memory. */
+export function openLoginPage(comeBack = false) {
+  const { pathname, search } = window.location;
+  if (pathname !== "/admin/login") window.location.replace(comeBack ? `/admin/login?next=${encodeURIComponent(pathname + search)}` : "/admin/login");
+}
+
+/** Uploads one photo in the field "file". */
+export function upload&lt;T&gt;(path: string, file: File, altText?: string) {
+  const form = new FormData();
+  form.set("file", file);
+  if (altText) form.set("altText", altText);
+  return api&lt;T&gt;("POST", path, form);
+}</code></pre></details><h3>Showing errors in Khmer</h3><p>Spring Boot already sends the Khmer message in <code>detail</code>, and one message for each wrong field in <code>fields</code>. Show that text. Use <code>code</code> only to decide what the page does next. Next.js needs its own text only when Spring Boot did not answer.</p><pre tabindex="0"><code>{
+  "status": 400,
+  "code": "INVALID_INPUT",
+  "detail": "ព័ត៌មានខ្លះមិនត្រឹមត្រូវ",
+  "fields": { "name": "..." }
+}</code></pre><details class="file"><summary><code>src/lib/messages.ts</code></summary><pre tabindex="0"><code>import { ApiError } from "./client-api";
+
+/** Texts for problems where Spring Boot did not answer. */
+const own: Record&lt;string, string&gt; = {
+  NETWORK: "មិនអាចភ្ជាប់បានទេ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្តងទៀត",
+  LOGIN_REQUIRED: "សូមចូលគណនីម្តងទៀត",
+};
+
+export function messageFor(error: unknown) {
+  if (error instanceof ApiError) {
+    const text = error.detail ?? own[error.code];
+    if (text) return text;
+  }
+  return "មានបញ្ហាកើតឡើង សូមព្យាយាមម្តងទៀត";
+}
+
+/** Some codes belong to one field, so the message is shown under it. */
+const fieldOfCode: Record&lt;string, string&gt; = {
+  INVALID_PHONE: "phone",
+  EMAIL_USED: "email",
+  WRONG_PASSWORD: "currentPassword",
+  NAME_USED: "name",
+  NOTE_REQUIRED: "note",
+  REASON_REQUIRED: "reason",
+  REFUND_TOO_LARGE: "amountCents",
+  INVALID_CATEGORY: "categoryId",
+  INVALID_TIME: "endTime",
+};
+
+export function fieldErrors(error: unknown): Record&lt;string, string&gt; {
+  if (!(error instanceof ApiError)) return {};
+  const field = fieldOfCode[error.code];
+  return field ? { ...error.fields, [field]: messageFor(error) } : error.fields;
+}
+
+export const codeOf = (error: unknown) =&gt; (error instanceof ApiError ? error.code : "UNKNOWN");</code></pre></details><p>In a list, the field name contains its position, such as <code>variants[0].priceCents</code> or <code>items[2].quantity</code>. <a href="#changes">Section 11</a> lists every code.</p><details class="file"><summary><code>src/lib/format.ts</code></summary><pre tabindex="0"><code>const ZONE = "Asia/Phnom_Penh";
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+const day = new Intl.DateTimeFormat("en-CA", { timeZone: ZONE }); // 2026-12-31
+const clock = new Intl.DateTimeFormat("en-GB", { timeZone: ZONE, hour: "2-digit", minute: "2-digit" });
+const MONTHS = ["មករា", "កុម្ភៈ", "មីនា", "មេសា", "ឧសភា", "មិថុនា", "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ"];
+
+export const money = (cents: number) =&gt; usd.format(cents / 100); // 2500 -&gt; $25.00
+export const shortMoney = (cents: number) =&gt; money(cents).replace(/\.00$/, ""); // 2500 -&gt; $25
+export const orderNumber = (n: number) =&gt; `#ORD-${n}`; // 1042 -&gt; #ORD-1042
+export const shortTime = (time: string) =&gt; time.slice(0, 5); // 08:00:00 -&gt; 08:00
+
+/** "2026-12-18" or a moment in UTC -&gt; 18 ធ្នូ 2026, in Phnom Penh time */
+export function dateText(value: string) {
+  const [year, month, date] = (value.length &gt; 10 ? day.format(new Date(value)) : value).split("-");
+  return `${Number(date)} ${MONTHS[Number(month) - 1]} ${year}`;
+}
+
+export const momentText = (value: string) =&gt; `${dateText(value)} ម៉ោង ${clock.format(new Date(value))}`;
+
+/** The date in Phnom Penh, some days from now: 2026-12-18 */
+export const dateFromNow = (days: number) =&gt; day.format(new Date(Date.now() + days * 86_400_000));
+
+/** +85512345678 -&gt; 012 345 678 */
+export function phoneText(phone: string) {
+  const digits = phone.replace(/^\+855/, "0");
+  return digits.replace(/^(\d{3})(\d{3})(\d+)$/, "$1 $2 $3");
+}
+
+/** "25" or "25.50" -&gt; 2500 or 2550. Returns null if it is not an amount. */
+export function toCents(text: string) {
+  return /^\d{1,7}(\.\d{1,2})?$/.test(text.trim()) ? Math.round(Number(text) * 100) : null;
+}
+
+export const toDollars = (cents: number) =&gt; (cents / 100).toFixed(2);</code></pre></details><h3>Refreshing the shop after an admin change</h3><p>After saving a product, category, photo, stock or setting, the admin page calls <code>refreshShop()</code>. It checks the login first, because anyone could try to call it.</p><details class="file"><summary><code>src/lib/actions.ts</code></summary><pre tabindex="0"><code>"use server";
+
+import { updateTag } from "next/cache";
+import { cookies } from "next/headers";
+
+const BACKEND = process.env.BACKEND_URL ?? "http://localhost:8080";
+
+/** Shows an admin change in the shop now. Checks the login, because anyone could call this. */
+export async function refreshShop() {
+  const token = (await cookies()).get("admin_token")?.value;
+  if (!token) return;
+  const res = await fetch(`${BACKEND}/api/admin/me`, {
+    headers: { Authorization: `Bearer ${token}` },
+    cache: "no-store",
+  });
+  if (res.ok) updateTag("shop");
+}</code></pre></details></section>
+<section id="store"><h2>6. Storefront pages</h2><p>Select a page to see its content, logic and endpoints. The header and footer are on every page, and use <code>GET /api/store/shop</code>.</p><details class="pg"><summary><code>/</code><span>Homepage</span></summary><div><h4>Design</h4><p>Screen <a href="../stitch_khmer_plant_shop_homepage/_1/code.html">_1</a>. Remove the Telegram link.</p><h4>Shows</h4><ul><li>Large banner photo, heading and button</li><li>Categories</li><li>Best-selling products</li><li>Shop contact details</li></ul><h4>Logic</h4><ol><li>Load the shop, categories and best sellers on the server, at the same time.</li><li>Show the banner photo first, because it is the largest item.</li><li>Sections appear gently while scrolling.</li></ol><h4>Backend endpoints</h4><ul><li><code>GET /api/store/shop</code></li><li><code>GET /api/store/categories</code></li><li><code>GET /api/store/products?sort=best-selling</code></li></ul></div></details><details class="pg"><summary><code>/products</code><span>Product list</span></summary><div><h4>Design</h4><p>No design yet. Use the same colors, cards and buttons as the other screens.</p><h4>Shows</h4><ul><li>Search box, category buttons and sorting</li><li>Product cards with photo, name and price</li><li>More pages at the bottom</li></ul><h4>Logic</h4><ol><li>Keep the search and category in the URL, such as <code>/products?categoryId=1&amp;page=0</code>. Customers can then share the link and use the Back button.</li><li>Wait about 300 ms after typing before searching.</li><li>If <code>priceFrom</code> is true, show "from" before the price.</li><li>Sort with <code>newest</code>, <code>price</code> or <code>best-selling</code>. Any other word gives 400.</li><li><code>totalPages</code> tells how many pages there are. Page numbers start at 0.</li><li>If nothing is found, say so and offer a button to clear the filters.</li></ol><h4>Backend endpoints</h4><ul><li><code>GET /api/store/products</code></li><li><code>GET /api/store/categories</code></li></ul></div></details><details class="pg"><summary><code>/products/[id]</code><span>One product</span></summary><div><h4>Design</h4><p>Screen <a href="../stitch_khmer_plant_shop_homepage/_2/code.html">_2</a></p><h4>Shows</h4><ul><li>Photo gallery</li><li>Sizes, price and quantity</li><li>Care guide: light, water and place</li><li>"Add to cart" bar that stays visible on a phone</li></ul><h4>Logic</h4><ol><li>If the product does not exist, show the "not found" page.</li><li>Choosing a size changes the price.</li><li>A sold-out size cannot be selected. The real stock number is never sent, so the cart check tells if the quantity is too high.</li><li>Adding to the cart opens the cart drawer. Nothing is saved on the server yet.</li></ol><h4>Backend endpoints</h4><ul><li><code>GET /api/store/products/{id}</code></li></ul></div></details><details class="pg"><summary><code>/checkout</code><span>Cart and checkout on one page</span></summary><div><h4>Design</h4><p>Screen <a href="../stitch_khmer_plant_shop_homepage/_3/code.html">_3</a>. Remove bank transfer and receipt upload. Show "cash on delivery" as a fixed note.</p><h4>Shows</h4><ul><li>Cart items with quantity and remove buttons</li><li>Name, phone, address, date and delivery time</li><li>Subtotal, delivery fee and total cash to pay</li></ul><h4>Logic</h4><ol><li>If the cart is empty, show a link to the products. Do not call <code>cart/check</code>, because an empty list gives 400.</li><li>Ask Spring Boot for current prices each time the cart changes.</li><li>If an item has <code>available: false</code>, keep Confirm disabled until the customer lowers the quantity or removes it.</li><li>Load the delivery times when a date is chosen. If the list is empty, ask for another date.</li><li>Send the order. See section 8 for the full steps.</li></ol><h4>Backend endpoints</h4><ul><li><code>POST /api/store/cart/check</code></li><li><code>GET /api/store/delivery-slots</code></li><li><code>POST /api/store/orders</code></li></ul></div></details><details class="pg"><summary><code>/care</code><span>How to care for plants</span></summary><div><h4>Design</h4><p>No design yet. The menu of the Stitch screens has this link.</p><h4>Shows</h4><ul><li>General advice about light, water and place</li><li>A button to the products</li></ul><h4>Logic</h4><ul><li>The text is in <code>src/app/(store)/(main)/care/page.tsx</code>. The advice for one plant comes from the product itself.</li></ul></div></details><details class="pg"><summary><code>/order/[code]</code><span>Order confirmation and tracking</span></summary><div><h4>Design</h4><p>No design yet. Use the same colors, cards and buttons as the other screens.</p><h4>Shows</h4><ul><li>Thank-you message after a new order</li><li>Order number, items and cash to pay</li><li>Current step: pending, preparing, delivering or completed</li></ul><h4>Logic</h4><ol><li>Load the order from the browser with <code>client-api.ts</code>, and do not cache it. The backend limits requests for each visitor, so this must not come from the Next.js server.</li><li>Tell the customer to keep the link.</li><li>If the order was cancelled, say so clearly.</li><li>Tell search engines not to list this page.</li></ol><h4>Backend endpoints</h4><ul><li><code>GET /api/store/orders/{trackingCode}</code></li></ul></div></details></section>
+<section id="cart"><h2>7. The cart</h2><p>The cart stays in the customer's browser until they order. It remembers <strong>which size and how many</strong>. It does not decide the price.</p><details class="file"><summary><code>src/lib/cart.ts</code></summary><pre tabindex="0"><code>"use client";
+
+import { useSyncExternalStore } from "react";
+
+export type CartItem = { variantId: number; quantity: number };
+
+// The limits of Spring Boot
+export const MAX_QUANTITY = 99;
+const MAX_SIZES = 50;
+
+const KEY = "cart";
+const EMPTY: CartItem[] = [];
+const listeners = new Set&lt;() =&gt; void&gt;();
+let savedText: string | null = null;
+let savedItems: CartItem[] = EMPTY;
+
+function parse(text: string | null): CartItem[] {
+  try {
+    const items: unknown = text ? JSON.parse(text) : EMPTY;
+    if (!Array.isArray(items)) return EMPTY;
+    return items.filter((i) =&gt; Number.isInteger(i?.variantId) &amp;&amp; Number.isInteger(i?.quantity) &amp;&amp; i.quantity &gt; 0);
+  } catch {
+    return EMPTY;
+  }
+}
+
+function read(): CartItem[] {
+  const text = localStorage.getItem(KEY);
+  if (text !== savedText) {
+    savedText = text;
+    savedItems = parse(text);
+  }
+  return savedItems;
+}
+
+function write(items: CartItem[]) {
+  localStorage.setItem(KEY, JSON.stringify(items));
+  listeners.forEach((update) =&gt; update());
+}
+
+function subscribe(update: () =&gt; void) {
+  listeners.add(update);
+  window.addEventListener("storage", update); // another tab changed the cart
+  return () =&gt; {
+    listeners.delete(update);
+    window.removeEventListener("storage", update);
+  };
+}
+
+/** The cart remembers which size and how many. Prices always come from Spring Boot. */
+export const useCart = () =&gt; useSyncExternalStore(subscribe, read, () =&gt; EMPTY);
+
+export function setQuantity(variantId: number, quantity: number) {
+  const items = read();
+  const next = { variantId, quantity: Math.min(quantity, MAX_QUANTITY) };
+  if (quantity &lt; 1) write(items.filter((i) =&gt; i.variantId !== variantId));
+  else if (items.some((i) =&gt; i.variantId === variantId)) write(items.map((i) =&gt; (i.variantId === variantId ? next : i)));
+  else if (items.length &lt; MAX_SIZES) write([...items, next]);
+}
+
+export function addToCart(variantId: number, quantity = 1) {
+  const now = read().find((i) =&gt; i.variantId === variantId)?.quantity ?? 0;
+  setQuantity(variantId, now + quantity);
+}
+
+export const clearCart = () =&gt; write([]);
+
+// ---------- Is the cart drawer open? ----------
+let open = false;
+const drawerListeners = new Set&lt;() =&gt; void&gt;();
+
+export function showCart(value: boolean) {
+  open = value;
+  drawerListeners.forEach((update) =&gt; update());
+}
+
+export const useCartOpen = () =&gt;
+  useSyncExternalStore(
+    (update) =&gt; {
+      drawerListeners.add(update);
+      return () =&gt; drawerListeners.delete(update);
+    },
+    () =&gt; open,
+    () =&gt; false,
+  );</code></pre></details><ul><li>The header badge shows the total quantity from <code>useCart()</code>.</li><li>The cart drawer gets names, photos and prices from <code>POST /api/store/cart/check</code>.</li><li>If an item has <code>available: false</code>, keep it in the cart with a clear message. It is sold out, has too little stock, or is no longer sold. The totals do not include it.</li><li>A very old item can have <code>name: null</code>. Show "this item is no longer sold" and a remove button.</li><li>One cart can have 50 different sizes, and 99 of each. Spring Boot refuses more.</li></ul></section>
+<section id="checkout"><h2>8. Checkout logic</h2><ol><li>The customer fills in the form. Next.js checks empty fields for quick help. Spring Boot checks everything again.</li><li>The page shows the total from <code>cart/check</code>. This is the total the customer agrees to.</li><li>When they press Confirm, the button is disabled and shows that it is working.</li><li>Next.js sends the order with a <code>checkoutKey</code>. If the internet fails and the customer tries again, the same key is used, so only one order is created.</li><li>If it works, clear the cart and the key, then open the tracking page.</li><li>If it fails, keep everything the customer typed and show the Khmer message. Keep the same key.</li><li>If the total, an item or the delivery time changed, load that part again. The customer then confirms again. Never send the order again by itself with a new total.</li><li>The tracking page shows what was really ordered. This matters if the first try was saved, but the internet failed before the answer arrived.</li></ol><details class="file"><summary><code>src/components/store/checkout.tsx</code></summary><pre tabindex="0"><code>"use client";
+
+import { Banknote, CircleCheck, Wallet, Truck } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useLayoutEffect, useState } from "react";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Empty, FormError, LoadError } from "@/components/shared/feedback";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Skeleton } from "@/components/ui/skeleton";
+import { SelectField, TextField } from "@/components/shared/fields";
+import { clearCart, useCart } from "@/lib/cart";
+import { api } from "@/lib/client-api";
+import { dateFromNow, shortTime } from "@/lib/format";
+import { codeOf } from "@/lib/messages";
+import type { DeliveryTime, OrderPlaced } from "@/lib/types";
+import { useAction, useInBrowser, useLoad } from "@/lib/use-api";
+import { CartLines, Totals } from "./cart-lines";
+import { useCartCheck } from "./use-cart-check";
+
+const KEY = "checkoutKey";
+
+/** The same key is sent again after a network problem, so only one order is created. */
+function getCheckoutKey() {
+  const saved = sessionStorage.getItem(KEY);
+  if (saved) return saved;
+  const key = newId();
+  sessionStorage.setItem(KEY, key);
+  return key;
+}
+
+/** crypto.randomUUID() needs HTTPS or localhost. This also works on a phone in the same Wi-Fi. */
+function newId() {
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] &amp; 0x0f) | 0x40;
+  b[8] = (b[8] &amp; 0x3f) | 0x80;
+  const hex = Array.from(b, (n) =&gt; n.toString(16).padStart(2, "0")).join("");
+  return hex.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
+}
+
+export function Checkout() {
+  const inBrowser = useInBrowser(); // the cart is only in the browser
+  return inBrowser ? &lt;CheckoutForm /&gt; : &lt;Skeleton className="h-96" /&gt;;
+}
+
+function CheckoutForm() {
+  const router = useRouter();
+  const items = useCart();
+  const cart = useCartCheck(items);
+  const { run, busy, message, fields, error } = useAction();
+  const [done, setDone] = useState(false);
+  const [date, setDate] = useState(() =&gt; dateFromNow(1));
+  const [slotId, setSlotId] = useState("");
+  const slots = useLoad&lt;DeliveryTime[]&gt;(date ? `/api/store/delivery-slots?date=${date}` : null);
+
+  // Next.js keeps this page in memory. Start fresh when the customer comes back
+  useLayoutEffect(() =&gt; () =&gt; setDone(false), []);
+
+  if (done) return &lt;Skeleton className="h-96" /&gt;;
+  if (items.length === 0)
+    return (
+      &lt;div className="rounded-lg border bg-white"&gt;
+        &lt;Empty text="កន្ត្រករបស់អ្នកនៅទទេ។"&gt;
+          &lt;Link href="/products" className={buttonVariants()}&gt;មើលផលិតផល&lt;/Link&gt;
+        &lt;/Empty&gt;
+      &lt;/div&gt;
+    );
+
+  const allAvailable = cart.result?.items.every((i) =&gt; i.available) ?? false;
+  const slot = slots.data?.find((s) =&gt; String(s.id) === slotId);
+
+  async function submit(event: React.SubmitEvent&lt;HTMLFormElement&gt;) {
+    event.preventDefault();
+    if (!cart.result || !cart.isCurrent || !slot) return;
+    const form = new FormData(event.currentTarget);
+    const expectedTotalCents = cart.result.totalCents; // the total that the customer sees
+    await run(async () =&gt; {
+      try {
+        const order = await api&lt;OrderPlaced&gt;("POST", "/api/store/orders", {
+          checkoutKey: getCheckoutKey(),
+          name: form.get("name"),
+          phone: form.get("phone"),
+          address: form.get("address"),
+          deliveryDate: date,
+          deliverySlotId: slot.id,
+          items,
+          expectedTotalCents,
+        });
+        sessionStorage.removeItem(KEY);
+        setDone(true);
+        clearCart();
+        router.push(`/order/${order.trackingCode}?new=1`);
+      } catch (e) {
+        // Show the new prices, stock or times. The customer then confirms again
+        if (["TOTAL_CHANGED", "OUT_OF_STOCK", "ITEM_UNAVAILABLE"].includes(codeOf(e))) cart.recheck();
+        if (["SLOT_UNAVAILABLE", "DATE_IN_PAST"].includes(codeOf(e))) slots.reload();
+        throw e;
+      }
+    });
+  }
+
+  const title = "mb-7 flex items-center gap-2 text-[22px] font-semibold";
+  const icon = "inline-flex size-9 items-center justify-center rounded-full bg-leaf text-forest";
+  const card = "rounded-lg border bg-white p-5 shadow-xs sm:p-10";
+
+  return (
+    &lt;form onSubmit={submit} className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[7fr_5fr] lg:gap-10"&gt;
+      &lt;div className="flex min-w-0 flex-col gap-7"&gt;
+        &lt;section className={card}&gt;
+          &lt;h2 className={title}&gt;&lt;span className={icon}&gt;&lt;Truck className="size-4" aria-hidden /&gt;&lt;/span&gt;ព័ត៌មានដឹកជញ្ជូន&lt;/h2&gt;
+          &lt;div className="grid gap-4 sm:grid-cols-2"&gt;
+            &lt;TextField label="ឈ្មោះពេញ" name="name" required maxLength={100} autoComplete="name" placeholder="សុខ ដារ៉ា" error={fields.name} /&gt;
+            &lt;TextField label="លេខទូរស័ព្ទ" name="phone" type="tel" required maxLength={30} autoComplete="tel" placeholder="012 345 678" error={fields.phone} /&gt;
+            &lt;TextField
+              label="អាសយដ្ឋានដឹកជញ្ជូន"
+              name="address"
+              required
+              maxLength={500}
+              autoComplete="street-address"
+              placeholder="ផ្ទះលេខ ១២, ផ្លូវ ២៧១, សង្កាត់ទឹកថ្លា, រាជធានីភ្នំពេញ"
+              error={fields.address}
+              className="sm:col-span-2"
+            /&gt;
+            &lt;TextField
+              label="ថ្ងៃដឹកជញ្ជូន"
+              type="date"
+              required
+              min={dateFromNow(0)}
+              value={date}
+              onChange={(e) =&gt; setDate(e.target.value)}
+              error={fields.deliveryDate}
+            /&gt;
+            &lt;SelectField
+              label="ម៉ោងដឹកជញ្ជូន"
+              required
+              value={slot ? slotId : ""}
+              onChange={(e) =&gt; setSlotId(e.target.value)}
+              disabled={!slots.data?.length}
+              error={fields.deliverySlotId ?? (slots.data?.length === 0 ? "គ្មានម៉ោងទំនេរទេ សូមជ្រើសរើសថ្ងៃផ្សេង" : undefined)}
+            &gt;
+              &lt;option value=""&gt;{slots.loading ? "កំពុងផ្ទុក..." : "សូមជ្រើសរើសម៉ោង"}&lt;/option&gt;
+              {slots.data?.map((s) =&gt; (
+                &lt;option key={s.id} value={s.id}&gt;{s.name} ({shortTime(s.startTime)} - {shortTime(s.endTime)})&lt;/option&gt;
+              ))}
+            &lt;/SelectField&gt;
+          &lt;/div&gt;
+          {Boolean(slots.error) &amp;&amp; &lt;div className="mt-4"&gt;&lt;LoadError error={slots.error} onRetry={slots.reload} /&gt;&lt;/div&gt;}
+        &lt;/section&gt;
+
+        &lt;section className={card}&gt;
+          &lt;h2 className={title}&gt;&lt;span className={icon}&gt;&lt;Wallet className="size-4" aria-hidden /&gt;&lt;/span&gt;មធ្យោបាយទូទាត់&lt;/h2&gt;
+          &lt;RadioGroup defaultValue="cod" aria-label="មធ្យោបាយទូទាត់"&gt;
+            &lt;label className="flex items-center gap-4 rounded-lg border-2 border-forest bg-leaf/40 p-4 font-semibold"&gt;
+              &lt;RadioGroupItem value="cod" className="size-5" /&gt;
+              &lt;Banknote className="size-5 text-forest" aria-hidden /&gt;
+              បង់ប្រាក់ពេលទទួលទំនិញ (COD)
+            &lt;/label&gt;
+          &lt;/RadioGroup&gt;
+        &lt;/section&gt;
+      &lt;/div&gt;
+
+      &lt;section className={`${card} lg:sticky lg:top-24`}&gt;
+        &lt;h2 className="border-b pb-4 text-[22px] font-semibold"&gt;សង្ខេបការកុម្ម៉ង់&lt;/h2&gt;
+        {cart.error ? &lt;div className="py-4"&gt;&lt;LoadError error={cart.error} onRetry={cart.recheck} /&gt;&lt;/div&gt; : &lt;CartLines items={items} result={cart.result} /&gt;}
+        {cart.result &amp;&amp; &lt;div className="border-t pt-4"&gt;&lt;Totals result={cart.result} waiting={!cart.isCurrent} /&gt;&lt;/div&gt;}
+        &lt;div className="mt-6 flex flex-col gap-4"&gt;
+          {Boolean(error) &amp;&amp; &lt;FormError text={message} /&gt;}
+          &lt;Button type="submit" busy={busy} disabled={!cart.isCurrent || !allAvailable} size="lg" className="w-full"&gt;
+            {!busy &amp;&amp; &lt;CircleCheck className="size-5" aria-hidden /&gt;}
+            {busy ? "កំពុងផ្ញើ..." : "បញ្ជាក់ការកុម្ម៉ង់"}
+          &lt;/Button&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+    &lt;/form&gt;
+  );
+}</code></pre></details><p>Checkout also works on a phone in the same Wi-Fi, at an address such as <code>http://192.168.1.5:3000</code>. Use <code>npm run build</code> and <code>npm start</code> for that test.</p></section>
+<section id="motion"><h2>9. Smooth scrolling and animation</h2><h3>Smooth scrolling</h3><p>Lenis goes in the storefront layout only. Admin pages scroll normally. Phones keep their own touch scrolling, and customers who ask for less motion get normal scrolling automatically.</p><details class="file"><summary><code>src/components/store/smooth-scroll.tsx</code></summary><pre tabindex="0"><code>"use client";
+
+import { ReactLenis } from "lenis/react";
+import "lenis/dist/lenis.css";
+import { MotionConfig } from "motion/react";
+
+/** Only for the shop. Visitors who ask for less motion get normal scrolling. */
+export function SmoothScroll({ children }: { children: React.ReactNode }) {
+  return (
+    &lt;MotionConfig reducedMotion="user"&gt;
+      {/* The page behind an open window does not scroll */}
+      &lt;ReactLenis root options={{ anchors: true, prevent: () =&gt; document.body.hasAttribute("data-scroll-locked") }} /&gt;
+      {children}
+    &lt;/MotionConfig&gt;
+  );
+}</code></pre></details><h3>Sections that appear gently</h3><details class="file"><summary><code>src/components/store/reveal.tsx</code></summary><pre tabindex="0"><code>"use client";
+
+import { motion } from "motion/react";
+
+/** A section that appears gently, once. */
+export function Reveal({ children }: { children: React.ReactNode }) {
+  return (
+    &lt;motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+    &gt;
+      {children}
+    &lt;/motion.div&gt;
+  );
+}</code></pre></details><div class="tw"><table><thead><tr><th>Item</th><th>Movement</th><th>Time</th></tr></thead><tbody><tr><td>Buttons</td><td>Color change</td><td>150 ms</td></tr><tr><td>Product card</td><td>Photo zooms to 1.04</td><td>250 ms</td></tr><tr><td>Cart drawer</td><td>Slides in from the side</td><td>250 ms</td></tr><tr><td>Page sections</td><td>Fade in and rise 24px, once</td><td>500 ms</td></tr><tr><td>Checkout and admin</td><td>Almost none</td><td></td></tr></tbody></table></div><ul><li>Do not use <code>Reveal</code> on the homepage banner. It would make the first view slower.</li><li>Animate only <code>opacity</code> and <code>transform</code>. Other changes can be slow on cheaper phones.</li><li>Never animate Khmer letter by letter. The joined characters break.</li><li>Add <code>data-lenis-prevent</code> to the cart drawer and dialogs, so they scroll by themselves.</li></ul><h3>Images</h3><p>Spring Boot already makes a small copy of each photo. Show the small copy in lists, and the large one on the product page. Use <code>unoptimized</code>, so Next.js does not process the same photo again.</p><pre tabindex="0"><code>&lt;Image src={product.imageUrl} alt={product.name}
+       width={600} height={600} unoptimized
+       className="aspect-square w-full object-cover" /&gt;</code></pre><p>Width and height keep the space ready, so the page does not jump. For the banner photo, also add <code>preload</code>.</p></section>
+<section id="admin"><h2>10. Admin pages</h2><h3>Login check with the JWT</h3><ol><li>The login form sends the email and password. Spring Boot answers with a JWT in the cookie <code>admin_token</code>. Page scripts cannot read it.</li><li>Before an admin page opens, <code>src/proxy.ts</code> reads the cookie and asks <code>GET /api/admin/me</code>. Spring Boot checks the signature, the end time (8 hours) and that the account is still active.</li><li>No valid JWT: the login page opens, and after the login the person returns to the same page. Valid JWT: the login page opens the panel.</li><li>If Spring Boot is off, the page shows "try again" and the person stays logged in.</li></ol><p>The secret key stays in the backend only, so there is no second copy in Next.js.</p><details class="file"><summary><code>src/proxy.ts</code></summary><pre tabindex="0"><code>import { NextResponse, type NextRequest } from "next/server";
+import type { Me } from "@/lib/types";
+
+const BACKEND = process.env.BACKEND_URL ?? "http://localhost:8080";
+const COOKIE = "admin_token";
+const LOGIN = "/admin/login";
+
+/**
+ * Checks the login before an admin page is shown.
+ * Not logged in: any admin page opens the login page. Logged in: the login page opens the panel.
+ * Spring Boot still checks every request for data, so this file is not the only protection.
+ */
+export async function proxy(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+  // Links that load early and saves do not need this check
+  if (request.method !== "GET" || request.headers.has("next-router-prefetch")) return NextResponse.next();
+
+  const token = request.cookies.get(COOKIE)?.value;
+  const login = token ? await check(token) : "none";
+  if (login === "unknown") return NextResponse.next(); // the backend is off: the page shows "try again"
+
+  if (pathname === LOGIN) {
+    if (login !== "none") return redirect(request, login.role === "ADMIN" ? "/admin" : "/admin/orders");
+    return forget(NextResponse.next(), token);
+  }
+  if (login === "none") return forget(redirect(request, `${LOGIN}?next=${encodeURIComponent(pathname + withoutRsc(search))}`), token);
+  return NextResponse.next();
+}
+
+/** Asks Spring Boot, because only it knows if a login was ended or an account was switched off. */
+async function check(token: string): Promise&lt;Me | "none" | "unknown"&gt; {
+  try {
+    const res = await fetch(`${BACKEND}/api/admin/me`, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    if (res.status === 401) return "none";
+    return res.ok ? ((await res.json()) as Me) : "unknown";
+  } catch {
+    return "unknown";
+  }
+}
+
+const redirect = (request: NextRequest, path: string) =&gt; NextResponse.redirect(new URL(path, request.url));
+
+/** Removes an old token that does not work any more. */
+function forget(response: NextResponse, token: string | undefined) {
+  if (token) response.cookies.set(COOKIE, "", { path: "/", maxAge: 0, httpOnly: true, sameSite: "strict" });
+  return response;
+}
+
+/** Next.js adds "_rsc" to its own requests. It must not stay in the address. */
+function withoutRsc(search: string) {
+  const params = new URLSearchParams(search);
+  params.delete("_rsc");
+  return params.size &gt; 0 ? `?${params}` : "";
+}
+
+export const config = { matcher: ["/admin", "/admin/:path*"] };</code></pre></details><p>All admin pages run in the browser and always load fresh data. Spring Boot checks the login on every request, so hiding a page is never the only protection.</p><h3>How JWT login works here</h3><ol><li>The login page sends the email and password to Spring Boot.</li><li>Spring Boot returns a JWT in a cookie named <code>admin_token</code>. It ends after 8 hours. The answer also has the token as JSON, for tools such as Swagger. The website does not need it.</li><li>The browser sends this cookie with every request. Next.js code in the browser cannot read it, which keeps it safe.</li><li>Do not save the token in <code>localStorage</code>, and never put <code>JWT_SECRET</code> in the Next.js project.</li></ol><h3>Login check</h3><details class="file"><summary><code>src/components/admin/shell.tsx</code></summary><pre tabindex="0"><code>"use client";
+
+import { LayoutDashboard, Menu, Settings, Shapes, ShoppingBag, Sprout, Store, UserCog, Users } from "lucide-react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { createContext, useContext, useEffect, useState } from "react";
+import { Dialog } from "@/components/shared/dialog";
+import { Empty, LoadError } from "@/components/shared/feedback";
+import { IconButton } from "@/components/shared/icon-button";
+import { Logo } from "@/components/shared/logo";
+import { Photo } from "@/components/shared/photo";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Toaster } from "@/components/ui/sonner";
+import { notify } from "@/lib/notice";
+import type { Me, Shop } from "@/lib/types";
+import { useLoad } from "@/lib/use-api";
+import { cn } from "@/lib/utils";
+import { usePendingOrders } from "./use-pending-orders";
+
+const MENU = [
+  { href: "/admin", text: "ផ្ទាំងគ្រប់គ្រង", Icon: LayoutDashboard, adminOnly: true },
+  { href: "/admin/orders", text: "ការកុម្ម៉ង់", Icon: ShoppingBag },
+  { href: "/admin/products", text: "ផលិតផល និងស្តុក", Icon: Sprout },
+  { href: "/admin/categories", text: "ប្រភេទផលិតផល", Icon: Shapes },
+  { href: "/admin/customers", text: "អតិថិជន", Icon: Users },
+  { href: "/admin/staff", text: "បុគ្គលិក", Icon: UserCog, adminOnly: true },
+  { href: "/admin/settings", text: "ការកំណត់", Icon: Settings, adminOnly: true },
+];
+const ADMIN_PAGES = ["/admin", "/admin/products/new", "/admin/staff", "/admin/settings"];
+
+type Panel = {
+  me: Me;
+  isAdmin: boolean;
+  reloadMe: () =&gt; void;
+  reloadShop: () =&gt; void;
+  newestOrderId: number;
+  recountOrders: () =&gt; void;
+  openMenu: () =&gt; void;
+};
+const PanelContext = createContext&lt;Panel | null&gt;(null);
+
+export function usePanel() {
+  const panel = useContext(PanelContext);
+  if (!panel) throw new Error("usePanel() works only inside the admin panel");
+  return panel;
+}
+
+/** The frame of every admin page. Spring Boot checks each request again, so this only guides the user. */
+export function Shell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { data: me, error, reload } = useLoad&lt;Me&gt;("/api/admin/me", true);
+  const shop = useLoad&lt;Shop&gt;("/api/store/shop", true);
+  const orders = usePendingOrders(me !== undefined, (count) =&gt; notify(`មានការកុម្ម៉ង់ថ្មី! កំពុងរង់ចាំ ${count}`));
+
+  const isAdmin = me?.role === "ADMIN";
+  const staffOnDashboard = me !== undefined &amp;&amp; !isAdmin &amp;&amp; pathname === "/admin";
+  useEffect(() =&gt; {
+    if (staffOnDashboard) router.replace("/admin/orders");
+  }, [staffOnDashboard, router]);
+
+  // After a logout, the Back button can show an old copy of the page. Load it again, so the login is checked
+  useEffect(() =&gt; {
+    const check = (e: PageTransitionEvent) =&gt; e.persisted &amp;&amp; window.location.reload();
+    window.addEventListener("pageshow", check);
+    return () =&gt; window.removeEventListener("pageshow", check);
+  }, []);
+
+  if (!me) return error ? &lt;div className="p-8"&gt;&lt;LoadError error={error} onRetry={reload} /&gt;&lt;/div&gt; : &lt;Skeleton className="h-dvh rounded-none" /&gt;;
+
+  const allowed = isAdmin || !ADMIN_PAGES.includes(pathname);
+  const menu = { shop: shop.data, pathname, isAdmin, pending: orders.pending, onChoose: () =&gt; setMenuOpen(false) };
+  const panel = {
+    me,
+    isAdmin,
+    reloadMe: reload,
+    reloadShop: shop.reload,
+    newestOrderId: orders.newestOrderId,
+    recountOrders: orders.recount,
+    openMenu: () =&gt; setMenuOpen(true),
+  };
+
+  return (
+    &lt;PanelContext value={panel}&gt;
+      &lt;div className="lg:pl-64"&gt;
+        &lt;aside className="fixed inset-y-0 left-0 z-20 hidden w-64 overflow-y-auto bg-forest text-white lg:block"&gt;&lt;SideMenu {...menu} /&gt;&lt;/aside&gt;
+        &lt;Dialog open={menuOpen} onClose={() =&gt; setMenuOpen(false)} title="ម៉ឺនុយ" side="left"&gt;
+          &lt;div className="-m-5 flex-1 overflow-y-auto bg-forest text-white"&gt;&lt;SideMenu {...menu} /&gt;&lt;/div&gt;
+        &lt;/Dialog&gt;
+        {allowed ? children : !staffOnDashboard &amp;&amp; &lt;main className="p-8"&gt;&lt;Empty text="អ្នកមិនមានសិទ្ធិបើកទំព័រនេះទេ។" /&gt;&lt;/main&gt;}
+      &lt;/div&gt;
+      &lt;Toaster position="top-center" /&gt;
+    &lt;/PanelContext&gt;
+  );
+}
+
+type MenuProps = { shop?: Shop; pathname: string; isAdmin: boolean; pending: number; onChoose: () =&gt; void };
+
+function SideMenu({ shop, pathname, isAdmin, pending, onChoose }: MenuProps) {
+  return (
+    &lt;div className="flex min-h-full flex-col p-7"&gt;
+      &lt;p className="flex min-h-9 items-center gap-2 px-2"&gt;
+        &lt;Logo src={shop?.logoUrl} className="size-9" /&gt;
+        &lt;span className="truncate font-heading text-lg font-semibold"&gt;{shop?.shopName}&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;nav aria-label="ម៉ឺនុយគ្រប់គ្រង" className="mt-10 mb-7 flex flex-1 flex-col gap-1"&gt;
+        {MENU.filter((m) =&gt; isAdmin || !m.adminOnly).map(({ href, text, Icon }) =&gt; {
+          const active = href === "/admin" ? pathname === href : pathname.startsWith(href);
+          return (
+            &lt;Link
+              key={href}
+              href={href}
+              onClick={onChoose}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "flex h-10 items-center gap-4 rounded-lg px-4 font-heading text-sm font-semibold text-mist transition-colors hover:bg-forest-dark hover:text-white pointer-coarse:h-12",
+                active &amp;&amp; "bg-white text-forest hover:bg-white hover:text-forest",
+              )}
+            &gt;
+              &lt;Icon className="size-4.5 shrink-0" aria-hidden /&gt;
+              &lt;span className="flex-1"&gt;{text}&lt;/span&gt;
+              {href === "/admin/orders" &amp;&amp; pending &gt; 0 &amp;&amp; (
+                &lt;span aria-label={`${pending} កំពុងរង់ចាំ`} className="min-w-5 rounded-full bg-peach px-1.5 text-center text-xs leading-5 text-peach-ink"&gt;{pending}&lt;/span&gt;
+              )}
+            &lt;/Link&gt;
+          );
+        })}
+      &lt;/nav&gt;
+      &lt;div className="border-t border-forest-dark pt-7"&gt;
+        &lt;a href="/" target="_blank" className="flex h-10 items-center gap-2 rounded-lg bg-forest-dark px-4 font-heading text-xs font-semibold transition-colors hover:bg-sage pointer-coarse:h-12"&gt;
+          &lt;Store className="size-4.5" aria-hidden /&gt;មើលហាងអនឡាញ
+        &lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+/** The white bar with the title, and the content below it. */
+export function PanelPage({ title, actions, children }: { title: string; actions?: React.ReactNode; children: React.ReactNode }) {
+  const { me, isAdmin, openMenu } = usePanel();
+  return (
+    &lt;&gt;
+      &lt;header className="sticky top-0 z-10 flex min-h-18 flex-wrap items-center gap-x-5 gap-y-3 border-b bg-white px-4 py-3 sm:px-8 lg:px-10"&gt;
+        &lt;IconButton label="ម៉ឺនុយ" onClick={openMenu} className="lg:hidden"&gt;&lt;Menu aria-hidden /&gt;&lt;/IconButton&gt;
+        &lt;h1 className="min-w-0 flex-1 truncate text-lg font-semibold sm:text-[22px]"&gt;{title}&lt;/h1&gt;
+        {actions &amp;&amp; &lt;div className="order-last flex w-full flex-wrap gap-2 md:order-none md:w-auto"&gt;{actions}&lt;/div&gt;}
+        &lt;Link href="/admin/account" className="flex items-center gap-4 transition-opacity hover:opacity-80"&gt;
+          &lt;span className="hidden text-right leading-tight sm:block"&gt;
+            &lt;span className="block font-heading text-sm font-semibold"&gt;{me.fullName}&lt;/span&gt;
+            &lt;span className="text-xs text-muted-foreground"&gt;{isAdmin ? "ម្ចាស់ហាង" : "បុគ្គលិក"}&lt;/span&gt;
+          &lt;/span&gt;
+          {me.avatarUrl ? (
+            &lt;Photo src={me.avatarUrl} alt="គណនីរបស់ខ្ញុំ" className="size-10 rounded-full border" /&gt;
+          ) : (
+            &lt;Initial name={me.fullName} label="គណនីរបស់ខ្ញុំ" className="size-10" /&gt;
+          )}
+        &lt;/Link&gt;
+      &lt;/header&gt;
+      &lt;main className="flex flex-col gap-7 p-4 sm:p-8 lg:p-10"&gt;{children}&lt;/main&gt;
+    &lt;/&gt;
+  );
+}
+
+/** The first letter of a name in a circle. */
+export function Initial({ name, label, className = "size-9" }: { name: string; label?: string; className?: string }) {
+  return (
+    &lt;span
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      className={cn("inline-flex shrink-0 items-center justify-center rounded-full bg-leaf font-heading text-sm font-semibold text-forest", className)}
+    &gt;
+      {Array.from(name.trim())[0]}
+    &lt;/span&gt;
+  );
+}</code></pre></details><p>If any later request returns 401, the JWT has ended or was cancelled. Send the person to the login page. Only the login form itself also gives 401, with the code <code>WRONG_LOGIN</code>.</p><h3>Roles</h3><div class="tw"><table><thead><tr><th>Role</th><th>Sees in the menu</th></tr></thead><tbody><tr><td><code>ADMIN</code></td><td>Everything</td></tr><tr><td><code>STAFF</code></td><td>Orders, Products, Categories, Customers and My account</td></tr></tbody></table></div><ul><li><code>GET /api/admin/me</code> returns the role.</li><li>After login, send <code>STAFF</code> to <code>/admin/orders</code>, because the dashboard is only for the admin.</li><li>For <code>STAFF</code>, hide refund, reopen, and the add, edit and delete buttons for products and categories. The stock button stays.</li><li><code>STAFF</code> can use these actions: start preparing, send out, complete, cancel, and change the stock.</li><li>Hiding a button is only for a clean page. Spring Boot checks the role again and answers 403.</li></ul><h3>Author and dates</h3><p>Admin answers contain <code>audit</code> with <code>createdAt</code>, <code>createdBy</code>, <code>updatedAt</code> and <code>updatedBy</code>. Show one small line at the bottom of each detail page, such as "Last changed by Sok, 17 December 2026, 11:25". If the name is empty, show only the date. Show times in Phnom Penh time.</p><h3>New order alert</h3><ol><li>The panel layout calls <code>GET /api/admin/orders/pending-count</code> every 30 seconds.</li><li>It shows the number on the Orders menu.</li><li>If <code>newestOrderId</code> is higher than before, it shows a short message with a link.</li><li>It stops while the browser tab is hidden, and checks again when the tab is opened.</li></ol><h3>Pages</h3><details class="pg"><summary><code>/admin/login</code><span>Log in</span></summary><div><h4>Design</h4><p>No design yet. Use the same colors, cards and buttons as the other screens.</p><h4>Shows</h4><ul><li>Email, password and one button</li></ul><h4>Logic</h4><ol><li>First call <code>GET /api/admin/me</code>. If already logged in, open the dashboard.</li><li>Send the email and password as JSON: <code>api("POST", "/api/admin/login", { email, password })</code>.</li><li>Spring Boot puts the JWT in the cookie. The page does not save anything.</li><li>After success, open <code>/admin</code> for <code>ADMIN</code>, or <code>/admin/orders</code> for <code>STAFF</code>. The answer contains <code>role</code>.</li><li>For 401 and 429, show the Khmer message from Spring Boot. After 10 tries in 15 minutes, the person must wait.</li></ol><h4>Backend endpoints</h4><ul><li><code>GET /api/admin/me</code></li><li><code>POST /api/admin/login</code></li></ul></div></details><details class="pg"><summary><code>/admin</code><span>Dashboard</span></summary><div><h4>Design</h4><p>Screen <a href="../stitch_khmer_plant_shop_homepage/_4/code.html">_4</a>. Remove the bank receipt window.</p><h4>Shows</h4><ul><li>Orders today, waiting orders, monthly revenue and low stock</li><li>Latest orders</li></ul><h4>Logic</h4><ol><li>Load everything with one request.</li><li>Each number links to its list. For example, low stock opens <code>/admin/products?stock=low</code>.</li></ol><h4>Backend endpoints</h4><ul><li><code>GET /api/admin/dashboard</code></li></ul></div></details><details class="pg"><summary><code>/admin/orders</code><span>Order list</span></summary><div><h4>Design</h4><p>Screen <a href="../stitch_khmer_plant_shop_homepage/_5/code.html">_5</a>. Replace the receipt button with the cash received.</p><h4>Shows</h4><ul><li>Status buttons with counts</li><li>Search and date filter</li><li>Order number, customer, total, status and cash received</li></ul><h4>Logic</h4><ol><li>Keep the filters in the URL: <code>status</code>, <code>search</code>, <code>from</code>, <code>to</code>, <code>page</code> and <code>size</code>. Leave out the empty ones.</li><li>The rows are in <code>orders.items</code>. The numbers for the status buttons are in <code>statusCounts</code>, and count all orders.</li><li>On a phone, show each order as a card instead of a wide table.</li></ol><h4>Backend endpoints</h4><ul><li><code>GET /api/admin/orders</code></li><li><code>GET /api/admin/orders/pending-count</code></li></ul></div></details><details class="pg"><summary><code>/admin/orders/[id]</code><span>Order detail and actions</span></summary><div><h4>Design</h4><p>No design yet. Use the same colors, cards and buttons as the other screens.</p><h4>Shows</h4><ul><li>Customer, address, items, total and history</li><li>Only the buttons allowed for the current status</li></ul><h4>Logic</h4><ol><li>Pending: "Start preparing" or "Cancel".</li><li>Preparing: "Send out for delivery" or "Cancel".</li><li>Delivering: "Complete" opens a cash window with the total already filled in. If the amount is different, a note is required. "Cancel" asks whether the stock returns.</li><li>Every cancel needs a reason, and always sends <code>returnStock</code>.</li><li>Completed: "Refund" or "Correct a mistake". Both need a reason, and only <code>ADMIN</code> sees them.</li><li>Cancelled: only "Correct a mistake". It takes the stock again, so it can fail with <code>OUT_OF_STOCK</code>.</li><li>After a refund, show neither button. Check <code>refundCents</code>.</li><li>Every action returns the full order with its new history. Show that answer. No second request is needed.</li><li>If the answer is <code>INVALID_STATUS</code>, another person changed the order first. Load it again.</li></ol><h4>Backend endpoints</h4><ul><li><code>GET /api/admin/orders/{id}</code></li><li><code>PATCH /api/admin/orders/{id}/status</code></li><li><code>POST /api/admin/orders/{id}/complete</code></li><li><code>POST /api/admin/orders/{id}/cancel</code></li><li><code>POST /api/admin/orders/{id}/refund</code></li><li><code>POST /api/admin/orders/{id}/reopen</code></li></ul></div></details><details class="pg"><summary><code>/admin/products</code><span>Products and stock</span></summary><div><h4>Design</h4><p>Screen <a href="../stitch_khmer_plant_shop_homepage/_6/code.html">_6</a></p><h4>Shows</h4><ul><li>Search, category and low-stock filters</li><li>Photo, name, price, stock and show/hide switch</li><li>Add stock window</li></ul><h4>Logic</h4><ol><li>Filter with <code>stock=low</code> or <code>stock=out</code>.</li><li>Stock belongs to a size, not to a product. The list has only the total, so the stock window first loads the product to get its sizes and their ids.</li><li>The stock window asks for the size, the change, such as +20, and a reason: new stock (<code>restock</code>) or wrong number (<code>correction</code>).</li><li>Deleting asks for confirmation first.</li><li>After a change, call <code>refreshShop()</code>.</li></ol><h4>Backend endpoints</h4><ul><li><code>GET /api/admin/products</code></li><li><code>GET /api/admin/products/{id}</code></li><li><code>GET /api/admin/categories</code></li><li><code>PATCH /api/admin/products/{id}/visibility</code></li><li><code>DELETE /api/admin/products/{id}</code></li><li><code>POST /api/admin/variants/{id}/stock</code></li><li><code>GET /api/admin/variants/{id}/stock-movements</code></li></ul></div></details><details class="pg"><summary><code>/admin/products/new</code><span>Add a product</span></summary><div><h4>Design</h4><p>No design yet. Use the same colors, cards and buttons as the other screens.</p><h4>Shows</h4><ul><li>Name, category, description, unit and care guide</li><li>Sizes, each with price, stock and low-stock level</li></ul><h4>Logic</h4><ol><li>At least one size is needed, and at most 20. Two sizes cannot have the same name.</li><li>The admin types dollars, such as 25.00. Send cents, such as 2500: <code>Math.round(Number(value) * 100)</code>.</li><li>Choose up to 10 photos in the form, also many at once. They are sent one after another after the product is saved, because photos need a product ID. If one fails, the product stays saved and the edit page opens, so you can add it again.</li></ol><h4>Backend endpoints</h4><ul><li><code>POST /api/admin/products</code></li><li><code>GET /api/admin/categories</code></li></ul></div></details><details class="pg"><summary><code>/admin/products/[id]</code><span>Edit a product and its photos</span></summary><div><h4>Design</h4><p>No design yet. Use the same colors, cards and buttons as the other screens.</p><h4>Shows</h4><ul><li>The same form. Stock is shown, but changed in the stock window</li><li>Photos with upload, order and delete</li></ul><h4>Logic</h4><ol><li>Fill the form from <code>GET</code>, and send all of it back, with <strong>every size and its <code>id</code></strong>. A size that is missing from the list is removed from the shop.</li><li>A new size has no <code>id</code>, and starts with 0 stock. Add its stock afterwards.</li><li>To remove a size, leave it out. Ask first. Old orders keep it.</li><li>Before upload, check the file type and the 5 MB limit for quick help. Spring Boot checks again.</li><li>Send the photo with <code>FormData</code>, in the field <code>file</code>.</li><li>One product can have 10 photos. Upload them one after another.</li><li>A photo description can be given only at upload. To change it, delete the photo and upload it again.</li><li>The first photo is the main photo. The star button makes another photo the main one.</li><li>After a change, call <code>refreshShop()</code>.</li></ol><h4>Backend endpoints</h4><ul><li><code>GET /api/admin/products/{id}</code></li><li><code>PUT /api/admin/products/{id}</code></li><li><code>GET /api/admin/categories</code></li><li><code>POST /api/admin/products/{id}/images</code></li><li><code>PUT /api/admin/products/{id}/images/order</code></li><li><code>DELETE /api/admin/products/{id}/images/{imageId}</code></li></ul></div></details><details class="pg"><summary><code>/admin/categories</code><span>Categories</span></summary><div><h4>Design</h4><p>Screen <a href="../stitch_khmer_plant_shop_homepage/_7/code.html">_7</a></p><h4>Shows</h4><ul><li>Photo, name, number of products and active switch</li><li>Add and edit window</li></ul><h4>Logic</h4><ol><li>The active switch uses <code>PUT</code>, so it also sends the name, description and <code>sortOrder</code>.</li><li>The photo has its own request. For a new category, save first, then upload with the new id.</li><li>If a category still has products, Spring Boot returns 409. Deleted products also count, so this can happen when the number shows 0. Explain that the products must be moved, or the category switched off.</li><li>After a change, call <code>refreshShop()</code>.</li></ol><h4>Backend endpoints</h4><ul><li><code>GET /api/admin/categories</code></li><li><code>POST /api/admin/categories</code></li><li><code>PUT /api/admin/categories/{id}</code></li><li><code>POST /api/admin/categories/{id}/image</code></li><li><code>DELETE /api/admin/categories/{id}</code></li></ul></div></details><details class="pg"><summary><code>/admin/customers</code><span>Customer list</span></summary><div><h4>Design</h4><p>Screen <a href="../stitch_khmer_plant_shop_homepage/_8/code.html">_8</a></p><h4>Shows</h4><ul><li>Total, new and frequent customers</li><li>Name, phone, number of orders and total spent</li></ul><h4>Logic</h4><ol><li>Search by name or phone.</li><li>Select a customer to open their history.</li></ol><h4>Backend endpoints</h4><ul><li><code>GET /api/admin/customers</code></li></ul></div></details><details class="pg"><summary><code>/admin/customers/[id]</code><span>Customer history</span></summary><div><h4>Design</h4><p>The purchase history window in screen <a href="../stitch_khmer_plant_shop_homepage/_8/code.html">_8</a></p><h4>Shows</h4><ul><li>Contact details and past orders</li></ul><h4>Logic</h4><ol><li>Each order links to its detail page.</li></ol><h4>Backend endpoints</h4><ul><li><code>GET /api/admin/customers/{id}</code></li></ul></div></details><details class="pg"><summary><code>/admin/staff</code><span>Staff accounts (ADMIN only)</span></summary><div><h4>Design</h4><p>No design yet. Use the same colors, cards and buttons as the other screens.</p><h4>Shows</h4><ul><li>Name, email, last login and active switch</li><li>Add, edit and new password windows</li></ul><h4>Logic</h4><ol><li>Staff are stopped with the switch, not deleted. The switch sends the name and email too.</li><li>A stopped person, or a person with a new password or email, is logged out at once.</li><li>The password needs at least 12 characters. The admin gives it to the person, who can change it in My account.</li><li>For 409 <code>EMAIL_USED</code>, show the message beside the email field.</li></ol><h4>Backend endpoints</h4><ul><li><code>GET /api/admin/staff</code></li><li><code>POST /api/admin/staff</code></li><li><code>PUT /api/admin/staff/{id}</code></li><li><code>PUT /api/admin/staff/{id}/password</code></li></ul></div></details><details class="pg"><summary><code>/admin/settings</code><span>Shop settings</span></summary><div><h4>Design</h4><p>Screen <a href="../stitch_khmer_plant_shop_homepage/_9/code.html">_9</a>. Remove the bank account, QR code and payment switches.</p><h4>Shows</h4><ul><li>Name, logo, colors, banner and contact</li><li>Delivery fee and free delivery rule</li><li>Delivery times</li><li>Social links, without Telegram</li></ul><h4>Logic</h4><ol><li>Spring Boot returns <code>{ shop, audit }</code>. The form values are in <code>shop</code>.</li><li>Spring Boot saves <strong>all 15 fields together</strong>. A missing text is emptied, and a missing number gives 400. If each part has its own Save button, start from the saved values and change only that part. See <a href="#changes">section 11</a>.</li><li>The logo and banner have their own request, so they are not part of the form.</li><li>A delivery time can be switched off, but not deleted.</li><li>Warn the admin before leaving with unsaved changes.</li><li>After saving, call <code>refreshShop()</code>.</li></ol><h4>Backend endpoints</h4><ul><li><code>GET /api/admin/settings</code></li><li><code>PUT /api/admin/settings</code></li><li><code>POST /api/admin/settings/images/{type}</code></li><li><code>GET /api/admin/delivery-slots</code></li><li><code>POST /api/admin/delivery-slots</code></li><li><code>PUT /api/admin/delivery-slots/{id}</code></li></ul></div></details><details class="pg"><summary><code>/admin/account</code><span>Admin profile and password</span></summary><div><h4>Design</h4><p>No design yet. Use the same colors, cards and buttons as the other screens.</p><h4>Shows</h4><ul><li>Name, email and photo</li><li>Change password</li><li>Log out</li></ul><h4>Logic</h4><ol><li>Changing the name, email or password always asks for the current password.</li><li>After a new password, open the login page.</li><li>After saving the profile, call <code>GET /api/admin/me</code>. If it gives 401, the email was changed, so open the login page.</li></ol><h4>Backend endpoints</h4><ul><li><code>GET /api/admin/me</code></li><li><code>PUT /api/admin/me</code></li><li><code>PUT /api/admin/me/password</code></li><li><code>POST /api/admin/me/avatar</code></li><li><code>POST /api/admin/logout</code></li></ul></div></details></section>
+<section id="changes"><h2>11. Every change and error</h2><p>This section lists all 28 ways to save, change or delete something in the admin panel. Customers have only one: placing an order, in <a href="#checkout">section 8</a>.</p><h3>Rules for every change</h3><ul><li><strong><code>PUT</code> replaces everything.</strong> Send all fields from the table, also those that did not change. An empty optional text is saved as empty.</li><li><strong><code>PATCH</code> changes one thing</strong>, such as the status.</li><li>Disable the button while a request is running, so nothing is sent twice.</li><li>If it works, show the answer, and say that it was saved. If it fails, keep the form and show the Khmer message.</li><li>Do not show the new value before Spring Boot answers. If a switch fails, put it back.</li><li>Products, categories, stock and settings also call <code>refreshShop()</code>, so customers see the change.</li></ul><h3>Change one part and keep the rest</h3><p>For example, the settings page. The form starts with the saved values and sends all 15 fields again:</p><details class="file"><summary><code>src/components/admin/settings.tsx</code></summary><pre tabindex="0"><code>"use client";
+
+import Link from "next/link";
+import { useId, useState } from "react";
+import { FormError, LoadError } from "@/components/shared/feedback";
+import { TextArea, TextField, Toggle } from "@/components/shared/fields";
+import { Logo } from "@/components/shared/logo";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { api, upload } from "@/lib/client-api";
+import { toDollars } from "@/lib/format";
+import { notify } from "@/lib/notice";
+import type { Settings, Shop } from "@/lib/types";
+import { updateShop, useAction, useLoad } from "@/lib/use-api";
+import { DeliverySlots } from "./delivery-slots";
+import { ImageButton, ImageDrop } from "./image-button";
+import { readMoney } from "./order-actions";
+import { AuditNote, Card } from "./parts";
+import { PanelPage, usePanel } from "./shell";
+
+const PATH = "/api/admin/settings";
+// The colors of the design, when the shop did not choose its own
+const PRIMARY = "#283618";
+const ACCENT = "#bc6c25";
+
+const TABS = [
+  { id: "general", text: "ទូទៅ" },
+  { id: "delivery", text: "ការដឹកជញ្ជូន" },
+  { id: "home", text: "ទំព័រដើម" },
+  { id: "social", text: "បណ្តាញសង្គម" },
+];
+
+export function SettingsView() {
+  const { reloadShop } = usePanel();
+  const formId = useId();
+  const { data, error, reload, setData } = useLoad&lt;Settings&gt;(PATH);
+  const { run, busy, message, fields } = useAction();
+
+  if (!data)
+    return &lt;PanelPage title="ការកំណត់"&gt;{error ? &lt;LoadError error={error} onRetry={reload} /&gt; : &lt;Skeleton className="h-96" /&gt;}&lt;/PanelPage&gt;;
+
+  async function save(form: FormData, freeDeliveryOn: boolean) {
+    await run(async () =&gt; {
+      const text = (name: keyof Shop) =&gt; String(form.get(name));
+      // PUT replaces everything, so all 15 fields are sent
+      const saved = await api&lt;Settings&gt;("PUT", PATH, {
+        shopName: text("shopName"),
+        themePrimary: text("themePrimary"),
+        themeAccent: text("themeAccent"),
+        heroTitle: text("heroTitle"),
+        heroText: text("heroText"),
+        phone: text("phone"),
+        email: text("email"),
+        address: text("address"),
+        openingHours: text("openingHours"),
+        deliveryFeeCents: readMoney(form, "deliveryFeeCents"),
+        freeDeliveryOn,
+        freeDeliveryMinCents: readMoney(form, "freeDeliveryMinCents"),
+        facebookUrl: text("facebookUrl"),
+        tiktokUrl: text("tiktokUrl"),
+        instagramUrl: text("instagramUrl"),
+      });
+      setData(saved);
+      notify("បានរក្សាទុក");
+      reloadShop();
+      await updateShop();
+    });
+  }
+
+  return (
+    &lt;PanelPage title="ការកំណត់" actions={&lt;Button type="submit" form={formId} busy={busy}&gt;រក្សាទុកការផ្លាស់ប្តូរ&lt;/Button&gt;}&gt;
+      &lt;div className="flex max-w-204 flex-col gap-7"&gt;
+        &lt;Tabs /&gt;
+        &lt;FormError text={message} /&gt;
+        &lt;SettingsCards formId={formId} shop={data.shop} fields={fields} onSave={save} onImage={() =&gt; { reload(); reloadShop(); }} /&gt;
+        &lt;AuditNote audit={data.audit} /&gt;
+      &lt;/div&gt;
+    &lt;/PanelPage&gt;
+  );
+}
+
+/** Jumps to a part of the page. */
+function Tabs() {
+  const [active, setActive] = useState(TABS[0].id);
+  return (
+    &lt;nav aria-label="ផ្នែកនៃការកំណត់" className="flex flex-wrap gap-2 border-b pb-4"&gt;
+      {TABS.map((t) =&gt; (
+        &lt;Button
+          key={t.id}
+          variant={t.id === active ? "default" : "outline"}
+          className="h-9 rounded-full px-4"
+          onClick={() =&gt; {
+            setActive(t.id);
+            document.getElementById(t.id)?.scrollIntoView({ behavior: "smooth" });
+          }}
+        &gt;
+          {t.text}
+        &lt;/Button&gt;
+      ))}
+      &lt;Button asChild variant="outline" className="h-9 rounded-full px-4"&gt;&lt;Link href="/admin/account"&gt;គណនី Admin&lt;/Link&gt;&lt;/Button&gt;
+    &lt;/nav&gt;
+  );
+}
+
+type CardsProps = {
+  formId: string;
+  shop: Shop;
+  fields: Record&lt;string, string&gt;;
+  onSave: (form: FormData, freeDeliveryOn: boolean) =&gt; Promise&lt;void&gt;;
+  onImage: () =&gt; void;
+};
+
+/**
+ * The form is empty, and every field names it with form={formId}. The delivery times and photos are
+ * between the fields but are saved alone, and a form cannot be inside another form.
+ */
+function SettingsCards({ formId, shop, fields, onSave, onImage }: CardsProps) {
+  const [free, setFree] = useState(shop.freeDeliveryOn);
+  const field = (name: keyof Shop) =&gt; ({ form: formId, name, defaultValue: String(shop[name] ?? ""), error: fields[name] });
+
+  return (
+    &lt;&gt;
+      &lt;form
+        hidden
+        id={formId}
+        onSubmit={(e: React.SubmitEvent&lt;HTMLFormElement&gt;) =&gt; {
+          e.preventDefault();
+          void onSave(new FormData(e.currentTarget), free);
+        }}
+      /&gt;
+
+      &lt;Card id="general" title="ព័ត៌មានហាង"&gt;
+        &lt;LogoUpload src={shop.logoUrl} onChange={onImage} /&gt;
+        &lt;div className="grid gap-4 md:grid-cols-2"&gt;
+          &lt;TextField label="ឈ្មោះហាង" required maxLength={100} {...field("shopName")} /&gt;
+          &lt;TextField label="លេខទូរស័ព្ទទំនាក់ទំនង" type="tel" maxLength={50} placeholder="012 345 678" {...field("phone")} /&gt;
+          &lt;TextField label="អាសយដ្ឋានហាង" maxLength={500} placeholder="ផ្ទះលេខ ផ្លូវ សង្កាត់ ខណ្ឌ" {...field("address")} /&gt;
+          &lt;TextField label="ម៉ោងបើក-បិទ" maxLength={200} placeholder="8:00 ព្រឹក - 6:00 ល្ងាច" {...field("openingHours")} /&gt;
+          &lt;TextField label="អ៊ីមែល" type="email" maxLength={200} {...field("email")} /&gt;
+        &lt;/div&gt;
+      &lt;/Card&gt;
+
+      &lt;Card id="delivery" title="ការកំណត់ការដឹកជញ្ជូន"&gt;
+        &lt;div className="mb-7 grid gap-4 md:grid-cols-2"&gt;
+          &lt;TextField label="ថ្លៃដឹកជញ្ជូនស្តង់ដារ ($)" required inputMode="decimal" {...field("deliveryFeeCents")} defaultValue={toDollars(shop.deliveryFeeCents)} /&gt;
+          &lt;TextField
+            label="ឥតគិតថ្លៃ ចាប់ពី ($)"
+            required
+            inputMode="decimal"
+            {...field("freeDeliveryMinCents")}
+            defaultValue={toDollars(shop.freeDeliveryMinCents)}
+            action={&lt;Toggle label="ដឹកជញ្ជូនឥតគិតថ្លៃ" checked={free} onChange={setFree} /&gt;}
+          /&gt;
+        &lt;/div&gt;
+        &lt;DeliverySlots /&gt;
+      &lt;/Card&gt;
+
+      &lt;Card id="home" title="ទំព័រដើម និងពណ៌"&gt;
+        &lt;div className="grid gap-4 md:grid-cols-2"&gt;
+          &lt;TextField label="ចំណងជើងធំ" maxLength={200} placeholder="នាំយកធម្មជាតិស្រស់បំព្រងចូលក្នុងផ្ទះអ្នក" {...field("heroTitle")} className="md:col-span-2" /&gt;
+          &lt;TextArea label="អត្ថបទខាងក្រោម" maxLength={500} {...field("heroText")} className="md:col-span-2" /&gt;
+          &lt;TextField label="ពណ៌ចម្បង" type="color" {...field("themePrimary")} defaultValue={shop.themePrimary ?? PRIMARY} hint="ត្រូវតែងងឹត ព្រោះអក្សរលើវាពណ៌ស" /&gt;
+          &lt;TextField label="ពណ៌តម្លៃ" type="color" {...field("themeAccent")} defaultValue={shop.themeAccent ?? ACCENT} /&gt;
+          &lt;HeroUpload src={shop.heroImageUrl} onChange={onImage} /&gt;
+        &lt;/div&gt;
+      &lt;/Card&gt;
+
+      &lt;Card id="social" title="បណ្តាញសង្គម"&gt;
+        &lt;div className="grid gap-4 md:grid-cols-3"&gt;
+          &lt;TextField label="តំណភ្ជាប់ Facebook" type="url" maxLength={300} placeholder="https://facebook.com/..." {...field("facebookUrl")} /&gt;
+          &lt;TextField label="តំណភ្ជាប់ Instagram" type="url" maxLength={300} placeholder="https://instagram.com/..." {...field("instagramUrl")} /&gt;
+          &lt;TextField label="តំណភ្ជាប់ TikTok" type="url" maxLength={300} placeholder="https://tiktok.com/@..." {...field("tiktokUrl")} /&gt;
+        &lt;/div&gt;
+      &lt;/Card&gt;
+    &lt;/&gt;
+  );
+}
+
+/** A photo is saved at once, not with the form. */
+function useImageUpload(type: "logo" | "hero", onChange: () =&gt; void) {
+  const { run, busy, message } = useAction();
+  const [wrong, setWrong] = useState("");
+  const onChoose = ([file]: File[]) =&gt; {
+    setWrong("");
+    void run(async () =&gt; {
+      await upload(`${PATH}/images/${type}`, file);
+      notify("បានប្តូររូបភាព");
+      onChange();
+      await updateShop();
+    });
+  };
+  return { busy, text: wrong || message, onChoose, onWrong: setWrong };
+}
+
+type ImageProps = { src: string | null; onChange: () =&gt; void };
+
+function LogoUpload({ src, onChange }: ImageProps) {
+  const { text, ...image } = useImageUpload("logo", onChange);
+  return (
+    &lt;div className="mb-7 flex flex-wrap items-center gap-x-7 gap-y-3"&gt;
+      &lt;Logo src={src} look="dark" className="size-16" /&gt;
+      &lt;div className="flex flex-col items-start gap-1"&gt;
+        &lt;ImageButton text="ផ្លាស់ប្តូររូបសញ្ញា" {...image} /&gt;
+        &lt;p className="text-sm text-muted-foreground"&gt;ទំហំដែលណែនាំ: 200x200px (PNG, JPG)&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;FormError text={text} /&gt;
+    &lt;/div&gt;
+  );
+}
+
+function HeroUpload({ src, onChange }: ImageProps) {
+  const { text, ...image } = useImageUpload("hero", onChange);
+  return (
+    &lt;div className="flex flex-col gap-2 md:col-span-2"&gt;
+      &lt;span className="font-heading text-sm font-semibold"&gt;រូបភាពធំ (រូបផ្តេក យ៉ាងតិច 1200 px)&lt;/span&gt;
+      &lt;ImageDrop text={src ? "ប្តូររូបភាព" : "បញ្ចូលរូបភាពទំព័រដើម"} preview={src} {...image} /&gt;
+      &lt;FormError text={text} /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></details><p>Use the same way for the category, delivery time and staff switches: take the row, change <code>active</code>, and send all fields in the table.</p><h3>All changes</h3><h4>Orders</h4><div class="tw"><table><thead><tr><th>Change</th><th>Request</th><th>Send</th><th>Notes</th></tr></thead><tbody><tr><td>Start preparing</td><td><code>PATCH /api/admin/orders/{id}/status</code></td><td><code>status</code></td><td>Send <code>preparing</code>. Show the order from the answer</td></tr><tr><td>Send out for delivery</td><td><code>PATCH /api/admin/orders/{id}/status</code></td><td><code>status</code></td><td>Send <code>delivering</code>. Show the order from the answer</td></tr><tr><td>Complete</td><td><code>POST /api/admin/orders/{id}/complete</code></td><td><code>cashReceivedCents</code>, <code>note</code></td><td>The note is needed only if the cash is different from the total</td></tr><tr><td>Cancel</td><td><code>POST /api/admin/orders/{id}/cancel</code></td><td><code>reason</code>, <code>returnStock</code></td><td>Both are always sent. Before delivery, send <code>returnStock: true</code>. During delivery, ask the person</td></tr><tr><td>Refund (ADMIN)</td><td><code>POST /api/admin/orders/{id}/refund</code></td><td><code>amountCents</code>, <code>reason</code></td><td>Only once. The order stays completed</td></tr><tr><td>Reopen (ADMIN)</td><td><code>POST /api/admin/orders/{id}/reopen</code></td><td><code>reason</code></td><td>For a completed or cancelled order without a refund. It returns to its earlier status</td></tr></tbody></table></div><h4>Products and stock</h4><div class="tw"><table><thead><tr><th>Change</th><th>Request</th><th>Send</th><th>Notes</th></tr></thead><tbody><tr><td>Add a product</td><td><code>POST /api/admin/products</code></td><td><code>name</code>, <code>categoryId</code>, <code>description</code>, <code>unitLabel</code>, <code>careLight</code>, <code>careWater</code>, <code>carePlacement</code>, <code>visible</code>, <code>variants</code></td><td>Each size: <code>sizeName</code>, <code>priceCents</code>, <code>stockQty</code>, <code>lowStockLevel</code>. Then open the edit page. Call <code>refreshShop()</code></td></tr><tr><td>Change a product</td><td><code>PUT /api/admin/products/{id}</code></td><td><code>name</code>, <code>categoryId</code>, <code>description</code>, <code>unitLabel</code>, <code>careLight</code>, <code>careWater</code>, <code>carePlacement</code>, <code>visible</code>, <code>variants</code></td><td>Each size: <code>id</code>, <code>sizeName</code>, <code>priceCents</code>, <code>lowStockLevel</code>. <strong>Send every size.</strong> Call <code>refreshShop()</code></td></tr><tr><td>Show or hide</td><td><code>PATCH /api/admin/products/{id}/visibility</code></td><td><code>visible</code></td><td>Call <code>refreshShop()</code></td></tr><tr><td>Delete a product</td><td><code>DELETE /api/admin/products/{id}</code></td><td>-</td><td>Ask first. Remove the row. Call <code>refreshShop()</code></td></tr><tr><td>Add a photo</td><td><code>POST /api/admin/products/{id}/images</code></td><td>-</td><td><code>FormData</code> with <code>file</code>, and <code>altText</code> if wanted. The photo goes last. Call <code>refreshShop()</code></td></tr><tr><td>Change the photo order</td><td><code>PUT /api/admin/products/{id}/images/order</code></td><td><code>imageIds</code></td><td>Send every photo id once. The first is the main photo. Call <code>refreshShop()</code></td></tr><tr><td>Delete a photo</td><td><code>DELETE /api/admin/products/{id}/images/{imageId}</code></td><td>-</td><td>Call <code>refreshShop()</code></td></tr><tr><td>Change the stock</td><td><code>POST /api/admin/variants/{id}/stock</code></td><td><code>changeQty</code>, <code>reason</code>, <code>note</code></td><td><code>reason</code> is <code>restock</code> or <code>correction</code>. Show <code>stockQty</code> from the answer. Call <code>refreshShop()</code></td></tr></tbody></table></div><h4>Categories</h4><div class="tw"><table><thead><tr><th>Change</th><th>Request</th><th>Send</th><th>Notes</th></tr></thead><tbody><tr><td>Add a category</td><td><code>POST /api/admin/categories</code></td><td><code>name</code>, <code>description</code>, <code>active</code>, <code>sortOrder</code></td><td>Send the photo afterwards. Call <code>refreshShop()</code></td></tr><tr><td>Change, or switch on and off</td><td><code>PUT /api/admin/categories/{id}</code></td><td><code>name</code>, <code>description</code>, <code>active</code>, <code>sortOrder</code></td><td>The switch also sends all four. Call <code>refreshShop()</code></td></tr><tr><td>Change the photo</td><td><code>POST /api/admin/categories/{id}/image</code></td><td>-</td><td><code>FormData</code> with <code>file</code>. Call <code>refreshShop()</code></td></tr><tr><td>Delete a category</td><td><code>DELETE /api/admin/categories/{id}</code></td><td>-</td><td>Only if no product uses it. Deleted products also count. Call <code>refreshShop()</code></td></tr></tbody></table></div><h4>Settings</h4><div class="tw"><table><thead><tr><th>Change</th><th>Request</th><th>Send</th><th>Notes</th></tr></thead><tbody><tr><td>Change the settings</td><td><code>PUT /api/admin/settings</code></td><td><code>shopName</code>, <code>themePrimary</code>, <code>themeAccent</code>, <code>heroTitle</code>, <code>heroText</code>, <code>phone</code>, <code>email</code>, <code>address</code>, <code>openingHours</code>, <code>deliveryFeeCents</code>, <code>freeDeliveryOn</code>, <code>freeDeliveryMinCents</code>, <code>facebookUrl</code>, <code>tiktokUrl</code>, <code>instagramUrl</code></td><td><strong>Send all 15.</strong> Call <code>refreshShop()</code></td></tr><tr><td>Change the logo or top image</td><td><code>POST /api/admin/settings/images/{type}</code></td><td>-</td><td><code>type</code> is <code>logo</code> or <code>hero</code>. <code>FormData</code> with <code>file</code>. Call <code>refreshShop()</code></td></tr><tr><td>Add a delivery time</td><td><code>POST /api/admin/delivery-slots</code></td><td><code>name</code>, <code>startTime</code>, <code>endTime</code>, <code>active</code>, <code>sortOrder</code></td><td>Times such as <code>08:00</code></td></tr><tr><td>Change, or switch on and off</td><td><code>PUT /api/admin/delivery-slots/{id}</code></td><td><code>name</code>, <code>startTime</code>, <code>endTime</code>, <code>active</code>, <code>sortOrder</code></td><td>The switch also sends all five. Old orders keep their time. There is no delete</td></tr></tbody></table></div><h4>Accounts</h4><div class="tw"><table><thead><tr><th>Change</th><th>Request</th><th>Send</th><th>Notes</th></tr></thead><tbody><tr><td>Change my name or email</td><td><code>PUT /api/admin/me</code></td><td><code>fullName</code>, <code>email</code>, <code>currentPassword</code></td><td>The password is always needed, also for a new name. A new email logs the person out</td></tr><tr><td>Change my password</td><td><code>PUT /api/admin/me/password</code></td><td><code>currentPassword</code>, <code>newPassword</code></td><td>Open the login page. All devices are logged out</td></tr><tr><td>Change my photo</td><td><code>POST /api/admin/me/avatar</code></td><td>-</td><td><code>FormData</code> with <code>file</code>. Show <code>imageUrl</code> from the answer</td></tr><tr><td>Add staff (ADMIN)</td><td><code>POST /api/admin/staff</code></td><td><code>fullName</code>, <code>email</code>, <code>password</code></td><td>Add the row from the answer</td></tr><tr><td>Change or stop staff (ADMIN)</td><td><code>PUT /api/admin/staff/{id}</code></td><td><code>fullName</code>, <code>email</code>, <code>active</code></td><td>The switch also sends all three. A stopped person is logged out now</td></tr><tr><td>New staff password (ADMIN)</td><td><code>PUT /api/admin/staff/{id}/password</code></td><td><code>newPassword</code></td><td>The person is logged out now</td></tr></tbody></table></div><h3>When two people work at the same time</h3><ul><li><strong>Orders:</strong> the second person gets <code>INVALID_STATUS</code>. Load the order again and show the new status.</li><li><strong>Stock:</strong> send only the change, such as -3. Both changes are then counted.</li><li><strong>Products, categories and settings:</strong> the last save wins. Load the newest data when the form opens, and show the <code>audit</code> line, so people see who changed it.</li><li><strong>Deleted by another person:</strong> the answer is 404. Go back to the list.</li></ul><h3>All error codes</h3><p>Spring Boot sends the Khmer text in <code>detail</code>. This table tells what the page does next. A 401 without a code means that the login ended.</p><div class="tw"><table><thead><tr><th>Code</th><th>Status</th><th>Where</th><th>What the page does</th></tr></thead><tbody><tr><td><code>INVALID_INPUT</code></td><td>400</td><td>All forms</td><td>Show each text from <code>fields</code> under its field</td></tr><tr><td><code>INVALID_REQUEST</code></td><td>400, 405, 415</td><td>All</td><td>A mistake in our code, such as a wrong value in the URL</td></tr><tr><td><code>NOT_FOUND</code></td><td>404</td><td>All</td><td>Show "not found" and a link to the list</td></tr><tr><td><code>FORBIDDEN</code></td><td>403</td><td>Admin</td><td>Show the message. Hide that button for <code>STAFF</code></td></tr><tr><td><code>CONFLICT</code></td><td>409</td><td>All</td><td>Another person changed the same data. Load again</td></tr><tr><td><code>TOO_MANY_REQUESTS</code></td><td>429</td><td>Login, checkout, tracking</td><td>Ask the person to wait. Do not repeat by itself</td></tr><tr><td><code>SERVER_ERROR</code></td><td>500</td><td>All</td><td>Keep the form and show "try again"</td></tr><tr><td><code>WRONG_LOGIN</code></td><td>401</td><td>Log in</td><td>Show the message. Keep the email</td></tr><tr><td><code>WRONG_PASSWORD</code></td><td>400</td><td>My account</td><td>Show it under the current password</td></tr><tr><td><code>EMAIL_USED</code></td><td>409</td><td>My account, Staff</td><td>Show it under the email</td></tr><tr><td><code>OUT_OF_STOCK</code></td><td>409</td><td>Checkout, Reopen, Stock</td><td>Checkout: check the cart again. Admin: load the stock again</td></tr><tr><td><code>ITEM_UNAVAILABLE</code></td><td>409</td><td>Checkout</td><td>Check the cart again, and let the customer remove the item</td></tr><tr><td><code>TOTAL_CHANGED</code></td><td>409</td><td>Checkout</td><td>Check the cart again and show the new total. The customer confirms again</td></tr><tr><td><code>ORDER_TOO_LARGE</code></td><td>400</td><td>Cart, Checkout</td><td>Ask for smaller quantities</td></tr><tr><td><code>INVALID_QUANTITY</code></td><td>400</td><td>Cart, Checkout, Stock</td><td>At most 99 of one size. A stock change cannot be 0</td></tr><tr><td><code>INVALID_PHONE</code></td><td>400</td><td>Checkout</td><td>Show it under the phone number</td></tr><tr><td><code>DATE_IN_PAST</code></td><td>400</td><td>Delivery times</td><td>Choose today or later</td></tr><tr><td><code>SLOT_UNAVAILABLE</code></td><td>409</td><td>Checkout</td><td>Load the delivery times again</td></tr><tr><td><code>INVALID_SORT</code></td><td>400</td><td>Product list</td><td>Use <code>newest</code>, <code>price</code> or <code>best-selling</code></td></tr><tr><td><code>INVALID_STATUS</code></td><td>400, 409</td><td>Order actions</td><td>Another person may have changed it. Load the order again</td></tr><tr><td><code>NOTE_REQUIRED</code></td><td>400</td><td>Complete</td><td>Show it under the note</td></tr><tr><td><code>REASON_REQUIRED</code></td><td>400</td><td>Cancel, Refund, Reopen</td><td>Show it under the reason</td></tr><tr><td><code>ALREADY_REFUNDED</code></td><td>409</td><td>Refund, Reopen</td><td>Load the order again and hide both buttons</td></tr><tr><td><code>REFUND_TOO_LARGE</code></td><td>400</td><td>Refund</td><td>At most the cash received</td></tr><tr><td><code>INVALID_CATEGORY</code></td><td>400</td><td>Product form</td><td>Show it under the category, and load the categories again</td></tr><tr><td><code>DUPLICATE_SIZE</code></td><td>400</td><td>Product form</td><td>Two sizes have the same name</td></tr><tr><td><code>INVALID_SIZE</code></td><td>400</td><td>Product form</td><td>Load the product again</td></tr><tr><td><code>INVALID_REASON</code></td><td>400</td><td>Stock</td><td>Use <code>restock</code> or <code>correction</code></td></tr><tr><td><code>INVALID_IMAGE</code></td><td>400</td><td>All photos</td><td>Only JPG, PNG or WebP</td></tr><tr><td><code>IMAGE_TOO_LARGE</code></td><td>400</td><td>All photos</td><td>At most 8000 pixels on one side and 40 million in total</td></tr><tr><td><code>FILE_TOO_LARGE</code></td><td>413</td><td>All photos</td><td>At most 5 MB</td></tr><tr><td><code>TOO_MANY_IMAGES</code></td><td>409</td><td>Product photos</td><td>At most 10. Hide the upload button at 10</td></tr><tr><td><code>INVALID_IMAGES</code></td><td>400</td><td>Photo order</td><td>Load the photos again</td></tr><tr><td><code>NAME_USED</code></td><td>409</td><td>Categories</td><td>Show it under the name</td></tr><tr><td><code>CATEGORY_IN_USE</code></td><td>409</td><td>Delete a category</td><td>Offer to switch the category off</td></tr><tr><td><code>INVALID_TIME</code></td><td>400</td><td>Delivery times</td><td>The end must be after the start</td></tr></tbody></table></div></section>
+<section id="quality"><h2>12. Quality rules</h2><ul><li><strong>Every page has four states:</strong> loading, empty, error with a "try again" button, and normal.</li><li><strong>Forms:</strong> every field has a visible label. Show an error under its field.</li><li><strong>Keyboard:</strong> every button and link works without a mouse. The Escape key closes a dialog.</li><li><strong>Photos:</strong> every product photo has a description.</li><li><strong>Search engines:</strong> each product page has its own title and description. Hide <code>/admin</code>, <code>/checkout</code> and <code>/order</code> from search results.</li><li><strong>Secrets:</strong> never put a password in a variable that starts with <code>NEXT_PUBLIC_</code>. Everyone can read those.</li><li><strong>Speed on a phone:</strong> main content within 2.5 seconds, and a response to a tap within 200 ms.</li></ul></section>
+<section id="order"><h2>13. Build order</h2><p>The website was built in this order. Use the final checks again after a big change.</p><div class="tw"><table><thead><tr><th>Step</th><th>Build</th><th>Finished when</th></tr></thead><tbody><tr><td>1</td><td>Project, colors, fonts and <code>rewrites</code></td><td>Khmer text looks correct, and <code>/api/store/shop</code> opens through port 3000</td></tr><tr><td>2</td><td>Admin JWT login and panel layout</td><td>A visitor who is not logged in goes to the login page</td></tr><tr><td>3</td><td>Settings, categories and products in the admin</td><td>A product with a photo can be saved</td></tr><tr><td>4</td><td>Homepage, product list and product page</td><td>The new product appears in the shop</td></tr><tr><td>5</td><td>Cart, checkout and tracking</td><td>A cash order can be placed on a phone</td></tr><tr><td>6</td><td>Orders, customers and dashboard</td><td>An order goes from pending to completed</td></tr><tr><td>7</td><td>Smooth scrolling and animation</td><td>Movement is gentle, and checkout stays fast</td></tr><tr><td>8</td><td>Final tests</td><td>All checks below pass</td></tr></tbody></table></div><h3>Final checks</h3><ul><li>Test on a real phone with a small screen.</li><li>Press Confirm twice quickly. Only one order is created.</li><li>Change a price while a customer is at checkout. They see the new total before ordering.</li><li>Turn off the internet during checkout. The form keeps its text.</li><li>Turn on "reduce motion" on the device. The effects stop.</li><li>Log out, then open <code>/admin/orders</code>. The login page appears.</li><li>Log in as <code>STAFF</code>. The dashboard, settings and staff pages are hidden, and refund gives 403.</li><li>Change only the delivery fee. The shop name, phone and links are still there.</li><li>Edit a product with two sizes. Both sizes are still in the shop.</li><li>Cancel an order in two browser tabs. The second tab shows the new status.</li><li>Stop a staff account while the person is logged in. Their next click opens the login page.</li></ul></section></main></div>
+<script>const ds=[...document.querySelectorAll('details')],b=document.getElementById('all');const set=o=>{ds.forEach(d=>d.open=o);b.setAttribute('aria-pressed',o);b.textContent=o?'Close all':'Open all'};
+b.onclick=()=>set(b.getAttribute('aria-pressed')!=='true');let was;addEventListener('beforeprint',()=>{was=ds.map(d=>d.open);ds.forEach(d=>d.open=true)});addEventListener('afterprint',()=>was&&ds.forEach((d,i)=>d.open=was[i]));document.getElementById('print').onclick=()=>print();</script></body></html>

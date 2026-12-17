@@ -1,0 +1,6 @@
+# Only for your own computer
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

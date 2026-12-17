@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database diagram — សួនធម្មជាតិ</title>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FDF8F3; --card:#fff; --ink:#1A1C1A; --muted:#4B5548; --line:#E6DDD0; --soft:#F7F1E8; --green:#283618;
+    --shop:#283618; --catalog:#606C38; --order:#A0561A; --people:#35607A;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Kantumruy Pro","Khmer UI","Leelawadee UI",system-ui,sans-serif}
+  code,.mono{font-family:Consolas,"SF Mono",Menlo,monospace}
+  a{color:var(--green)}
+  a:focus-visible,button:focus-visible{outline:2px solid #BC6C25;outline-offset:2px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  header.top{padding:36px 0 20px}
+  h1{font-size:30px;line-height:1.3;margin:0 0 6px;color:var(--green)}
+  h2{font-size:22px;margin:52px 0 6px;color:var(--green)}
+  p{margin:0 0 12px;max-width:75ch;color:var(--muted)}
+  nav.links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px}
+
+  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 24px;background:var(--card);border-block:1px solid var(--line);font-size:13px}
+  .bar .grow{flex:1}
+  .key{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .sw{width:12px;height:12px;border-radius:3px}
+  .bar button{font:inherit;min-width:34px;padding:5px 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);cursor:pointer}
+  .bar button:hover{border-color:var(--green)}
+  .bar label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+  .view{overflow:auto;border-bottom:1px solid var(--line);background:radial-gradient(#E6DDD0 1px,transparent 1px) 0 0/20px 20px}
+  .sizer{position:relative;margin:0 auto}
+  .canvas{position:absolute;left:0;top:0;transform-origin:0 0}
+  .canvas svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+  .t{position:absolute;width:250px;background:var(--card);border:1px solid #cfc4b4;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px #0002;transition:opacity .15s}
+  .t .hd{display:block;height:46px;padding:5px 10px;color:#fff;text-decoration:none;line-height:1.3}
+  .t .hd b{display:block;font-size:14px;font-family:Consolas,Menlo,monospace}
+  .t .hd span{font-size:11.5px}
+  .r{display:flex;align-items:center;gap:6px;height:23px;padding:0 8px;border-top:1px solid #f0e9de;font:12px Consolas,Menlo,monospace;white-space:nowrap}
+  .r i{font-style:normal;margin-left:auto;color:#6a7066;font-size:11px}
+  .k{width:22px;font-size:10px;font-weight:700;text-align:center;border-radius:3px;flex:none}
+  .k.PK{background:#283618;color:#fff}.k.FK{background:#F9EBDD;color:#6C3B0E}.k.UQ{background:#E4EAD9;color:#1B260F}
+  .dim .t:not(.on){opacity:.25}.dim path.rel:not(.on){opacity:.1}
+  path.rel{fill:none;stroke-width:1.7;transition:opacity .15s}
+  path.rel.on{stroke-width:2.8}
+
+  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;vertical-align:top;padding:8px 12px;border-top:1px solid var(--line)}
+  thead th{border-top:0;background:var(--soft);font-size:13px;color:var(--muted)}
+  td code{font-size:13px;white-space:nowrap}
+  .dict{margin-top:26px;scroll-margin-top:16px}
+  .dict h3{margin:0;font-size:17px}
+  .dict h3 small{font-weight:500;color:var(--muted);font-size:14px;margin-left:8px}
+  .dict p{font-size:14px;margin-bottom:8px}
+  ul{padding-left:20px;max-width:80ch} li{margin:5px 0}
+  footer{padding:40px 0 60px}
+  pre{margin:0;padding:14px 16px;font:13px/1.55 Consolas,Menlo,monospace;overflow:auto;max-height:640px}
+  details.sql{border:1px solid var(--line);border-radius:8px;background:var(--card);margin:0 0 8px}details.sql summary{cursor:pointer;padding:10px 14px}details.sql pre{border-top:1px solid var(--line)}
+  @media print{details.sql pre{max-height:none;white-space:pre-wrap}.bar button,.bar label{display:none}.view{overflow:visible}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Database diagram</h1>
+  <p>13 tables for one shop with one admin and staff, taken from the 9 screens of the design and the cash-only rules in <a href="PROPOSAL.md">PROPOSAL.md</a>. Types are for PostgreSQL. The backend creates them with the files in <code>backend/src/main/resources/db/migration</code>.</p>
+  <nav class="links" aria-label="Sections"><a href="#diagram">Diagram</a><a href="#screens">Screens and tables</a><a href="#tables">Table details</a><a href="#sql">Create table SQL</a><a href="#rules">Database rules</a><a href="#computed">Calculated, not stored</a></nav>
+</div></header>
+
+<div class="bar" id="diagram">
+  <span class="key"><span class="sw" style="background:var(--shop)"></span>Shop and admin</span>
+  <span class="key"><span class="sw" style="background:var(--people)"></span>Customers and delivery</span>
+  <span class="key"><span class="sw" style="background:var(--order)"></span>Orders</span>
+  <span class="key"><span class="sw" style="background:var(--catalog)"></span>Products and stock</span>
+  <span class="key"><svg width="46" height="14" aria-hidden="true"><path d="M2 7H44M8 2V12M34 7L44 2M34 7L44 12" stroke="#1A1C1A" fill="none" stroke-width="1.6"/></svg>one to many</span>
+  <span class="key"><svg width="36" height="14" aria-hidden="true"><path d="M2 7H34" stroke="#1A1C1A" stroke-width="1.6" stroke-dasharray="5 4"/></svg>optional link</span>
+  <span class="grow"></span>
+  <button id="out" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="in" aria-label="Zoom in">+</button>
+</div>
+<div class="view" id="view" tabindex="0" role="region" aria-label="Database diagram, scrollable"><div class="sizer" id="sizer"><div class="canvas" id="canvas"></div></div></div>
+
+<main class="wrap">
+  <p style="margin-top:14px">Point at a table to highlight its links. Select its name to open the details. <code>shop_settings</code> stands alone because it holds one row for the whole website.</p>
+
+  <h2 id="screens">Screens and tables</h2>
+  <p>What each screen reads and saves.</p>
+  <div class="scroll"><table><thead><tr><th>Screen</th><th>Reads</th><th>Saves</th></tr></thead><tbody id="screenRows"></tbody></table></div>
+
+  <h2 id="tables">Table details</h2>
+  <div id="dict"></div>
+
+  <h2 id="sql">Create table SQL</h2>
+  <p>The final form of every table. You do not need to run this: the backend creates the tables by itself at its first start. The same text is in the file <a href="create-tables.sql">create-tables.sql</a>, for reading or for a separate test database.</p>
+  <div class="scroll" style="margin-bottom:16px"><table><thead><tr><th>Flyway file</th><th>What it does</th></tr></thead><tbody>
+    <tr><td><code>V1__create_tables.sql</code></td><td>Creates the first 12 tables, the indexes and the settings row</td></tr>
+    <tr><td><code>V2__add_roles.sql</code></td><td>Creates <code>roles</code>, and lets <code>admin_users</code> keep staff too</td></tr>
+    <tr><td><code>V3__add_authors_and_dates.sql</code></td><td>Adds who created and changed each row, and when</td></tr>
+  </tbody></table></div>
+  <p>To change a table, add a new file such as <code>V4__add_something.sql</code>. Never edit the three files above. The <a href="DEVELOPMENT.html#field">development guide</a> shows a full example.</p>
+<!--SQL-->
+  <details class="sql"><summary><code>roles</code> The two roles: ADMIN and STAFF</summary><pre tabindex="0">CREATE TABLE roles (
+  id    smallint PRIMARY KEY,
+  name  text     NOT NULL UNIQUE
+);</pre></details>
+  <details class="sql"><summary><code>admin_users</code> People who log in: one admin, and the staff</summary><pre tabindex="0">CREATE TABLE admin_users (
+  id             bigint      GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  full_name      text        NOT NULL,
+  email          text        NOT NULL UNIQUE,
+  password_hash  text        NOT NULL,
+  avatar_path    text,
+  token_version  integer     NOT NULL DEFAULT 1,
+  last_login_at  timestamptz,
+  created_at     timestamptz NOT NULL DEFAULT now(),
+  role_id        smallint    NOT NULL REFERENCES roles (id),
+  is_active      boolean     NOT NULL DEFAULT true,
+  updated_at     timestamptz NOT NULL DEFAULT now(),
+  created_by     bigint      REFERENCES admin_users (id),
+  updated_by     bigint      REFERENCES admin_users (id)
+);
+CREATE UNIQUE INDEX admin_users_email_any_case ON admin_users (lower(email));
+CREATE UNIQUE INDEX admin_users_one_admin ON admin_users (role_id) WHERE role_id = 1;</pre></details>
+  <details class="sql"><summary><code>shop_settings</code> Settings of the website. One row only</summary><pre tabindex="0">CREATE TABLE shop_settings (
+  id                       smallint    DEFAULT 1 PRIMARY KEY,
+  shop_name                text        NOT NULL,
+  logo_path                text,
+  theme_primary            text,
+  theme_accent             text,
+  hero_title               text,
+  hero_text                text,
+  hero_image_path          text,
+  phone                    text,
+  email                    text,
+  address                  text,
+  opening_hours            text,
+  delivery_fee_cents       integer     NOT NULL DEFAULT 0,
+  free_delivery_on         boolean     NOT NULL DEFAULT false,
+  free_delivery_min_cents  integer     NOT NULL DEFAULT 0,
+  facebook_url             text,
+  tiktok_url               text,
+  instagram_url            text,
+  updated_at               timestamptz NOT NULL DEFAULT now(),
+  created_at               timestamptz NOT NULL DEFAULT now(),
+  created_by               bigint      REFERENCES admin_users (id),
+  updated_by               bigint      REFERENCES admin_users (id),
+  CHECK (delivery_fee_cents &gt;= 0),
+  CHECK (free_delivery_min_cents &gt;= 0),
+  CHECK (id = 1)
+);</pre></details>
+  <details class="sql"><summary><code>categories</code> Product groups</summary><pre tabindex="0">CREATE TABLE categories (
+  id           bigint      GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  name         text        NOT NULL UNIQUE,
+  description  text,
+  image_path   text,
+  is_active    boolean     NOT NULL DEFAULT true,
+  sort_order   integer     NOT NULL DEFAULT 0,
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  updated_at   timestamptz NOT NULL DEFAULT now(),
+  created_by   bigint      REFERENCES admin_users (id),
+  updated_by   bigint      REFERENCES admin_users (id)
+);</pre></details>
+  <details class="sql"><summary><code>products</code> Plants, flowers, pots and soil</summary><pre tabindex="0">CREATE TABLE products (
+  id              bigint      GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  category_id     bigint      NOT NULL REFERENCES categories (id),
+  name            text        NOT NULL,
+  description     text,
+  unit_label      text,
+  care_light      text,
+  care_water      text,
+  care_placement  text,
+  is_visible      boolean     NOT NULL DEFAULT false,
+  deleted_at      timestamptz,
+  created_at      timestamptz NOT NULL DEFAULT now(),
+  updated_at      timestamptz NOT NULL DEFAULT now(),
+  created_by      bigint      REFERENCES admin_users (id),
+  updated_by      bigint      REFERENCES admin_users (id)
+);
+CREATE INDEX products_category_id_idx ON products (category_id);</pre></details>
+  <details class="sql"><summary><code>product_variants</code> Sizes of a product. Price and stock belong to the size</summary><pre tabindex="0">CREATE TABLE product_variants (
+  id               bigint      GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  product_id       bigint      NOT NULL REFERENCES products (id),
+  size_name        text        NOT NULL,
+  price_cents      integer     NOT NULL,
+  stock_qty        integer     NOT NULL DEFAULT 0,
+  low_stock_level  integer     NOT NULL DEFAULT 5,
+  is_active        boolean     NOT NULL DEFAULT true,
+  sort_order       integer     NOT NULL DEFAULT 0,
+  created_at       timestamptz NOT NULL DEFAULT now(),
+  updated_at       timestamptz NOT NULL DEFAULT now(),
+  created_by       bigint      REFERENCES admin_users (id),
+  updated_by       bigint      REFERENCES admin_users (id),
+  UNIQUE (product_id, size_name),
+  CHECK (low_stock_level &gt;= 0),
+  CHECK (price_cents &gt;= 0),
+  CHECK (stock_qty &gt;= 0)
+);</pre></details>
+  <details class="sql"><summary><code>product_images</code> Product photos</summary><pre tabindex="0">CREATE TABLE product_images (
+  id          bigint      GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  product_id  bigint      NOT NULL REFERENCES products (id),
+  image_path  text        NOT NULL,
+  alt_text    text,
+  sort_order  integer     NOT NULL DEFAULT 0,
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  updated_at  timestamptz NOT NULL DEFAULT now(),
+  created_by  bigint      REFERENCES admin_users (id),
+  updated_by  bigint      REFERENCES admin_users (id)
+);
+CREATE INDEX product_images_product_id_idx ON product_images (product_id);</pre></details>
+  <details class="sql"><summary><code>delivery_slots</code> Delivery times customers can choose</summary><pre tabindex="0">CREATE TABLE delivery_slots (
+  id          bigint      GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  name        text        NOT NULL,
+  start_time  time        NOT NULL,
+  end_time    time        NOT NULL,
+  is_active   boolean     NOT NULL DEFAULT true,
+  sort_order  integer     NOT NULL DEFAULT 0,
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  updated_at  timestamptz NOT NULL DEFAULT now(),
+  created_by  bigint      REFERENCES admin_users (id),
+  updated_by  bigint      REFERENCES admin_users (id),
+  CHECK (end_time &gt; start_time)
+);</pre></details>
+  <details class="sql"><summary><code>customers</code> People who ordered, matched by phone number</summary><pre tabindex="0">CREATE TABLE customers (
+  id              bigint      GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  full_name       text        NOT NULL,
+  phone           text        NOT NULL UNIQUE,
+  latest_address  text,
+  created_at      timestamptz NOT NULL DEFAULT now(),
+  updated_at      timestamptz NOT NULL DEFAULT now()
+);</pre></details>
+  <details class="sql"><summary><code>orders</code> Customer orders, and the cash received</summary><pre tabindex="0">CREATE SEQUENCE order_number_seq AS integer START 1001;
+
+CREATE TABLE orders (
+  id                   bigint      GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  customer_id          bigint      NOT NULL REFERENCES customers (id),
+  delivery_slot_id     bigint      NOT NULL REFERENCES delivery_slots (id),
+  order_number         integer     NOT NULL DEFAULT nextval('order_number_seq') UNIQUE,
+  tracking_code        text        NOT NULL UNIQUE,
+  checkout_key         uuid        NOT NULL UNIQUE,
+  contact_name         text        NOT NULL,
+  contact_phone        text        NOT NULL,
+  delivery_address     text        NOT NULL,
+  delivery_date        date        NOT NULL,
+  slot_label           text        NOT NULL,
+  subtotal_cents       integer     NOT NULL,
+  delivery_fee_cents   integer     NOT NULL,
+  total_cents          integer     NOT NULL,
+  status               text        NOT NULL,
+  cancel_reason        text,
+  cash_received_cents  integer,
+  cash_received_at     timestamptz,
+  cash_note            text,
+  refund_cents         integer,
+  refund_reason        text,
+  refunded_at          timestamptz,
+  created_at           timestamptz NOT NULL DEFAULT now(),
+  updated_at           timestamptz NOT NULL DEFAULT now(),
+  created_by           bigint      REFERENCES admin_users (id),
+  updated_by           bigint      REFERENCES admin_users (id),
+  CHECK (cash_received_cents &gt;= 0),
+  CHECK (total_cents = subtotal_cents + delivery_fee_cents),
+  CHECK (refund_cents &gt; 0 AND refund_cents &lt;= cash_received_cents),
+  CHECK (status &lt;&gt; 'completed' OR (cash_received_cents IS NOT NULL AND cash_received_at IS NOT NULL)),
+  CHECK (status &lt;&gt; 'cancelled' OR cancel_reason IS NOT NULL),
+  CHECK (delivery_fee_cents &gt;= 0),
+  CHECK (status IN ('pending', 'preparing', 'delivering', 'completed', 'cancelled')),
+  CHECK (subtotal_cents &gt;= 0)
+);
+CREATE INDEX orders_cash_received_at_idx ON orders (cash_received_at);
+CREATE INDEX orders_customer_id_idx ON orders (customer_id);
+CREATE INDEX orders_delivery_date_idx ON orders (delivery_date);
+CREATE INDEX orders_delivery_slot_id_idx ON orders (delivery_slot_id);
+CREATE INDEX orders_status_created_at_idx ON orders (status, created_at);</pre></details>
+  <details class="sql"><summary><code>order_items</code> Products inside an order. Names and prices are copies</summary><pre tabindex="0">CREATE TABLE order_items (
+  id                bigint  GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  order_id          bigint  NOT NULL REFERENCES orders (id),
+  variant_id        bigint  NOT NULL REFERENCES product_variants (id),
+  product_name      text    NOT NULL,
+  size_name         text    NOT NULL,
+  unit_price_cents  integer NOT NULL,
+  quantity          integer NOT NULL,
+  line_total_cents  integer NOT NULL,
+  CHECK (quantity &gt; 0)
+);
+CREATE INDEX order_items_order_id_idx ON order_items (order_id);
+CREATE INDEX order_items_variant_id_idx ON order_items (variant_id);</pre></details>
+  <details class="sql"><summary><code>order_history</code> Every status change of an order</summary><pre tabindex="0">CREATE TABLE order_history (
+  id           bigint      GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  order_id     bigint      NOT NULL REFERENCES orders (id),
+  from_status  text,
+  to_status    text        NOT NULL,
+  note         text,
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  created_by   bigint      REFERENCES admin_users (id)
+);
+CREATE INDEX order_history_order_id_idx ON order_history (order_id);</pre></details>
+  <details class="sql"><summary><code>stock_movements</code> Why stock changed, and by how much</summary><pre tabindex="0">CREATE TABLE stock_movements (
+  id          bigint      GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  variant_id  bigint      NOT NULL REFERENCES product_variants (id),
+  order_id    bigint      REFERENCES orders (id),
+  change_qty  integer     NOT NULL,
+  reason      text        NOT NULL,
+  note        text,
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  created_by  bigint      REFERENCES admin_users (id),
+  CHECK (change_qty &lt;&gt; 0),
+  CHECK (reason IN ('order', 'cancel', 'restock', 'correction'))
+);
+CREATE INDEX stock_movements_order_id_idx ON stock_movements (order_id);
+CREATE INDEX stock_movements_variant_id_idx ON stock_movements (variant_id);</pre></details>
+  <details class="sql"><summary><code>First rows</code> The rows every shop starts with</summary><pre tabindex="0">INSERT INTO roles (id, name) VALUES (1, 'ADMIN'), (2, 'STAFF');
+INSERT INTO shop_settings (shop_name) VALUES ('សួនធម្មជាតិ');</pre></details>
+<!--/SQL-->
+
+  <h2 id="rules">Database rules</h2>
+  <ul>
+    <li><b>One shop, one admin:</b> <code>shop_settings</code> allows only one row, using <code>CHECK (id = 1)</code>. <code>admin_users</code> allows only one account with the role ADMIN, and any number of STAFF.</li>
+    <li><b>Author and dates:</b> tables that can change have <code>created_at</code>, <code>created_by</code>, <code>updated_at</code> and <code>updated_by</code>. The authors link to <code>admin_users</code>. These links are not drawn in the diagram, so it stays easy to read.</li>
+    <li><b>No duplicates:</b> customer phone, category name, order number, tracking code and checkout key are each unique.</li>
+    <li><b>Unique inside one product:</b> <code>product_variants (product_id, size_name)</code>.</li>
+    <li><b>Stock never goes below zero:</b> <code>CHECK (stock_qty >= 0)</code>. Order quantity must be above zero.</li>
+    <li><b>Completed means paid:</b> an order cannot become <code>completed</code> without a cash amount and time.</li>
+    <li><b>Cancelled needs a reason:</b> <code>cancel_reason</code> is required when the status is <code>cancelled</code>.</li>
+    <li><b>Images are files, not database data:</b> Spring Boot saves them in the server folder <code>backend/uploads</code>, and the <code>_path</code> columns store where each file is.</li>
+    <li><b>Money is in whole cents:</b> $25.00 is stored as <code>2500</code>.</li>
+    <li><b>Nothing used by an order is erased:</b> products get a <code>deleted_at</code> date, and sizes are switched off.</li>
+    <li><b>Main indexes:</b> <code>orders (status, created_at)</code>, <code>orders (delivery_date)</code>, <code>orders (cash_received_at)</code>, and every foreign key.</li>
+  </ul>
+
+  <h2 id="computed">Calculated, not stored</h2>
+  <p>These appear on screens but come from other tables, so they can never disagree with the real data.</p>
+  <div class="scroll"><table><thead><tr><th>Shown on screen</th><th>Where it comes from</th></tr></thead><tbody>
+    <tr><td>Orders today, orders waiting, filter counts</td><td>Count of <code>orders</code> by date and status</td></tr>
+    <tr><td>Monthly revenue</td><td>Sum of <code>cash_received_cents</code> by <code>cash_received_at</code>, minus <code>refund_cents</code> by <code>refunded_at</code></td></tr>
+    <tr><td>Low-stock count</td><td><code>product_variants</code> where <code>stock_qty</code> is at or below <code>low_stock_level</code></td></tr>
+    <tr><td>Best sellers</td><td>Quantity sold in <code>order_items</code>, from completed orders</td></tr>
+    <tr><td>Products in each category</td><td>Count of <code>products</code></td></tr>
+    <tr><td>Customer order count, total spent, new and frequent customers</td><td><code>orders</code> grouped by customer</td></tr>
+    <tr><td>Cart contents and badge</td><td>Kept in the customer's browser until checkout, so there is no cart table</td></tr>
+  </tbody></table></div>
+</main>
+<footer><div class="wrap"></div></footer>
+
+<script>
+// Column format: name | type | key | note.  Key: PK, UQ, FK:table, FK?:table (optional)
+const ID='id|bigint|PK|Unique number', C='created_at|timestamptz||When the row was created';
+// Filled in by Spring on every save. Empty author: a customer or the system
+const AUDIT=['created_at|timestamptz||When it was created','created_by|bigint|FK?:admin_users|Who created it','updated_at|timestamptz||Last change','updated_by|bigint|FK?:admin_users|Who changed it last'];
+const T={
+ shop_settings:{km:'ការកំណត់ហាង',g:'shop',d:'Branding, contact and delivery settings for the whole website. One row only.',src:'Settings (_9), homepage banner and footer (_1)',c:[
+  'id|smallint|PK|Always 1','shop_name|text||Shop name','logo_path|text||Path in the uploads folder, such as branding/a1b2.webp','theme_primary|text||Main color, such as #283618','theme_accent|text||Accent color, such as #BC6C25','hero_title|text||Homepage banner heading','hero_text|text||Homepage banner text','hero_image_path|text||Homepage banner photo, path in the uploads folder','phone|text||Contact phone','email|text||Contact email','address|text||Shop address','opening_hours|text||Such as 8:00 ព្រឹក - 6:00 ល្ងាច','delivery_fee_cents|integer||Standard delivery fee','free_delivery_on|boolean||Free delivery switch','free_delivery_min_cents|integer||Subtotal where delivery becomes free','facebook_url|text||Social link','tiktok_url|text||Social link, in settings','instagram_url|text||Social link, in the footer',...AUDIT]},
+ admin_users:{km:'អ្នកគ្រប់គ្រង (Admin)',g:'shop',d:'People who log in: the one admin, and the staff. Customers do not need an account.',src:'Admin profile in the header (_4, _5). Login and roles are new.',c:[ID,'role_id|smallint|FK:roles|ADMIN or STAFF','full_name|text||Name shown in the header','email|text|UQ|Used to log in','password_hash|text||Never the real password','avatar_path|text||Profile photo, path in the uploads folder','token_version|integer||Add 1 to cancel all old login tokens (JWT)','is_active|boolean||Off when a staff member leaves','last_login_at|timestamptz||Last successful login',...AUDIT]},
+ roles:{km:'តួនាទី',g:'shop',d:'The two roles. ADMIN can do everything. STAFF handles orders and stock.',src:'New. Not shown in the screens.',c:['id|smallint|PK|1 or 2','name|text|UQ|ADMIN or STAFF']},
+ order_history:{km:'ប្រវត្តិការកុម្ម៉ង់',g:'order',d:'Every status change on an order.',src:'New. Records changes made with the status menu in Orders (_5).',c:[ID,'order_id|bigint|FK:orders|The order','from_status|text||Empty for a new order','to_status|text||New status','note|text||Optional reason',C,'created_by|bigint|FK?:admin_users|Who did it. Empty for a customer']},
+ delivery_slots:{km:'ម៉ោងដឹកជញ្ជូន',g:'people',d:'Delivery times customers can choose.',src:'Settings (_9), checkout (_3)',c:[ID,'name|text||ព្រឹក, រសៀល or ល្ងាច','start_time|time||Start','end_time|time||End','is_active|boolean||Checkbox in settings','sort_order|integer||Display order',...AUDIT]},
+ customers:{km:'អតិថិជន',g:'people',d:'People who ordered, matched by phone number.',src:'Customers (_8), checkout (_3)',c:[ID,'full_name|text||Name','phone|text|UQ|Standard format, unique','latest_address|text||Address from the latest order','created_at|timestamptz||Registration date on the screen','updated_at|timestamptz||Last order']},
+ orders:{km:'ការកុម្ម៉ង់',g:'order',d:'One customer order, including the cash received for it.',src:'Checkout (_3), dashboard (_4), orders (_5). Cash, refund and cancel fields are new.',c:[ID,'customer_id|bigint|FK:customers|Who ordered','delivery_slot_id|bigint|FK:delivery_slots|Chosen time','order_number|integer|UQ|Shown as #ORD-1042','tracking_code|text|UQ|Long random code for the tracking link','checkout_key|uuid|UQ|Stops a double click creating two orders','contact_name|text||Copy of the name at checkout','contact_phone|text||Copy of the phone at checkout','delivery_address|text||Copy of the address at checkout','delivery_date|date||Chosen date','slot_label|text||Copy of the time, kept if settings change','subtotal_cents|integer||Items total','delivery_fee_cents|integer||Fee when ordered','total_cents|integer||Cash to collect','status|text||pending, preparing, delivering, completed or cancelled','cancel_reason|text||Required when cancelled','cash_received_cents|integer||Actual cash received','cash_received_at|timestamptz||When it was received','cash_note|text||Reason if cash differs from the total','refund_cents|integer||Cash given back','refund_reason|text||Why','refunded_at|timestamptz||When it was given back',...AUDIT]},
+ order_items:{km:'ទំនិញក្នុងការកុម្ម៉ង់',g:'order',d:'Products inside an order. Names and prices are copied, so old orders never change.',src:'Checkout summary (_3), purchase history (_8)',c:[ID,'order_id|bigint|FK:orders|The order','variant_id|bigint|FK:product_variants|Size that was bought','product_name|text||Copy at purchase','size_name|text||Copy at purchase','unit_price_cents|integer||Copy at purchase','quantity|integer||Above zero','line_total_cents|integer||Unit price x quantity']},
+ stock_movements:{km:'ចលនាស្តុក',g:'catalog',d:'Why stock changed, and by how much.',src:'New. Explains the stock numbers in Products (_6).',c:[ID,'variant_id|bigint|FK:product_variants|Size that changed','order_id|bigint|FK?:orders|Set when an order caused it','change_qty|integer||Such as -1 or +20','reason|text||order, cancel, restock or correction','note|text||Optional explanation',C,'created_by|bigint|FK?:admin_users|Who did it. Empty for a customer']},
+ product_variants:{km:'ទំហំ និងតម្លៃ',g:'catalog',d:'Sizes of a product. Price and stock belong to the size.',src:'Product page (_2), products (_6)',c:[ID,'product_id|bigint|FK:products|The product','size_name|text||តូច, មធ្យម or ធំ','price_cents|integer||Price of this size','stock_qty|integer||Amount left, never below zero','low_stock_level|integer||Warn at or below this amount','is_active|boolean||Can be ordered','sort_order|integer||Display order',...AUDIT]},
+ product_images:{km:'រូបភាពផលិតផល',g:'catalog',d:'Product photos. The first is the main photo.',src:'Product page photos (_2)',c:[ID,'product_id|bigint|FK:products|The product','image_path|text||Path in the uploads folder, such as products/8f3c.webp','alt_text|text||Description for screen readers','sort_order|integer||Display order',...AUDIT]},
+ products:{km:'ផលិតផល',g:'catalog',d:'Plants, flowers, pots and soil.',src:'Homepage (_1), product page (_2), products (_6)',c:[ID,'category_id|bigint|FK:categories|Its category','name|text||Product name','description|text||Product page text','unit_label|text||ដើម, បាច់ or ផើង','care_light|text||Sunlight advice, optional','care_water|text||Watering advice, optional','care_placement|text||Placement advice, optional','is_visible|boolean||Show or hide switch','deleted_at|timestamptz||Set when deleted',...AUDIT]},
+ categories:{km:'ប្រភេទផលិតផល',g:'catalog',d:'Product groups shown on the homepage.',src:'Categories (_7), homepage (_1)',c:[ID,'name|text|UQ|Category name','description|text||Short description','image_path|text||Category photo, path in the uploads folder','is_active|boolean||Active status','sort_order|integer||Display order',...AUDIT]}
+};
+const COLS=[['shop_settings','admin_users','roles'],['delivery_slots','order_history'],['customers','orders'],['order_items','stock_movements'],['product_variants','product_images'],['products','categories']];
+// child, column, parent, side of child, side of parent, gutter index, lane 0..1, optional
+const R=[
+ ['order_history','order_id','orders','R','L',1,.35],
+ ['orders','delivery_slot_id','delivery_slots','L','R',1,.65],
+ ['orders','customer_id','customers','R','R',2,.26],
+ ['order_items','order_id','orders','L','R',2,.5],
+ ['stock_movements','order_id','orders','L','R',2,.62,1],
+ ['order_items','variant_id','product_variants','R','L',3,.4],
+ ['stock_movements','variant_id','product_variants','R','L',3,.6],
+ ['product_variants','product_id','products','R','L',4,.4],
+ ['product_images','product_id','products','R','L',4,.6],
+ ['admin_users','role_id','roles','R','R',0,.35],
+ ['products','category_id','categories','R','R',5,.35]
+];
+const L='../stitch_khmer_plant_shop_homepage/';
+const SCREENS=[
+ ['_1','Homepage','shop_settings categories products product_images product_variants order_items',''],
+ ['_2','Product page','shop_settings products product_images product_variants categories',''],
+ ['_3','Cart and checkout','shop_settings delivery_slots products product_images product_variants','customers orders order_items order_history product_variants stock_movements'],
+ ['_4','Dashboard','orders customers product_variants admin_users',''],
+ ['_5','Orders','orders order_items customers admin_users','orders order_history product_variants stock_movements'],
+ ['_6','Products and stock','products product_images product_variants categories','products product_images product_variants stock_movements'],
+ ['_7','Categories','categories products','categories'],
+ ['_8','Customers','customers orders order_items',''],
+ ['_9','Settings','shop_settings delivery_slots','shop_settings delivery_slots']
+];
+
+const W=250,GAP=88,HD=46,RH=23,VG=44,PAD=32,NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id), canvas=$('canvas'), pos={};
+const parse=c=>{const[n,t,k,d]=c.split('|');const m=/^FK(\??):(.+)/.exec(k);return{n,t,d,k:m?'FK':k,ref:m&&m[2],opt:!!(m&&m[1])}};
+const color=g=>getComputedStyle(document.documentElement).getPropertyValue('--'+g).trim();
+let maxH=0;
+COLS.forEach((col,i)=>{let y=PAD;col.forEach(n=>{const t=T[n],cs=t.cols=t.c.map(parse),h=HD+cs.length*RH+2;
+  pos[n]={x:PAD+i*(W+GAP),y,h,i};
+  const e=document.createElement('div');e.className='t';e.dataset.t=n;e.style.cssText=`left:${pos[n].x}px;top:${y}px;height:${h}px`;
+  e.innerHTML=`<a class="hd" href="#t-${n}" style="background:${color(t.g)}"><b>${n}</b><span lang="km">${t.km}</span></a>`+cs.map(c=>`<div class="r"><span class="k ${c.k}">${c.k}</span>${c.n}<i>${c.t}</i></div>`).join('');
+  canvas.append(e);y+=h+VG;maxH=Math.max(maxH,y)})});
+const width=PAD*2+6*W+5*GAP+30,height=maxH-VG+PAD;
+const svg=document.createElementNS(NS,'svg');svg.setAttribute('width',width);svg.setAttribute('height',height);canvas.prepend(svg);
+const rowY=(n,c)=>pos[n].y+HD+RH*(T[n].cols.findIndex(x=>x.n===c)+.5);
+R.forEach(([ch,col,pa,cs,ps,gut,lane,opt,one])=>{
+  const X=(n,s)=>pos[n].x+(s==='R'?W:0), x1=X(ch,cs),y1=rowY(ch,col),x2=X(pa,ps),y2=pos[pa].y+HD+RH*.5;
+  const gx=g=>PAD+W+g*(W+GAP), lx=gx(gut)+lane*GAP, d1=cs==='R'?1:-1, d2=ps==='R'?1:-1;
+  let body;
+  body=`M${x1} ${y1}H${lx}V${y2}H${x2}`;
+  const foot=one?`M${x1+d1*8} ${y1-6}v12`:`M${x1+d1*11} ${y1}L${x1} ${y1-6}M${x1+d1*11} ${y1}L${x1} ${y1+6}`;
+  const add=(d,dash)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class','rel');p.setAttribute('stroke',color(T[ch].g));if(dash)p.setAttribute('stroke-dasharray','6 4');p.dataset.a=ch;p.dataset.b=pa;svg.append(p)};
+  add(body,opt);add(foot+`M${x2+d2*8} ${y2-6}v12`)});
+
+const light=n=>{canvas.classList.toggle('dim',!!n);const on=new Set([n]);
+  svg.querySelectorAll('path').forEach(p=>{const h=p.dataset.a===n||p.dataset.b===n;p.classList.toggle('on',h);if(h){on.add(p.dataset.a);on.add(p.dataset.b)}});
+  canvas.querySelectorAll('.t').forEach(t=>t.classList.toggle('on',on.has(t.dataset.t)))};
+canvas.querySelectorAll('.t').forEach(t=>{t.onmouseenter=()=>light(t.dataset.t);t.onmouseleave=()=>light();const a=t.querySelector('a');a.onfocus=()=>light(t.dataset.t);a.onblur=()=>light()});
+
+let z=1;const zoom=v=>{z=Math.min(1.6,Math.max(.35,v));canvas.style.transform=`scale(${z})`;$('sizer').style.width=width*z+'px';$('sizer').style.height=height*z+'px'};
+const fit=min=>zoom(Math.max(min,Math.min(1,$('view').clientWidth/width)));
+$('in').onclick=()=>zoom(z+.15);$('out').onclick=()=>zoom(z-.15);$('fit').onclick=()=>fit(.35);fit(.6);
+
+const chips=s=>s?s.split(' ').map(n=>`<a href="#t-${n}"><code>${n}</code></a>`).join(', '):'Nothing';
+$('screenRows').innerHTML=SCREENS.map(([f,n,r,w])=>`<tr><td><a href="${L}${f}/code.html">${n}</a> <code>${f}</code></td><td>${chips(r)}</td><td>${chips(w)}</td></tr>`).join('');
+$('dict').innerHTML=COLS.flat().map(n=>{const t=T[n];return `<section class="dict" id="t-${n}"><h3><code>${n}</code><small lang="km">${t.km}</small></h3><p>${t.d} <b>Source:</b> ${t.src}</p><div class="scroll"><table><thead><tr><th>Column</th><th>Type</th><th>Key</th><th>Meaning</th></tr></thead><tbody>${t.cols.map(c=>`<tr><td><code>${c.n}</code></td><td><code>${c.t}</code></td><td>${c.ref?`FK to <a href="#t-${c.ref}"><code>${c.ref}</code></a>${c.opt?' (optional)':''}`:c.k}</td><td>${c.d}</td></tr>`).join('')}</tbody></table></div></section>`}).join('');
+</script>
+</body>
+</html>

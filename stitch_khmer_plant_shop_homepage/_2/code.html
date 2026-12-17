@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="km"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ដើមម៉ុងស្តេរ៉ា (Monstera) — សួនធម្មជាតិ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#283618',
+        'warm-offwhite': '#FDF8F3',
+        'soft-sage': '#606C38',
+        'terracotta': '#BC6C25',
+        'light-primary': '#283618',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EAD9',
+        'light-on-primary-container': '#1B260F',
+        'light-secondary': '#606C38',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAEFE2',
+        'light-on-secondary-container': '#283618',
+        'light-tertiary': '#BC6C25',
+        'light-on-tertiary': '#171717',
+        'light-tertiary-container': '#F9EBDD',
+        'light-on-tertiary-container': '#6C3B0E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8F3',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#FDF8F3',
+        'light-surface-dim': '#EFE6DB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F1E8',
+        'light-surface-container': '#F1E9DD',
+        'light-surface-container-high': '#EAE0D2',
+        'light-surface-container-highest': '#E2D6C6',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#F1E9DD',
+        'light-on-surface-variant': '#4B5548',
+        'light-outline': '#8C857B',
+        'light-outline-variant': '#E6DDD0',
+        'light-inverse-surface': '#283618',
+        'light-inverse-on-surface': '#FDF8F3',
+        'light-inverse-primary': '#A2D2AC',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#A2D2AC',
+        'dark-on-primary': '#09381D',
+        'dark-primary-container': '#2E5A3C',
+        'dark-on-primary-container': '#D8E6DB',
+        'dark-secondary': '#B1CDB8',
+        'dark-on-secondary': '#1D3526',
+        'dark-secondary-container': '#364E3E',
+        'dark-on-secondary-container': '#CDEAD3',
+        'dark-tertiary': '#FCB3BE',
+        'dark-on-tertiary': '#50212B',
+        'dark-tertiary-container': '#77414B',
+        'dark-on-tertiary-container': '#FFECEE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111411',
+        'dark-on-background': '#E2E3DE',
+        'dark-surface': '#111411',
+        'dark-surface-dim': '#111411',
+        'dark-surface-bright': '#373A37',
+        'dark-surface-container-lowest': '#0C0F0C',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1E201E',
+        'dark-surface-container-high': '#282B28',
+        'dark-surface-container-highest': '#333532',
+        'dark-on-surface': '#E2E3DE',
+        'dark-surface-variant': '#414942',
+        'dark-on-surface-variant': '#C1C9BF',
+        'dark-outline': '#8B938A',
+        'dark-outline-variant': '#414942',
+        'dark-inverse-surface': '#E2E3DE',
+        'dark-inverse-on-surface': '#2E312E',
+        'dark-inverse-primary': '#3B6849',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '8px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '28px',
+        'gutter-xl': '40px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Kantumruy Pro"', 'sans-serif'],
+        'headline': ['"Kantumruy Pro"', 'sans-serif'],
+        'title': ['"Kantumruy Pro"', 'sans-serif'],
+        'body': ['"Noto Sans Khmer"', 'sans-serif'],
+        'label': ['"Kantumruy Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Top Navigation Bar (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary border-b border-light-on-primary-container shadow-sm">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Logo -->
+        <a href="../home/CustomerHomePage.html" class="inline-flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary rounded-md">
+          <span class="w-10 h-10 rounded-full bg-light-on-primary text-light-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary">សួនធម្មជាតិ</span>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav aria-label="ម៉ឺនុយចម្បង" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../home/CustomerHomePage.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change pb-gutter-xs">ទំព័រដើម</a>
+          <a href="../home/CustomerHomePage.html#categories" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary border-b-2 border-light-tertiary-container pb-gutter-xs">ដើមឈើ</a>
+          <a href="../home/CustomerHomePage.html#bestsellers" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change pb-gutter-xs">ផ្កាស្រស់</a>
+          <a href="../home/CustomerHomePage.html#categories" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change pb-gutter-xs">ផើង និងដី</a>
+          <a href="#care-guide" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change pb-gutter-xs">វិធីថែទាំ</a>
+        </nav>
+
+        <!-- Search Bar & Cart Icon -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative hidden sm:flex items-center w-64 xl:w-72 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm focus-within:border-light-tertiary focus-within:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+            <input id="header-search-input" type="search" aria-label="ស្វែងរកផ្កា ឬដើមឈើ" placeholder="ស្វែងរកផ្កា ឬដើមឈើ..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+            <button type="submit" aria-label="ស្វែងរក" class="ml-gutter-sm inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+            </button>
+          </form>
+
+          <!-- Cart Icon with Badge -->
+          <div class="relative inline-flex">
+            <!-- COMPONENT: button-icon -->
+            <button id="cart-button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="កន្ត្រកទំនិញ" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-on-primary-container text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-secondary hover:text-light-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            </button>
+            <!-- COMPONENT: badge-numeric -->
+            <span id="cart-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container border border-light-outline-variant font-label text-label-sm tabular-nums">
+              <span id="cart-count" data-design-text-token="label-sm">2</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+
+        <!-- Breadcrumb Navigation -->
+        <nav aria-label="ទីតាំងទំព័រ" class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="../home/CustomerHomePage.html" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">ទំព័រដើម</a>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" aria-hidden="true">/</span>
+          <a href="../home/CustomerHomePage.html#categories" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">ដើមឈើក្នុងផ្ទះ</a>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" aria-hidden="true">/</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface" aria-current="page">ដើមម៉ុងស្តេរ៉ា</span>
+        </nav>
+
+        <!-- 2-Column Main Product Section -->
+        <section aria-label="ព័ត៌មានផលិតផល" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: Main Photo + 3 Thumbnails -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <div class="aspect-square w-full rounded-xl bg-light-surface-container-low border border-light-outline-variant overflow-hidden">
+              <img id="main-product-image" src="https://lh3.googleusercontent.com/aida/ALJJyrCfQUA07ENLUzMPBCPkPGTnMyWZeOmR9veQcKzY3dk8-bG4Pmt_0_qH_QadwcK9KP70QfvshTtcIYotnT5bg1sFBO00ejof4XZNKVjc3Gbb5Uuh97aXek-M9h9gMZKelIbfxmSyB1u673Vr9FLWUuK1vs1IbM1p_Y66U8InJ6JNrKbsjZ3SXkzhOn-qAGq4-bhSA_4h1RVCkncgUPGL-PVBKEi6okBS2yd2zAsACsxcxCIFP3c6gg" alt="ដើមម៉ុងស្តេរ៉ា (Monstera)" class="w-full h-full object-cover transition-opacity duration-surface-enter ease-surface-enter">
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-md">
+              <button type="button" data-src="https://lh3.googleusercontent.com/aida/ALJJyrCfQUA07ENLUzMPBCPkPGTnMyWZeOmR9veQcKzY3dk8-bG4Pmt_0_qH_QadwcK9KP70QfvshTtcIYotnT5bg1sFBO00ejof4XZNKVjc3Gbb5Uuh97aXek-M9h9gMZKelIbfxmSyB1u673Vr9FLWUuK1vs1IbM1p_Y66U8InJ6JNrKbsjZ3SXkzhOn-qAGq4-bhSA_4h1RVCkncgUPGL-PVBKEi6okBS2yd2zAsACsxcxCIFP3c6gg" aria-label="រូបភាពដើមម៉ុងស្តេរ៉ា ១" class="thumb-btn aspect-square rounded-lg bg-light-surface-container-low border-2 border-light-primary overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-stitch-original-data-src="03789e834e60290e===../../images/prod_monstera.jpg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCfQUA07ENLUzMPBCPkPGTnMyWZeOmR9veQcKzY3dk8-bG4Pmt_0_qH_QadwcK9KP70QfvshTtcIYotnT5bg1sFBO00ejof4XZNKVjc3Gbb5Uuh97aXek-M9h9gMZKelIbfxmSyB1u673Vr9FLWUuK1vs1IbM1p_Y66U8InJ6JNrKbsjZ3SXkzhOn-qAGq4-bhSA_4h1RVCkncgUPGL-PVBKEi6okBS2yd2zAsACsxcxCIFP3c6gg" alt="ដើមម៉ុងស្តេរ៉ា ទិដ្ឋភាពពេញ" class="w-full h-full object-cover">
+              </button>
+
+              <button type="button" data-src="https://lh3.googleusercontent.com/aida/ALJJyrBkcvoviwytMq-9Uk1g-3XrZO4gRtGSTg3AKpumyaCYVlLHAYmnTbea74ChjC6_-mbyx8ZbMF6DPQ6x_LmATLty_cDslbDeAnY5gcXKzON760DGPYsnxHSYWlOir8WOYKKTL9TOm4ryDeK2Z4pEV-8H9eH5OJd0iqxJVcgfE1TBgdUL_xrY3nFFuuOBTs5Ts16xx0eWwr8EalHPc_G4gIB_YVt7T3tKzO17HkWmGj2HON_YOc74q-1cDeeI1w" aria-label="រូបភាពដើមម៉ុងស្តេរ៉ា ២" class="thumb-btn aspect-square rounded-lg bg-light-surface-container-low border border-light-outline-variant overflow-hidden hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-stitch-original-data-src="cef4763e436d7b87===../../images/prod_monstera_leaf.jpg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkcvoviwytMq-9Uk1g-3XrZO4gRtGSTg3AKpumyaCYVlLHAYmnTbea74ChjC6_-mbyx8ZbMF6DPQ6x_LmATLty_cDslbDeAnY5gcXKzON760DGPYsnxHSYWlOir8WOYKKTL9TOm4ryDeK2Z4pEV-8H9eH5OJd0iqxJVcgfE1TBgdUL_xrY3nFFuuOBTs5Ts16xx0eWwr8EalHPc_G4gIB_YVt7T3tKzO17HkWmGj2HON_YOc74q-1cDeeI1w" alt="ស្លឹកដើមម៉ុងស្តេរ៉ា" class="w-full h-full object-cover">
+              </button>
+
+              <button type="button" data-src="https://lh3.googleusercontent.com/aida/ALJJyrAG30lQgmtgqkKPXMMmL2R0YP_MC3XmNXd3iBiFqfQf2dykegycVfYyooqchpdH0t0twS1QoVobTYKO1EgrgS2ccRrt5ADRLSoftPGwX2qCrzZj1zvNWrpqyaAGEpqjf3-ALnAb5unPNGuV_0GpcmzXuwEJKPocJVmpJV0kTG1ljnTpjNDX-JZLcE_Qa6iUP4UYt_3gJphm60PKTzKH4Wlu4vjMy8Hf3UmQsnQpIf04OWCbTcHV1rBxwcYdc0o0" aria-label="រូបភាពដើមម៉ុងស្តេរ៉ា ៣" class="thumb-btn aspect-square rounded-lg bg-light-surface-container-low border border-light-outline-variant overflow-hidden hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-stitch-original-data-src="add3b70204c4f5a9===../../images/prod_monstera_living.jpg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAG30lQgmtgqkKPXMMmL2R0YP_MC3XmNXd3iBiFqfQf2dykegycVfYyooqchpdH0t0twS1QoVobTYKO1EgrgS2ccRrt5ADRLSoftPGwX2qCrzZj1zvNWrpqyaAGEpqjf3-ALnAb5unPNGuV_0GpcmzXuwEJKPocJVmpJV0kTG1ljnTpjNDX-JZLcE_Qa6iUP4UYt_3gJphm60PKTzKH4Wlu4vjMy8Hf3UmQsnQpIf04OWCbTcHV1rBxwcYdc0o0" alt="ដើមម៉ុងស្តេរ៉ា ក្នុងបន្ទប់ទទួលភ្ញៀវ" class="w-full h-full object-cover">
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Details, Size Pills, Quantity, Primary CTA -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <!-- Stock Badge -->
+              <div class="flex items-center">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-gutter-md py-gutter-xs">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">មានក្នុងស្តុក - សល់ 12 ដើម</span>
+                </span>
+              </div>
+
+              <!-- Title -->
+              <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface text-balance">
+                ដើមម៉ុងស្តេរ៉ា (Monstera)
+              </h1>
+
+              <!-- Price -->
+              <p id="product-price" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-tertiary-container tabular-nums">
+                $25.00
+              </p>
+            </div>
+
+            <!-- Short Khmer Description -->
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+              ដើមម៉ុងស្តេរ៉ាគឺជាដើមឈើលម្អក្នុងផ្ទះដ៏ពេញនិយម ដែលមានស្លឹកបៃតងស្រស់ស្អាត និងជួយបន្សុទ្ធខ្យល់ក្នុងបន្ទប់។ ងាយស្រួលថែទាំ និងស័ក្តិសមសម្រាប់បន្ទប់ទទួលភ្ញៀវ ឬការិយាល័យ។
+            </p>
+
+            <!-- Size Variant Selector Pills -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">ជ្រើសរើសទំហំ</span>
+              <div role="radiogroup" aria-label="ទំហំផលិតផល" class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="button" data-size="តូច" data-price="18.00" aria-pressed="false" class="size-pill rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span data-design-text-token="label-lg">តូច ($18)</span>
+                </button>
+
+                <button type="button" data-size="មធ្យម" data-price="25.00" aria-pressed="true" class="size-pill rounded-full border border-light-primary bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                  <span data-design-text-token="label-lg">មធ្យម ($25)</span>
+                </button>
+
+                <button type="button" data-size="ធំ" data-price="42.00" aria-pressed="false" class="size-pill rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span data-design-text-token="label-lg">ធំ ($42)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quantity Selector + Full-width Primary Button -->
+            <div class="flex flex-col gap-gutter-md pt-gutter-sm">
+              <div class="flex items-center gap-gutter-md">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">ចំនួន</span>
+                <div class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-low p-gutter-xs">
+                  <button id="qty-minus" type="button" aria-label="បន្ថយចំនួន" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+                  </button>
+                  <span id="qty-value" data-design-text-token="title-md" class="w-12 text-center font-title text-title-md text-light-on-surface tabular-nums">1</span>
+                  <button id="qty-plus" type="button" aria-label="បន្ថែមចំនួន" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- COMPONENT: button-primary -->
+              <button id="add-to-cart-main" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-lg bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-95">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_shopping_cart</span>
+                <span id="add-to-cart-label" data-design-text-token="label-lg">ដាក់ក្នុងកន្ត្រក</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Care Guide Section -->
+        <section id="care-guide" aria-labelledby="care-guide-heading">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+            <header>
+              <h2 id="care-guide-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">ការណែនាំអំពីការថែទាំ</h2>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+              <!-- Block 1: Sunlight -->
+              <div class="rounded-lg bg-light-surface-container-low p-gutter-lg flex items-start gap-gutter-md">
+                <span class="w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">wb_sunny</span>
+                </span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">ពន្លឺថ្ងៃ</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">ត្រូវការពន្លឺថ្ងៃស្រាល</p>
+                </div>
+              </div>
+
+              <!-- Block 2: Watering -->
+              <div class="rounded-lg bg-light-surface-container-low p-gutter-lg flex items-start gap-gutter-md">
+                <span class="w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">water_drop</span>
+                </span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">ការស្រោចទឹក</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">ស្រោចទឹក ១ ដងក្នុង ១ សប្តាហ៍</p>
+                </div>
+              </div>
+
+              <!-- Block 3: Placement -->
+              <div class="rounded-lg bg-light-surface-container-low p-gutter-lg flex items-start gap-gutter-md">
+                <span class="w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+                </span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">ទីតាំងដាក់</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">ក្នុងផ្ទះ ឬកន្លែងមានម្លប់</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Clean Footer (Shell Parity) -->
+    <footer id="footer" class="bg-light-surface-container-low border-t border-light-outline-variant mt-section">
+      <div class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+          <!-- Brand & Delivery Hours -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="inline-flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">eco</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">សួនធម្មជាតិ</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              ម៉ោងដឹកជញ្ជូន: 8:00 ព្រឹក - 6:00 ល្ងាច
+            </p>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">ទំនាក់ទំនង</h3>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">call</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">012 345 678</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">mail</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">hello@suonthommacheat.kh</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">រាជធានីភ្នំពេញ, កម្ពុជា</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Social Links -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">បណ្តាញសង្គម</h3>
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="#footer" data-design-text-token="label-lg" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-lg text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change ease-state-change">
+                <span>ហ្វេសប៊ុក</span>
+              </a>
+              <a href="#footer" data-design-text-token="label-lg" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-lg text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change ease-state-change">
+                <span>អ៊ីនស្តាក្រាម</span>
+              </a>
+              <a href="#footer" data-design-text-token="label-lg" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-lg text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change ease-state-change">
+                <span>តេឡេក្រាម</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-light-outline-variant mt-gutter-xl pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            © ២០២៦ សួនធម្មជាតិ។ រក្សាសិទ្ធិគ្រប់យ៉ាង។
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var mainImg = document.getElementById('main-product-image');
+      var thumbBtns = document.querySelectorAll('.thumb-btn');
+      thumbBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var src = btn.getAttribute('data-src');
+          if (mainImg && src) mainImg.src = src;
+          thumbBtns.forEach(function (b) {
+            b.classList.remove('border-2', 'border-light-primary');
+            b.classList.add('border', 'border-light-outline-variant');
+          });
+          btn.classList.remove('border', 'border-light-outline-variant');
+          btn.classList.add('border-2', 'border-light-primary');
+        });
+      });
+
+      var priceEl = document.getElementById('product-price');
+      var sizePills = document.querySelectorAll('.size-pill');
+      sizePills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var price = pill.getAttribute('data-price');
+          if (priceEl && price) priceEl.textContent = '$' + price;
+          sizePills.forEach(function (p) {
+            p.setAttribute('aria-pressed', 'false');
+            p.classList.remove('border-light-primary', 'bg-light-primary', 'text-light-on-primary');
+            p.classList.add('border-light-outline-variant', 'bg-light-surface-container-low', 'text-light-on-surface');
+          });
+          pill.setAttribute('aria-pressed', 'true');
+          pill.classList.remove('border-light-outline-variant', 'bg-light-surface-container-low', 'text-light-on-surface');
+          pill.classList.add('border-light-primary', 'bg-light-primary', 'text-light-on-primary');
+        });
+      });
+
+      var qtyValEl = document.getElementById('qty-value');
+      var minusBtn = document.getElementById('qty-minus');
+      var plusBtn = document.getElementById('qty-plus');
+      var qty = 1;
+
+      if (minusBtn) {
+        minusBtn.addEventListener('click', function () {
+          if (qty > 1) {
+            qty -= 1;
+            if (qtyValEl) qtyValEl.textContent = String(qty);
+          }
+        });
+      }
+      if (plusBtn) {
+        plusBtn.addEventListener('click', function () {
+          if (qty < 12) {
+            qty += 1;
+            if (qtyValEl) qtyValEl.textContent = String(qty);
+          }
+        });
+      }
+
+      var cartCountEl = document.getElementById('cart-count');
+      var addMainBtn = document.getElementById('add-to-cart-main');
+      var addLabelEl = document.getElementById('add-to-cart-label');
+      var cartCount = 2;
+
+      if (addMainBtn) {
+        addMainBtn.addEventListener('click', function () {
+          cartCount += qty;
+          if (cartCountEl) cartCountEl.textContent = String(cartCount);
+          if (addLabelEl) {
+            addLabelEl.textContent = 'បានដាក់ក្នុងកន្ត្រក ✓';
+            setTimeout(function () {
+              addLabelEl.textContent = 'ដាក់ក្នុងកន្ត្រក';
+            }, 1000);
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

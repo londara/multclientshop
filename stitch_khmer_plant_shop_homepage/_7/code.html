@@ -1,0 +1,457 @@
+<!DOCTYPE html><html lang="km"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ប្រភេទផលិតផល — សួនធម្មជាតិ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#283618',
+        'warm-offwhite': '#FDF8F3',
+        'soft-sage': '#606C38',
+        'terracotta': '#BC6C25',
+        'light-primary': '#283618',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4EAD9',
+        'light-on-primary-container': '#1B260F',
+        'light-secondary': '#606C38',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAEFE2',
+        'light-on-secondary-container': '#283618',
+        'light-tertiary': '#BC6C25',
+        'light-on-tertiary': '#171717',
+        'light-tertiary-container': '#F9EBDD',
+        'light-on-tertiary-container': '#6C3B0E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8F3',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#FDF8F3',
+        'light-surface-dim': '#EFE6DB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F1E8',
+        'light-surface-container': '#F1E9DD',
+        'light-surface-container-high': '#EAE0D2',
+        'light-surface-container-highest': '#E2D6C6',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#F1E9DD',
+        'light-on-surface-variant': '#4B5548',
+        'light-outline': '#8C857B',
+        'light-outline-variant': '#E6DDD0',
+        'light-inverse-surface': '#283618',
+        'light-inverse-on-surface': '#FDF8F3',
+        'light-inverse-primary': '#A2D2AC',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#A2D2AC',
+        'dark-on-primary': '#09381D',
+        'dark-primary-container': '#2E5A3C',
+        'dark-on-primary-container': '#D8E6DB',
+        'dark-secondary': '#B1CDB8',
+        'dark-on-secondary': '#1D3526',
+        'dark-secondary-container': '#364E3E',
+        'dark-on-secondary-container': '#CDEAD3',
+        'dark-tertiary': '#FCB3BE',
+        'dark-on-tertiary': '#50212B',
+        'dark-tertiary-container': '#77414B',
+        'dark-on-tertiary-container': '#FFECEE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111411',
+        'dark-on-background': '#E2E3DE',
+        'dark-surface': '#111411',
+        'dark-surface-dim': '#111411',
+        'dark-surface-bright': '#373A37',
+        'dark-surface-container-lowest': '#0C0F0C',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1E201E',
+        'dark-surface-container-high': '#282B28',
+        'dark-surface-container-highest': '#333532',
+        'dark-on-surface': '#E2E3DE',
+        'dark-surface-variant': '#414942',
+        'dark-on-surface-variant': '#C1C9BF',
+        'dark-outline': '#8B938A',
+        'dark-outline-variant': '#414942',
+        'dark-inverse-surface': '#E2E3DE',
+        'dark-inverse-on-surface': '#2E312E',
+        'dark-inverse-primary': '#3B6849',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '8px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '28px',
+        'gutter-xl': '40px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Kantumruy Pro"', 'sans-serif'],
+        'headline': ['"Kantumruy Pro"', 'sans-serif'],
+        'title': ['"Kantumruy Pro"', 'sans-serif'],
+        'body': ['"Noto Sans Khmer"', 'sans-serif'],
+        'label': ['"Kantumruy Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation (Exact Shell Parity) -->
+    <aside class="w-64 shrink-0 bg-light-primary text-light-on-primary min-h-[1024px] flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Logo -->
+        <a href="../home/CustomerHomePage.html" class="inline-flex items-center gap-gutter-sm px-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary rounded-md">
+          <span class="w-9 h-9 rounded-full bg-light-on-primary text-light-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">eco</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary">សួនធម្មជាតិ</span>
+        </a>
+
+        <!-- Nav Links -->
+        <nav aria-label="ម៉ឺនុយគ្រប់គ្រង" class="flex flex-col gap-gutter-xs">
+          <a href="AdminDashboard.html" class="flex items-center gap-gutter-md rounded-lg text-light-primary-container hover:bg-light-on-primary-container hover:text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">ផ្ទាំងគ្រប់គ្រង</span>
+          </a>
+
+          <a href="OrdersManagement.html" class="flex items-center gap-gutter-md rounded-lg text-light-primary-container hover:bg-light-on-primary-container hover:text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-lg">ការកុម្ម៉ង់</span>
+          </a>
+
+          <a href="ProductsInventory.html" class="flex items-center gap-gutter-md rounded-lg text-light-primary-container hover:bg-light-on-primary-container hover:text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">potted_plant</span>
+            <span data-design-text-token="label-lg">ផលិតផល និងស្តុក</span>
+          </a>
+
+          <a href="#categories" class="flex items-center gap-gutter-md rounded-lg bg-light-surface-container-lowest text-light-primary shadow-sm px-gutter-md py-gutter-sm font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg">ប្រភេទផលិតផល</span>
+          </a>
+
+          <a href="#customers" class="flex items-center gap-gutter-md rounded-lg text-light-primary-container hover:bg-light-on-primary-container hover:text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">អតិថិជន</span>
+          </a>
+
+          <a href="#settings" class="flex items-center gap-gutter-md rounded-lg text-light-primary-container hover:bg-light-on-primary-container hover:text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">ការកំណត់</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Storefront Shortcut -->
+      <div class="pt-gutter-lg border-t border-light-on-primary-container">
+        <a href="../home/CustomerHomePage.html" class="flex items-center gap-gutter-sm rounded-lg bg-light-on-primary-container hover:bg-light-secondary text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-primary-container" aria-hidden="true">storefront</span>
+          <span data-design-text-token="label-md">មើលហាងអនឡាញ</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header Bar -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <h1 id="categories" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">ប្រភេទផលិតផល</h1>
+
+        <!-- Primary Action Button -->
+        <!-- COMPONENT: button-primary -->
+        <button id="new-category-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-lg bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-95">
+          <span data-design-text-token="label-lg">+ បន្ថែមប្រភេទថ្មី</span>
+        </button>
+      </header>
+
+      <!-- 2-Column Content -->
+      <main class="flex-1 p-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left Column (Wider): Category Table -->
+          <section aria-label="តារាងប្រភេទផលិតផល" class="lg:col-span-8 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <th scope="col" data-design-text-token="label-md" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant">រូបតំណាង/រូបភាព</th>
+                    <th scope="col" data-design-text-token="label-md" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant">ឈ្មោះប្រភេទ</th>
+                    <th scope="col" data-design-text-token="label-md" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant">ចំនួនផលិតផល</th>
+                    <th scope="col" data-design-text-token="label-md" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant">ស្ថានភាព</th>
+                    <th scope="col" data-design-text-token="label-md" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant">សកម្មភាព</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+
+                  <!-- Category 1 -->
+                  <tr class="hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change">
+                    <td class="px-gutter-md py-gutter-md">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdW00Fmb9z6qcaIYcxrarlbKyD7vYhjirQUMoeFezoavn6yx3eI6uvSEcKQbvTzrVu4IxARcTTf40ePfjBLHD37OAZPY9gBb-MqvIh6Lq5h4AfTOL0QrwGwn0X9oOfk2hUUVf_Hzw8DdSd2xhd5a9XMG6kDQo3YV6a7gVKcDdClYIB5eBBGWdK5GIeh7AbFoiZ4dWH1IyZbafmvWs-k-nqvpesnYeyyKXrMmUm-sqhqeTXngPog4xrgCg" alt="ដើមឈើក្នុងផ្ទះ" class="w-12 h-12 rounded-md object-cover border border-light-outline-variant">
+                    </td>
+                    <td data-design-text-token="title-md" class="px-gutter-md py-gutter-md font-title text-title-md text-light-on-surface">ដើមឈើក្នុងផ្ទះ</td>
+                    <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums">18 មុខ</td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-gutter-sm py-gutter-xs font-label text-label-md">
+                        <span data-design-text-token="label-md">សកម្ម</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" data-name="ដើមឈើក្នុងផ្ទះ" data-desc="ដើមឈើបៃតងស្រស់បំព្រងសម្រាប់លម្អក្នុងបន្ទប់ទទួលភ្ញៀវ និងការិយាល័យ" class="edit-cat-btn rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-md">កែប្រែ</span>
+                        </button>
+                        <button type="button" class="rounded-full bg-light-surface-container-low text-light-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-error-container hover:text-light-on-error-container transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-md">លុប</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Category 2 -->
+                  <tr class="hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change">
+                    <td class="px-gutter-md py-gutter-md">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCipteT-VLm3QDedm6bgMLlq0Q0ZzzXFOGH_RarwX_oFlV0w8MbFCfhQd10tshlI5zaAUBsmjT6DPA34ObiQNQoSAGH5wywPSwKSqvYlnp0r8l9rbAXGbglCKy1POX3N0EbGp_mqgnETc0CawQa1pVjSX_m5gYv8Q9pWVP-uXY4Gy8Zu31m7QKsmBQ-Bzs3PNDYKo1NiMgdq5sWwRY4NrILaaYtJU80lWFGKoXHyLyIucS9mKnYQNnK6Mo" alt="ផ្កាស្រស់" class="w-12 h-12 rounded-md object-cover border border-light-outline-variant">
+                    </td>
+                    <td data-design-text-token="title-md" class="px-gutter-md py-gutter-md font-title text-title-md text-light-on-surface">ផ្កាស្រស់</td>
+                    <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums">12 មុខ</td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-gutter-sm py-gutter-xs font-label text-label-md">
+                        <span data-design-text-token="label-md">សកម្ម</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" data-name="ផ្កាស្រស់" data-desc="បាច់ផ្កាស្រស់ថ្មីៗប្រចាំថ្ងៃសម្រាប់ជូនមនុស្សជាទីស្រឡាញ់" class="edit-cat-btn rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-md">កែប្រែ</span>
+                        </button>
+                        <button type="button" class="rounded-full bg-light-surface-container-low text-light-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-error-container hover:text-light-on-error-container transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-md">លុប</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Category 3 -->
+                  <tr class="hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change">
+                    <td class="px-gutter-md py-gutter-md">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1xlpFEIs63529HXDsrLU9e1sm4JAXazUlDfaFCXUENr38gE-EZwbrQLomlBNqQ2NTtHJEGYMAY6yZUNbP8uYp0OC_crMvQO_ClpIsRwlXlGntx6LWlKR5WKgUmwHbpoGfRBHOqdCNDhx9-bvACoWcC9nlD4qAqRItKCfzcB-l89TEU42tYFC1Eo0gc24gjFaVQBT82CI_vUUjvEVAOMMyg3jouzrkfIDsE9lG_88j2uGPAxt-m6bwCeY" alt="ផើងសេរ៉ាមិច" class="w-12 h-12 rounded-md object-cover border border-light-outline-variant">
+                    </td>
+                    <td data-design-text-token="title-md" class="px-gutter-md py-gutter-md font-title text-title-md text-light-on-surface">ផើងសេរ៉ាមិច</td>
+                    <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums">9 មុខ</td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-gutter-sm py-gutter-xs font-label text-label-md">
+                        <span data-design-text-token="label-md">សកម្ម</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" data-name="ផើងសេរ៉ាមិច" data-desc="ផើងសេរ៉ាមិចរចនាបែបមីនីម៉ាល់ស័ក្តិសមនឹងដើមឈើក្នុងផ្ទះ" class="edit-cat-btn rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-md">កែប្រែ</span>
+                        </button>
+                        <button type="button" class="rounded-full bg-light-surface-container-low text-light-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-error-container hover:text-light-on-error-container transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-md">លុប</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Category 4 -->
+                  <tr class="hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change">
+                    <td class="px-gutter-md py-gutter-md">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjQNPj5yu0rV0QFN8EuDYIoAQ4zFhmMzTb6wDykH4nTMnui7V_m6D4wSvpjoVCPxrHoDRfBuQbHJh94BbQ5z3JhKk9_LQny8JbYUfEsNeSO54Fp0kxA8_rjqNtvq5uXmqAgDsHxb-dNL8DMCBGHTXT877sc1G-jAALIbZesqEi9KMnVPQsmaua7-UoKkNdNnKaxlQXowMMMpFePEJvMLxFiXQ54OTpPyicruOJ5YkhNxH5sL4JaT1ZQP4K5Q" alt="ជី និងដីដាំ" class="w-12 h-12 rounded-md object-cover border border-light-outline-variant">
+                    </td>
+                    <td data-design-text-token="title-md" class="px-gutter-md py-gutter-md font-title text-title-md text-light-on-surface">ជី និងដីដាំ</td>
+                    <td data-design-text-token="body-md" class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums">6 មុខ</td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-gutter-sm py-gutter-xs font-label text-label-md">
+                        <span data-design-text-token="label-md">សកម្ម</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" data-name="ជី និងដីដាំ" data-desc="ដីដាំសរីរាង្គ និងជីធម្មជាតិជួយឱ្យដើមឈើលូតលាស់ល្អ" class="edit-cat-btn rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-md">កែប្រែ</span>
+                        </button>
+                        <button type="button" class="rounded-full bg-light-surface-container-low text-light-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-error-container hover:text-light-on-error-container transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-md">លុប</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Right Column (Smaller Form Card): Quick Add/Edit Category Form -->
+          <aside class="lg:col-span-4">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg shadow-sm">
+              <header class="border-b border-light-outline-variant pb-gutter-md">
+                <h2 id="form-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">បង្កើតប្រភេទថ្មី</h2>
+              </header>
+
+              <form id="category-form" class="flex flex-col gap-gutter-md">
+                <!-- ឈ្មោះប្រភេទ -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="cat-name-input" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">ឈ្មោះប្រភេទ</label>
+                  <input id="cat-name-input" type="text" required placeholder="ឧ. ដើមឈើតូចៗលើតុ" class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:bg-light-surface-container-lowest focus:ring-1 focus:ring-light-primary">
+                </div>
+
+                <!-- ការពិពណ៌នាខ្លី -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="cat-desc-input" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">ការពិពណ៌នាខ្លី</label>
+                  <textarea id="cat-desc-input" rows="3" placeholder="សរសេរការពិពណ៌នាខ្លីអំពីប្រភេទផលិតផលនេះ..." class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:bg-light-surface-container-lowest focus:ring-1 focus:ring-light-primary"></textarea>
+                </div>
+
+                <!-- Dashed Image Upload Box -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">រូបភាពប្រភេទ</span>
+                  <label for="cat-image-file" class="flex flex-col items-center justify-center gap-gutter-sm rounded-lg border-2 border-dashed border-light-outline bg-light-surface-container-low p-gutter-lg text-center cursor-pointer hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                    <span class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_photo_alternate</span>
+                    </span>
+                    <span id="cat-upload-label" data-design-text-token="label-md" class="font-label text-label-md text-light-primary">បញ្ចូលរូបភាពប្រភេទ</span>
+                    <input id="cat-image-file" type="file" accept=".jpg,.jpeg,.png" class="sr-only">
+                  </label>
+                </div>
+
+                <!-- Full-width Forest Green Save Button -->
+                <button id="save-cat-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center rounded-lg bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-95">
+                  <span id="save-cat-label" data-design-text-token="label-lg">រក្សាទុក</span>
+                </button>
+              </form>
+            </article>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var formHeading = document.getElementById('form-heading');
+      var nameInput = document.getElementById('cat-name-input');
+      var descInput = document.getElementById('cat-desc-input');
+      var newBtn = document.getElementById('new-category-btn');
+      var editBtns = document.querySelectorAll('.edit-cat-btn');
+
+      if (newBtn) {
+        newBtn.addEventListener('click', function () {
+          if (formHeading) formHeading.textContent = 'បង្កើតប្រភេទថ្មី';
+          if (nameInput) {
+            nameInput.value = '';
+            nameInput.focus();
+          }
+          if (descInput) descInput.value = '';
+        });
+      }
+
+      editBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var name = btn.getAttribute('data-name') || '';
+          var desc = btn.getAttribute('data-desc') || '';
+          if (formHeading) formHeading.textContent = 'កែប្រែប្រភេទ';
+          if (nameInput) nameInput.value = name;
+          if (descInput) descInput.value = desc;
+        });
+      });
+
+      var fileInput = document.getElementById('cat-image-file');
+      var uploadLabel = document.getElementById('cat-upload-label');
+      if (fileInput && uploadLabel) {
+        fileInput.addEventListener('change', function () {
+          if (fileInput.files && fileInput.files.length > 0) {
+            uploadLabel.textContent = fileInput.files[0].name;
+          }
+        });
+      }
+
+      var form = document.getElementById('category-form');
+      var saveLabel = document.getElementById('save-cat-label');
+      if (form && saveLabel) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          saveLabel.textContent = 'បានរក្សាទុក ✓';
+          setTimeout(function () {
+            saveLabel.textContent = 'រក្សាទុក';
+          }, 1000);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
