@@ -38,6 +38,8 @@ public class SecurityConfig {
                 auth.requestMatchers("/api/store/**").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/images/**").permitAll();
                 auth.requestMatchers("/error").permitAll();
+                // Only UP or DOWN, for the server to check. Every other /actuator page stays closed
+                auth.requestMatchers(HttpMethod.GET, "/actuator/health").permitAll();
                 auth.requestMatchers(HttpMethod.POST, "/api/admin/login", "/api/admin/logout").permitAll();
                 // Everyone who is logged in
                 auth.requestMatchers("/api/admin/me/**").hasAnyRole("ADMIN", "STAFF");

@@ -12,6 +12,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import tools.jackson.databind.JsonNode;
@@ -27,6 +28,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
  * Redis is off here, which also proves that the shop works without it.
  */
 @SpringBootTest(properties = {"spring.data.redis.port=1", "API_DOCS=false"})
+@TestPropertySource("classpath:test.env.properties")
 @AutoConfigureMockMvc
 abstract class ApiTest {
     static final String EMAIL = "admin@example.com";

@@ -2,19 +2,20 @@ spring:
   application:
     name: backend
   config:
-    import: optional:file:.env[.properties]     # private settings, see .env.example
+    import: optional:file:.env[.properties]     # all settings below come from .env, see .env.example.
+                                                # "${X}" must be in .env. "${X:}" may be left empty
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/flowershopdev}
-    username: ${DB_USER:flowershop}
-    password: ${DB_PASSWORD:flowershop123}
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: validate        # Flyway creates the tables, Hibernate only checks them
     open-in-view: false
   data:
     redis:
-      host: ${REDIS_HOST:localhost}
-      port: ${REDIS_PORT:6379}
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT}
       password: ${REDIS_PASSWORD:}
       connect-timeout: 500ms
       timeout: 500ms            # if Redis is slow or off, continue without it
@@ -24,24 +25,59 @@ spring:
       max-request-size: 6MB
 
 server:
-  port: 8080
+  port: ${SERVER_PORT}
+  error:
+    include-stacktrace: never   # never show code details to visitors
+    include-message: never
+
+# Logs go to the screen and to a file. A new file starts every day or at 10 MB.
+# Old files are kept for 30 days, and all files together stay under 1 GB
+logging:
+  file:
+    name: ${LOG_FILE}
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 30
+      total-size-cap: 1GB
+  pattern:
+    level: "%5p [%X{requestId:-}]"     # each line shows the request id, see RequestIdFilter
+
+# Only /actuator/health is open. It says only UP or DOWN, never any details
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
+      probes:
+        enabled: false          # no liveness/readiness groups, one simple check is enough
+  health:
+    redis:
+      enabled: false            # the shop works without Redis, so Redis never makes it DOWN
 
 app:
-  upload-dir: uploads           # backend/uploads, beside src
+  upload-dir: ${UPLOAD_DIR}      # where the photos are kept
   time-zone: Asia/Phnom_Penh
   admin:
     email: ${ADMIN_EMAIL:}      # used once, to create the only admin
     password: ${ADMIN_PASSWORD:}
     reset-password: ${ADMIN_RESET_PASSWORD:}    # forgotten password, see README.md
   jwt:
-    secret: ${JWT_SECRET:8f2c9a7d4e1b6f03c5a8d2e9f7b1c6049e3a6d8f2b5c1a7e0d4f9b6c3a2e8157}       # signs the tokens, keep it private
+    secret: ${JWT_SECRET}       # signs the tokens, keep it private
     hours: 8                    # log in again after 8 hours
-    secure-cookie: ${JWT_SECURE_COOKIE:false}   # must be true when the website uses HTTPS
+    secure-cookie: ${JWT_SECURE_COOKIE}   # must be true when the website uses HTTPS
+  alert:
+    webhook-url: ${ALERT_WEBHOOK_URL:}   # empty: no alerts. Must start with https://
+    minutes-between: ${ALERT_MINUTES_BETWEEN}   # at most one alert in this time, the others are counted
 
 # The Swagger page. Set API_DOCS=true in .env to see it. Never on a public server
 springdoc:
   api-docs:
-    enabled: ${API_DOCS:false}
+    enabled: ${API_DOCS}
   swagger-ui:
-    enabled: ${API_DOCS:false}
+    enabled: ${API_DOCS}
     doc-expansion: none       # show only the groups first

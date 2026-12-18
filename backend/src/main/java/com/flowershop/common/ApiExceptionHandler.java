@@ -1,5 +1,6 @@
 package com.flowershop.common;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -31,11 +32,16 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     @ExceptionHandler(Exception.class)
-    public ProblemDetail unexpected(Exception e) {
+    public ProblemDetail unexpected(Exception e, HttpServletRequest request) {
         // The visitor closed or refreshed the page before the answer was finished. Nothing is wrong
         if (DisconnectedClientHelper.isClientDisconnectedException(e)) return null;
-        log.error("Unexpected error", e);       // details stay in the log, never in the answer
-        return problem(HttpStatus.INTERNAL_SERVER_ERROR, "SERVER_ERROR", "មានបញ្ហាកើតឡើង សូមព្យាយាមម្តងទៀត");
+        // Details stay in the log, never in the answer. The log line already shows the request id
+        log.error("Unexpected error on {} {}", request.getMethod(), request.getRequestURI(), e);
+        String id = RequestIdFilter.current();
+        var problem = problem(HttpStatus.INTERNAL_SERVER_ERROR, "SERVER_ERROR",
+                "មានបញ្ហាកើតឡើង សូមព្យាយាមម្តងទៀត" + (id.isEmpty() ? "" : " (លេខកូដ " + id + ")"));
+        problem.setProperty("requestId", id);
+        return problem;
     }
 
     @Override
