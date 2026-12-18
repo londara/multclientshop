@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
-import { FormError, LoadError } from "@/components/shared/feedback";
+import { LoadError } from "@/components/shared/feedback";
 import { TextArea, TextField, Toggle } from "@/components/shared/fields";
 import { Logo } from "@/components/shared/logo";
 import { Button } from "@/components/ui/button";
@@ -34,7 +34,7 @@ export function SettingsView() {
   const { reloadShop } = usePanel();
   const formId = useId();
   const { data, error, reload, setData } = useLoad<Settings>(PATH);
-  const { run, busy, message, fields } = useAction();
+  const { run, busy, fields } = useAction();
 
   if (!data)
     return <PanelPage title="ការកំណត់">{error ? <LoadError error={error} onRetry={reload} /> : <Skeleton className="h-96" />}</PanelPage>;
@@ -71,7 +71,6 @@ export function SettingsView() {
     <PanelPage title="ការកំណត់" actions={<Button type="submit" form={formId} busy={busy}>រក្សាទុកការផ្លាស់ប្តូរ</Button>}>
       <div className="flex max-w-204 flex-col gap-7">
         <Tabs />
-        <FormError text={message} />
         <SettingsCards formId={formId} shop={data.shop} fields={fields} onSave={save} onImage={() => { reload(); reloadShop(); }} />
         <AuditNote audit={data.audit} />
       </div>
@@ -178,10 +177,8 @@ function SettingsCards({ formId, shop, fields, onSave, onImage }: CardsProps) {
 
 /** A photo is saved at once, not with the form. */
 function useImageUpload(type: "logo" | "hero", onChange: () => void) {
-  const { run, busy, message } = useAction();
-  const [wrong, setWrong] = useState("");
+  const { run, busy } = useAction();
   const onChoose = ([file]: File[]) => {
-    setWrong("");
     void run(async () => {
       await upload(`${PATH}/images/${type}`, file);
       notify("បានប្តូររូបភាព");
@@ -189,13 +186,13 @@ function useImageUpload(type: "logo" | "hero", onChange: () => void) {
       await updateShop();
     });
   };
-  return { busy, text: wrong || message, onChoose, onWrong: setWrong };
+  return { busy, onChoose, onWrong: (text: string) => notify(text, true) };
 }
 
 type ImageProps = { src: string | null; onChange: () => void };
 
 function LogoUpload({ src, onChange }: ImageProps) {
-  const { text, ...image } = useImageUpload("logo", onChange);
+  const image = useImageUpload("logo", onChange);
   return (
     <div className="mb-7 flex flex-wrap items-center gap-x-7 gap-y-3">
       <Logo src={src} look="dark" className="size-16" />
@@ -203,18 +200,16 @@ function LogoUpload({ src, onChange }: ImageProps) {
         <ImageButton text="ផ្លាស់ប្តូររូបសញ្ញា" {...image} />
         <p className="text-sm text-muted-foreground">ទំហំដែលណែនាំ: 200x200px (PNG, JPG)</p>
       </div>
-      <FormError text={text} />
     </div>
   );
 }
 
 function HeroUpload({ src, onChange }: ImageProps) {
-  const { text, ...image } = useImageUpload("hero", onChange);
+  const image = useImageUpload("hero", onChange);
   return (
     <div className="flex flex-col gap-2 md:col-span-2">
       <span className="font-heading text-sm font-semibold">រូបភាពធំ (រូបផ្តេក យ៉ាងតិច 1200 px)</span>
       <ImageDrop text={src ? "ប្តូររូបភាព" : "បញ្ចូលរូបភាពទំព័រដើម"} preview={src} {...image} />
-      <FormError text={text} />
     </div>
   );
 }

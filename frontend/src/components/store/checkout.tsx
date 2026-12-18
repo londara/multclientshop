@@ -5,13 +5,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLayoutEffect, useState } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Empty, FormError, LoadError } from "@/components/shared/feedback";
+import { Empty, LoadError } from "@/components/shared/feedback";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SelectField, TextField } from "@/components/shared/fields";
 import { clearCart, useCart } from "@/lib/cart";
 import { api } from "@/lib/client-api";
-import { dateFromNow, shortTime } from "@/lib/format";
+import { dateFromNow, orderNumber, shortTime } from "@/lib/format";
+import { notify } from "@/lib/notice";
 import { codeOf } from "@/lib/messages";
 import type { DeliveryTime, OrderPlaced } from "@/lib/types";
 import { useAction, useInBrowser, useLoad } from "@/lib/use-api";
@@ -47,7 +48,7 @@ function CheckoutForm() {
   const router = useRouter();
   const items = useCart();
   const cart = useCartCheck(items);
-  const { run, busy, message, fields, error } = useAction();
+  const { run, busy, fields } = useAction();
   const [done, setDone] = useState(false);
   const [date, setDate] = useState(() => dateFromNow(1));
   const [slotId, setSlotId] = useState("");
@@ -89,6 +90,7 @@ function CheckoutForm() {
         sessionStorage.removeItem(KEY);
         setDone(true);
         clearCart();
+        notify(`បានកុម្ម៉ង់ ${orderNumber(order.orderNumber)} ដោយជោគជ័យ`);
         router.push(`/order/${order.trackingCode}?new=1`);
       } catch (e) {
         // Show the new prices, stock or times. The customer then confirms again
@@ -164,7 +166,6 @@ function CheckoutForm() {
         {cart.error ? <div className="py-4"><LoadError error={cart.error} onRetry={cart.recheck} /></div> : <CartLines items={items} result={cart.result} />}
         {cart.result && <div className="border-t pt-4"><Totals result={cart.result} waiting={!cart.isCurrent} /></div>}
         <div className="mt-6 flex flex-col gap-4">
-          {Boolean(error) && <FormError text={message} />}
           <Button type="submit" busy={busy} disabled={!cart.isCurrent || !allAvailable} size="lg" className="w-full">
             {!busy && <CircleCheck className="size-5" aria-hidden />}
             {busy ? "កំពុងផ្ញើ..." : "បញ្ជាក់ការកុម្ម៉ង់"}

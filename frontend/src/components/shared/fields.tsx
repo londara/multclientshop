@@ -23,6 +23,18 @@ function Frame({ id, label, error, hint, className, action, children }: Shared &
   );
 }
 
+/** A button in a row of fields. An empty label row and an input-high box keep it in the middle of the inputs. */
+export function FieldButton({ children }: { children: React.ReactNode }) {
+  return (
+    <Field className="w-auto">
+      <div className="flex min-h-6 items-center" aria-hidden>
+        <FieldLabel className="invisible">&nbsp;</FieldLabel>
+      </div>
+      <div className="flex h-10 items-center justify-center pointer-coarse:h-11">{children}</div>
+    </Field>
+  );
+}
+
 const link = (id: string, { error, hint }: Shared) => ({
   id,
   "aria-invalid": error ? true : undefined,

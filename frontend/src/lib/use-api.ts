@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { refreshShop } from "./actions";
 import { api } from "./client-api";
 import { fieldErrors, messageFor } from "./messages";
+import { notify } from "./notice";
 
 type Loaded<T> = { path: string; data?: T; error?: unknown };
 
@@ -39,8 +40,11 @@ export function useLoad<T>(path: string | null, keepOld = false, refreshKey = 0)
   };
 }
 
-/** Runs a change: blocks a second click, and keeps the error for the form. */
-export function useAction() {
+/**
+ * Runs a change: blocks a second click, shows the error in a toast, and keeps the field errors for the form.
+ * quiet: no toast, because the component handles the error itself.
+ */
+export function useAction({ quiet = false } = {}) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
 
@@ -52,11 +56,12 @@ export function useAction() {
       return true;
     } catch (e) {
       setError(e);
+      if (!quiet) notify(messageFor(e), true);
       return false;
     } finally {
       setBusy(false);
     }
-  }, []);
+  }, [quiet]);
 
   return {
     busy,

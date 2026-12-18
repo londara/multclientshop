@@ -8,7 +8,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Toggle, TextField } from "@/components/shared/fields";
 import { api } from "@/lib/client-api";
 import { momentText } from "@/lib/format";
-import { messageFor } from "@/lib/messages";
 import { notify } from "@/lib/notice";
 import type { Staff } from "@/lib/types";
 import { useAction, useLoad } from "@/lib/use-api";
@@ -40,8 +39,8 @@ export function StaffList() {
         await api("PUT", `${PATH}/${person.id}`, { fullName: person.fullName, email: person.email, active });
         saved();
       } catch (e) {
-        notify(messageFor(e), true);
         reload();
+        throw e;
       }
     });
 

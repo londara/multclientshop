@@ -10,7 +10,6 @@ import { IconButton } from "@/components/shared/icon-button";
 import { Logo } from "@/components/shared/logo";
 import { Photo } from "@/components/shared/photo";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Toaster } from "@/components/ui/sonner";
 import { notify } from "@/lib/notice";
 import type { Me, Shop } from "@/lib/types";
 import { useLoad } from "@/lib/use-api";
@@ -90,7 +89,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </Dialog>
         {allowed ? children : !staffOnDashboard && <main className="p-8"><Empty text="អ្នកមិនមានសិទ្ធិបើកទំព័រនេះទេ។" /></main>}
       </div>
-      <Toaster position="top-center" />
     </PanelContext>
   );
 }

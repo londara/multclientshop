@@ -2,7 +2,6 @@
 
 import type { LucideIcon } from "lucide-react";
 import { Dialog } from "@/components/shared/dialog";
-import { FormError } from "@/components/shared/feedback";
 import { Button } from "@/components/ui/button";
 import { momentText } from "@/lib/format";
 import type { Audit } from "@/lib/types";
@@ -54,7 +53,7 @@ type ActionProps = {
 
 /** A question or a small form in a window. Show it only while it is needed. */
 export function ActionDialog({ title, confirm, danger = false, onClose, onConfirm, children }: ActionProps) {
-  const { run, busy, message, fields } = useAction();
+  const { run, busy, fields } = useAction();
 
   async function submit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -66,7 +65,6 @@ export function ActionDialog({ title, confirm, danger = false, onClose, onConfir
     <Dialog open onClose={onClose} title={title}>
       <form onSubmit={submit} className="flex flex-col gap-5">
         {typeof children === "function" ? children(fields) : children}
-        <FormError text={message} />
         <div className="flex justify-end gap-3">
           <Button variant="outline" onClick={onClose}>ត្រឡប់ក្រោយ</Button>
           <Button type="submit" variant={danger ? "destructive" : "default"} busy={busy}>{confirm}</Button>

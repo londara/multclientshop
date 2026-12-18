@@ -4,8 +4,7 @@ import { Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { IconButton } from "@/components/shared/icon-button";
 import { Button } from "@/components/ui/button";
-import { FormError } from "@/components/shared/feedback";
-import { SelectField, Toggle, TextArea, TextField } from "@/components/shared/fields";
+import { FieldButton, SelectField, Toggle, TextArea, TextField } from "@/components/shared/fields";
 import { ApiError } from "@/lib/client-api";
 import { toCents, toDollars } from "@/lib/format";
 import type { AdminCategory, AdminProduct } from "@/lib/types";
@@ -26,7 +25,7 @@ type Props = {
 
 export function ProductForm({ product, readOnly = false, photos, onSave }: Props) {
   const categories = useLoad<AdminCategory[]>("/api/admin/categories", true);
-  const { run, busy, message, fields } = useAction();
+  const { run, busy, fields } = useAction();
   const [visible, setVisible] = useState(product?.visible ?? true);
   const [categoryId, setCategoryId] = useState(String(product?.categoryId ?? ""));
   const [sizes, setSizes] = useState<Size[]>(() =>
@@ -101,9 +100,11 @@ export function ProductForm({ product, readOnly = false, photos, onSave }: Props
                 )}
                 <TextField label="ជូនដំណឹងពេលសល់" type="number" required min={0} max={1000000} value={s.low} onChange={(e) => edit(s.key, { low: e.target.value })} error={fields[`variants[${n}].lowStockLevel`]} />
                 {!readOnly && (
-                  <IconButton label={`ដកចេញទំហំ ${s.name}`} disabled={sizes.length === 1} onClick={() => setSizes(sizes.filter((x) => x.key !== s.key))} className="text-destructive mt-7">
-                    <Trash2 className="size-4" aria-hidden />
-                  </IconButton>
+                  <FieldButton>
+                    <IconButton label={`ដកចេញទំហំ ${s.name}`} disabled={sizes.length === 1} onClick={() => setSizes(sizes.filter((x) => x.key !== s.key))} className="text-destructive">
+                      <Trash2 className="size-4" aria-hidden />
+                    </IconButton>
+                  </FieldButton>
                 )}
               </li>
             ))}
@@ -119,7 +120,6 @@ export function ProductForm({ product, readOnly = false, photos, onSave }: Props
           </div>
         </Card>
 
-        <FormError text={message} />
         {!readOnly && <Button type="submit" busy={busy} className="self-end px-10">រក្សាទុក</Button>}
       </fieldset>
     </form>

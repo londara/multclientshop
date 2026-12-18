@@ -10,7 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { api } from "@/lib/client-api";
 import { dateText, money, momentText, orderNumber, phoneText } from "@/lib/format";
-import { codeOf, messageFor } from "@/lib/messages";
+import { codeOf } from "@/lib/messages";
 import { notify } from "@/lib/notice";
 import { STATUS_TEXT } from "@/lib/status";
 import type { OrderDetail, OrderStatus } from "@/lib/types";
@@ -47,10 +47,7 @@ export function OrderView() {
 
   const next: OrderStatus | null = order.status === "pending" ? "preparing" : order.status === "preparing" ? "delivering" : null;
   const goNext = () =>
-    run(() => change("PATCH", "status", { status: next }).catch((e) => {
-      notify(messageFor(e), true);
-      throw e;
-    }));
+    run(() => change("PATCH", "status", { status: next }));
 
   const open = ["pending", "preparing", "delivering"].includes(order.status);
   const refunded = order.refundCents !== null;

@@ -26,7 +26,7 @@ export function ProductCard({ product, first = false }: { product: Product; firs
             {product.priceFrom && <span className="font-normal">ចាប់ពី </span>}{money(product.priceCents)}
           </p>
         </div>
-        <QuickAdd productId={product.id} soldOut={product.soldOut} />
+        <QuickAdd productId={product.id} name={product.name} soldOut={product.soldOut} />
       </div>
     </article>
   );

@@ -14,7 +14,6 @@ import { NativeSelect } from "@/components/ui/native-select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/client-api";
 import { shortMoney } from "@/lib/format";
-import { messageFor } from "@/lib/messages";
 import { notify } from "@/lib/notice";
 import type { AdminCategory, Page, ProductRow } from "@/lib/types";
 import { updateShop, useAction, useLoad } from "@/lib/use-api";
@@ -39,11 +38,11 @@ export function Products() {
     run(async () => {
       try {
         await api("PATCH", `/api/admin/products/${product.id}/visibility`, { visible });
+        notify(visible ? `បានបង្ហាញ ${product.name} ក្នុងហាង` : `បានលាក់ ${product.name} ពីហាង`);
         await updateShop();
-      } catch (e) {
-        notify(messageFor(e), true);
+      } finally {
+        reload();
       }
-      reload();
     });
 
   return (

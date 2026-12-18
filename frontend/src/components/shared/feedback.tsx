@@ -1,19 +1,7 @@
-import { CircleAlert, CloudOff, Flower2, type LucideIcon } from "lucide-react";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { CloudOff, Flower2, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Empty as EmptyBox, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia } from "@/components/ui/empty";
 import { messageFor } from "@/lib/messages";
-
-/** An error above the button of a form. */
-export function FormError({ text }: { text: string }) {
-  if (!text) return null;
-  return (
-    <Alert variant="destructive" className="border-transparent bg-danger-soft px-4 py-3 text-danger-ink">
-      <CircleAlert aria-hidden />
-      <AlertDescription className="text-danger-ink!">{text}</AlertDescription>
-    </Alert>
-  );
-}
 
 type EmptyProps = { text: string; Icon?: LucideIcon; children?: React.ReactNode };
 

@@ -6,6 +6,7 @@ import { IconButton } from "@/components/shared/icon-button";
 import { Photo } from "@/components/shared/photo";
 import { setQuantity, showCart, type CartItem } from "@/lib/cart";
 import { money } from "@/lib/format";
+import { notify } from "@/lib/notice";
 import type { CartLine, CartResult } from "@/lib/types";
 import { Quantity } from "./quantity";
 
@@ -35,7 +36,7 @@ function Line({ item, line }: { item: CartItem; line?: CartLine }) {
             </p>
             {line?.size && <p className="text-sm text-muted-foreground">ទំហំ: {line.size}</p>}
           </div>
-          <IconButton label={`ដកចេញ ${name}`} onClick={() => setQuantity(item.variantId, 0)}>
+          <IconButton label={`ដកចេញ ${name}`} onClick={() => { setQuantity(item.variantId, 0); notify(line?.name ? `បានដក ${line.name} ចេញពីកន្ត្រក` : "បានដកចេញពីកន្ត្រក"); }}>
             <Trash2 className="size-4" aria-hidden />
           </IconButton>
         </div>

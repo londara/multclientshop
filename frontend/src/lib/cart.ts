@@ -58,9 +58,14 @@ export function setQuantity(variantId: number, quantity: number) {
   else if (items.length < MAX_SIZES) write([...items, next]);
 }
 
-export function addToCart(variantId: number, quantity = 1) {
-  const now = read().find((i) => i.variantId === variantId)?.quantity ?? 0;
+/** Says if it worked, so the page can tell the customer. */
+export function addToCart(variantId: number, quantity = 1): "added" | "full" | "most" {
+  const items = read();
+  const now = items.find((i) => i.variantId === variantId)?.quantity ?? 0;
+  if (now === 0 && items.length >= MAX_SIZES) return "full";
+  if (now >= MAX_QUANTITY) return "most";
   setQuantity(variantId, now + quantity);
+  return "added";
 }
 
 export const clearCart = () => write([]);

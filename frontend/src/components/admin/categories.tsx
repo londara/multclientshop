@@ -2,7 +2,7 @@
 
 import { Plus } from "lucide-react";
 import { useLayoutEffect, useState } from "react";
-import { Empty, FormError, LoadError } from "@/components/shared/feedback";
+import { Empty, LoadError } from "@/components/shared/feedback";
 import { TextArea, TextField, Toggle } from "@/components/shared/fields";
 import { Photo } from "@/components/shared/photo";
 import { Badge } from "@/components/ui/badge";
@@ -93,14 +93,12 @@ export function Categories() {
 type FormProps = { category: AdminCategory | null; onSaved: () => void; onCancel: () => void };
 
 function CategoryForm({ category, onSaved, onCancel }: FormProps) {
-  const { run, busy, message, fields } = useAction();
+  const { run, busy, fields } = useAction();
   const [active, setActive] = useState(category?.active ?? true);
   const [photo, setPhoto] = useState<File | null>(null);
   const [preview, setPreview] = useState(category?.imageUrl ?? null);
-  const [wrong, setWrong] = useState("");
 
   function choose([file]: File[]) {
-    setWrong("");
     setPhoto(file);
     const reader = new FileReader();
     reader.onload = () => setPreview(String(reader.result));
@@ -134,13 +132,12 @@ function CategoryForm({ category, onSaved, onCancel }: FormProps) {
         <TextArea label="ការពិពណ៌នាខ្លី" name="description" maxLength={500} placeholder="សរសេរការពិពណ៌នាខ្លីអំពីប្រភេទផលិតផលនេះ..." defaultValue={category?.description ?? ""} error={fields.description} />
         <div className="flex flex-col gap-2">
           <span className="font-heading text-sm font-semibold">រូបភាពប្រភេទ</span>
-          <ImageDrop text={preview ? "ប្តូររូបភាព" : "បញ្ចូលរូបភាពប្រភេទ"} preview={preview} onChoose={choose} onWrong={setWrong} />
+          <ImageDrop text={preview ? "ប្តូររូបភាព" : "បញ្ចូលរូបភាពប្រភេទ"} preview={preview} onChoose={choose} onWrong={(text) => notify(text, true)} />
         </div>
         <div className="grid grid-cols-2 items-end gap-4">
           <TextField label="លំដាប់" name="sortOrder" type="number" required defaultValue={category?.sortOrder ?? 0} title="លេខតូចបង្ហាញមុន" error={fields.sortOrder} />
           <div className="flex h-10 items-center"><Toggle label="បង្ហាញក្នុងហាង" text="បង្ហាញក្នុងហាង" checked={active} onChange={setActive} /></div>
         </div>
-        <FormError text={wrong || message} />
         <Button type="submit" size="lg" busy={busy}>រក្សាទុក</Button>
         {category && <Button variant="outline" onClick={onCancel}>បោះបង់</Button>}
         {category && <AuditNote audit={category.audit} />}

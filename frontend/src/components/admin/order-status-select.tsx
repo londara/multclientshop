@@ -5,7 +5,7 @@ import { useLayoutEffect, useState } from "react";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { api } from "@/lib/client-api";
 import { orderNumber } from "@/lib/format";
-import { codeOf, messageFor } from "@/lib/messages";
+import { codeOf } from "@/lib/messages";
 import { notify } from "@/lib/notice";
 import { STATUS_COLOR, STATUS_TEXT } from "@/lib/status";
 import type { OrderRow, OrderStatus } from "@/lib/types";
@@ -48,9 +48,7 @@ export function OrderStatusSelect({ order, onChanged }: { order: OrderRow; onCha
     if (status === "completed") setAction("complete");
     else if (status === "cancelled") setAction("cancel");
     else
-      void run(() =>
-        change("PATCH", "status", { status }).catch((e) => notify(messageFor(e), true)),
-      );
+      void run(() => change("PATCH", "status", { status }));
   }
 
   return (

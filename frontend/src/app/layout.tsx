@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Kantumruy_Pro, Noto_Sans_Khmer } from "next/font/google";
+import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 const heading = Kantumruy_Pro({ subsets: ["khmer", "latin"], variable: "--font-kantumruy" });
@@ -13,7 +14,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="km" className={`${heading.variable} ${body.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Toaster position="top-center" />
+      </body>
     </html>
   );
 }

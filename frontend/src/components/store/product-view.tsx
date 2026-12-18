@@ -6,6 +6,7 @@ import { Photo } from "@/components/shared/photo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { addToCart, showCart } from "@/lib/cart";
+import { tellAdded } from "./added";
 import { money, shortMoney } from "@/lib/format";
 import type { ProductDetail } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -22,7 +23,7 @@ export function ProductView({ product }: { product: ProductDetail }) {
   const image = product.images[photo] ?? product.images[0];
 
   function add() {
-    addToCart(size.variantId, quantity);
+    if (!tellAdded(addToCart(size.variantId, quantity), `${product.name} (${size.sizeName})`)) return;
     setQuantity(1);
     showCart(true);
   }

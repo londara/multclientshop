@@ -3,7 +3,6 @@
 import { LogOut } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { FormError } from "@/components/shared/feedback";
 import { TextField } from "@/components/shared/fields";
 import { Photo } from "@/components/shared/photo";
 import { api, openLoginPage, upload } from "@/lib/client-api";
@@ -42,7 +41,6 @@ function Profile() {
   const { me, reloadMe } = usePanel();
   const profile = useAction();
   const avatar = useAction();
-  const [wrong, setWrong] = useState("");
   const [saves, setSaves] = useState(0); // clears the password field
 
   async function submit(event: React.SubmitEvent<HTMLFormElement>) {
@@ -58,7 +56,6 @@ function Profile() {
     });
   }
   const choose = ([file]: File[]) => {
-    setWrong("");
     void avatar.run(async () => {
       await upload(`${PATH}/avatar`, file);
       notify("បានប្តូររូបភាព");
@@ -70,14 +67,12 @@ function Profile() {
     <Card title="ព័ត៌មានផ្ទាល់ខ្លួន">
       <div className="mb-6 flex flex-wrap items-center gap-4">
         <Photo src={me.avatarUrl} alt={me.fullName} className="size-20 rounded-full" />
-        <ImageButton text="ប្តូររូបភាព" busy={avatar.busy} onChoose={choose} onWrong={setWrong} />
-        <FormError text={wrong || avatar.message} />
+        <ImageButton text="ប្តូររូបភាព" busy={avatar.busy} onChoose={choose} onWrong={(text) => notify(text, true)} />
       </div>
       <form key={saves} onSubmit={submit} className="flex flex-col gap-4">
         <TextField label="ឈ្មោះពេញ" name="fullName" required maxLength={100} autoComplete="name" defaultValue={me.fullName} error={profile.fields.fullName} />
         <TextField label="អ៊ីមែល" name="email" type="email" required maxLength={200} autoComplete="email" defaultValue={me.email} hint="បើប្តូរអ៊ីមែល អ្នកត្រូវចូលម្តងទៀត" error={profile.fields.email} />
         <TextField label="ពាក្យសម្ងាត់បច្ចុប្បន្ន" name="currentPassword" type="password" required maxLength={200} autoComplete="current-password" error={profile.fields.currentPassword} />
-        <FormError text={profile.message} />
         <Button type="submit" busy={profile.busy} className="self-end">រក្សាទុក</Button>
       </form>
     </Card>
@@ -85,7 +80,7 @@ function Profile() {
 }
 
 function Password() {
-  const { run, busy, message, fields } = useAction();
+  const { run, busy, fields } = useAction();
   const [again, setAgain] = useState("");
 
   async function submit(event: React.SubmitEvent<HTMLFormElement>) {
@@ -106,7 +101,6 @@ function Password() {
         <TextField label="ពាក្យសម្ងាត់ថ្មី" name="newPassword" type="password" required minLength={12} maxLength={200} autoComplete="new-password" hint="យ៉ាងតិច 12 តួអក្សរ" error={fields.newPassword} />
         <TextField label="ពាក្យសម្ងាត់ថ្មីម្តងទៀត" name="again" type="password" required maxLength={200} autoComplete="new-password" error={again} />
         <p className="text-sm text-muted-foreground">បន្ទាប់ពីប្តូរ អ្នកត្រូវចូលម្តងទៀតនៅគ្រប់ឧបករណ៍។</p>
-        <FormError text={message} />
         <Button type="submit" busy={busy} className="self-end">ប្តូរពាក្យសម្ងាត់</Button>
       </form>
     </Card>

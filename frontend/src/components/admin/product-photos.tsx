@@ -1,11 +1,11 @@
 "use client";
 
 import { Star, Trash2 } from "lucide-react";
-import { useState } from "react";
-import { Empty, FormError } from "@/components/shared/feedback";
+import { Empty } from "@/components/shared/feedback";
 import { IconButton } from "@/components/shared/icon-button";
 import { api, upload } from "@/lib/client-api";
 import { messageFor } from "@/lib/messages";
+import { notify } from "@/lib/notice";
 import type { AdminProduct } from "@/lib/types";
 import { updateShop, useAction } from "@/lib/use-api";
 import { ImageButton, ImageDrop } from "./image-button";
@@ -32,16 +32,15 @@ export async function uploadPhotos(productId: number, files: File[], altText: st
 
 /** The photos of a saved product. Each change is saved at once. */
 export function ProductPhotos({ product, onChange }: { product: AdminProduct; onChange: () => void }) {
-  const { run, busy, message } = useAction();
-  const [wrong, setWrong] = useState("");
+  const { run, busy } = useAction();
   const path = `/api/admin/products/${product.id}/images`;
   const ids = product.images.map((i) => i.id);
   const room = MAX_PHOTOS - ids.length;
 
-  const change = (send: () => Promise<unknown>) => {
-    setWrong("");
+  const change = (send: () => Promise<unknown>, done?: string) => {
     return run(async () => {
       await send();
+      if (done) notify(done);
       onChange();
       await updateShop();
     });
@@ -51,22 +50,22 @@ export function ProductPhotos({ product, onChange }: { product: AdminProduct; on
     void change(async () => {
       const problems = await uploadPhotos(product.id, files.slice(0, room), product.name);
       if (files.length > room) problems.push(TOO_MANY);
-      if (problems.length > 0) setWrong(problems.join(" · "));
+      if (problems.length > 0) notify(problems.join(" · "), true);
+      else notify(`បានបន្ថែមរូបភាព ${files.length}`);
     });
   }
 
   return (
     <Card
       title={`រូបភាព (${ids.length}/${MAX_PHOTOS})`}
-      actions={<ImageButton text="បន្ថែមរូបភាព" multiple busy={busy} disabled={room <= 0} onChoose={add} onWrong={setWrong} />}
+      actions={<ImageButton text="បន្ថែមរូបភាព" multiple busy={busy} disabled={room <= 0} onChoose={add} onWrong={(text) => notify(text, true)} />}
     >
-      <FormError text={wrong || message} />
       {ids.length === 0 ? <Empty text="មិនទាន់មានរូបភាពទេ។ អ្នកអាចជ្រើសរើសច្រើនក្នុងពេលតែមួយ។" /> : (
         <PhotoGrid
           photos={product.images.map((i) => ({ key: i.id, src: i.smallImageUrl }))}
           busy={busy}
-          onFirst={(id) => change(() => api("PUT", `${path}/order`, { imageIds: [id, ...ids.filter((i) => i !== id)] }))}
-          onRemove={(id) => change(() => api("DELETE", `${path}/${id}`))}
+          onFirst={(id) => change(() => api("PUT", `${path}/order`, { imageIds: [id, ...ids.filter((i) => i !== id)] }), "បានប្តូររូបភាពមេ")}
+          onRemove={(id) => change(() => api("DELETE", `${path}/${id}`), "បានលុបរូបភាព")}
         />
       )}
     </Card>
@@ -79,26 +78,23 @@ let lastKey = 0;
 
 /** The photos of a product that does not exist yet. They are sent after the product is saved. */
 export function NewPhotos({ photos, onChange }: { photos: NewPhoto[]; onChange: (photos: NewPhoto[]) => void }) {
-  const [wrong, setWrong] = useState("");
   const room = MAX_PHOTOS - photos.length;
 
   function add(files: File[]) {
-    setWrong(files.length > room ? TOO_MANY : "");
+    if (files.length > room) notify(TOO_MANY, true);
     onChange([...photos, ...files.slice(0, room).map((file) => ({ key: ++lastKey, src: URL.createObjectURL(file), file }))]);
   }
 
   return (
     <Card title={`រូបភាព (${photos.length}/${MAX_PHOTOS})`}>
       <div className="flex flex-col gap-4">
-        {room > 0 && <ImageDrop text="ចុច ឬទម្លាក់រូបភាពនៅទីនេះ (អាចជ្រើសរើសច្រើន)" multiple onChoose={add} onWrong={setWrong} />}
-        <FormError text={wrong} />
+        {room > 0 && <ImageDrop text="ចុច ឬទម្លាក់រូបភាពនៅទីនេះ (អាចជ្រើសរើសច្រើន)" multiple onChoose={add} onWrong={(text) => notify(text, true)} />}
         {photos.length > 0 && (
           <PhotoGrid
             photos={photos}
             onFirst={(key) => onChange([...photos.filter((p) => p.key === key), ...photos.filter((p) => p.key !== key)])}
             onRemove={(key) => {
               URL.revokeObjectURL(photos.find((p) => p.key === key)?.src ?? "");
-              setWrong("");
               onChange(photos.filter((p) => p.key !== key));
             }}
           />

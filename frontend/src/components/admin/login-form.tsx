@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { FormError } from "@/components/shared/feedback";
 import { TextField } from "@/components/shared/fields";
 import { Logo } from "@/components/shared/logo";
 import { api } from "@/lib/client-api";
@@ -10,7 +9,7 @@ import type { Login } from "@/lib/types";
 import { useAction, useInBrowser } from "@/lib/use-api";
 
 export function LoginForm() {
-  const { run, busy, message, fields } = useAction();
+  const { run, busy, fields } = useAction();
   const ready = useInBrowser(); // a click before this would reload the page and not log in
 
   async function submit(event: React.SubmitEvent<HTMLFormElement>) {
@@ -33,7 +32,6 @@ export function LoginForm() {
       </div>
       <TextField label="អ៊ីមែល" name="email" type="email" required maxLength={200} autoComplete="username" error={fields.email} />
       <TextField label="ពាក្យសម្ងាត់" name="password" type="password" required maxLength={200} autoComplete="current-password" error={fields.password} />
-      <FormError text={message} />
       <Button type="submit" size="lg" busy={busy || !ready}>ចូល</Button>
       <Link href="/" className="text-center text-sm text-muted-foreground hover:underline">ត្រឡប់ទៅហាង</Link>
     </form>

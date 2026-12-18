@@ -10,7 +10,6 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/client-api";
 import { shortTime } from "@/lib/format";
-import { messageFor } from "@/lib/messages";
 import { notify } from "@/lib/notice";
 import type { AdminDeliveryTime } from "@/lib/types";
 import { useAction, useLoad } from "@/lib/use-api";
@@ -31,10 +30,10 @@ export function DeliverySlots() {
     run(async () => {
       try {
         await api("PUT", `${PATH}/${id}`, { name, startTime, endTime, sortOrder, active });
-      } catch (e) {
-        notify(messageFor(e), true);
+        notify(active ? "បានបើកម៉ោងនេះ" : "បានបិទម៉ោងនេះ");
+      } finally {
+        reload();
       }
-      reload();
     });
 
   const slot = editing === "new" ? null : editing;
