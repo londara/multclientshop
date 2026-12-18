@@ -152,4 +152,31 @@ class CatalogTest extends ApiTest {
         getUrl("/api/store/products/abc").andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value("សំណើមិនត្រឹមត្រូវ"));
     }
+
+    @Test
+    void listsAreSortedPagedAndCounted() throws Exception {
+        db.update("insert into products (category_id, name, is_visible) values (1, 'Cactus', true)");
+        db.update("""
+                insert into product_variants (product_id, size_name, price_cents, stock_qty, low_stock_level)
+                values (2, 'S', 1000, 9, 1)""");
+        placedOrder(2, 1, 3000);
+        db.update("update orders set status = 'completed', cash_received_cents = total_cents, cash_received_at = now()");
+
+        getUrl("/api/store/products?sort=newest").andExpect(jsonPath("$.items[0].name").value("Cactus"));
+        getUrl("/api/store/products?sort=price").andExpect(jsonPath("$.items[0].name").value("Cactus"));
+        getUrl("/api/store/products?sort=best-selling").andExpect(jsonPath("$.items[0].name").value("Monstera"));
+        getUrl("/api/store/products?size=1&page=1").andExpect(jsonPath("$.items[0].name").value("Monstera"))
+                .andExpect(jsonPath("$.totalItems").value(2)).andExpect(jsonPath("$.totalPages").value(2));
+        getUrl("/api/store/products?categoryId=99").andExpect(jsonPath("$.totalItems").value(0));
+        getUrl("/api/admin/products?search=cac").andExpect(jsonPath("$.items[0].minPriceCents").value(1000))
+                .andExpect(jsonPath("$.totalItems").value(1));
+
+        getUrl("/api/admin/customers").andExpect(jsonPath("$.totalCustomers").value(1))
+                .andExpect(jsonPath("$.newThisMonth").value(1)).andExpect(jsonPath("$.frequentCustomers").value(0))
+                .andExpect(jsonPath("$.customers.items[0].orderCount").value(1))
+                .andExpect(jsonPath("$.customers.items[0].frequent").value(false));
+        getUrl("/api/admin/customers?search=+855 12 345").andExpect(jsonPath("$.customers.totalItems").value(1));
+        getUrl("/api/admin/customers?search=nobody").andExpect(jsonPath("$.customers.totalItems").value(0))
+                .andExpect(jsonPath("$.totalCustomers").value(1));
+    }
 }

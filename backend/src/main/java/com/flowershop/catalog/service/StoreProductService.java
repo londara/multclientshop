@@ -10,7 +10,6 @@ import com.flowershop.image.ImageService;
 import com.flowershop.product.dto.ProductSort;
 import com.flowershop.product.entity.Product;
 import com.flowershop.product.repository.ProductRepository;
-import com.flowershop.product.repository.ProductSearch;
 import com.flowershop.redis.ShopCache;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -19,15 +18,13 @@ import tools.jackson.core.type.TypeReference;
 /** Products for customers. */
 @Service
 public class StoreProductService {
-    private final ProductSearch search;
     private final ProductRepository products;
     private final ImageService images;
     private final ShopCache cache;
     private final TransactionTemplate transaction;
 
-    public StoreProductService(ProductSearch search, ProductRepository products, ImageService images,
+    public StoreProductService(ProductRepository products, ImageService images,
                                ShopCache cache, TransactionTemplate transaction) {
-        this.search = search;
         this.products = products;
         this.images = images;
         this.cache = cache;
@@ -47,12 +44,11 @@ public class StoreProductService {
     }
 
     private PageResponse<ProductCardResponse> load(String words, Long categoryId, ProductSort sort, PageQuery page) {
-        var result = search.forShop(words, categoryId, sort, page);
-        var cards = result.rows().stream()
-                .map(r -> new ProductCardResponse(r.id(), r.name(), r.unitLabel(), images.smallUrl(r.imagePath()),
-                        r.minPrice(), r.minPrice() != r.maxPrice(), r.stock() == 0))
-                .toList();
-        return PageResponse.of(cards, page, result.total());
+        var rows = products.findForShop(words == null ? "" : words, categoryId == null ? 0 : categoryId,
+                sort.name(), page.unsorted());
+        return PageResponse.of(rows.map(r -> new ProductCardResponse(r.getId(), r.getName(), r.getUnitLabel(),
+                images.smallUrl(r.getImagePath()), r.getMinPrice(), r.getMinPrice() != r.getMaxPrice(),
+                r.getStock() == 0)));
     }
 
     private ProductPageResponse loadOne(long id) {

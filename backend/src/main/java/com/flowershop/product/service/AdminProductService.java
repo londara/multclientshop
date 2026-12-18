@@ -17,7 +17,6 @@ import com.flowershop.product.dto.UpdateProductRequest;
 import com.flowershop.product.entity.Product;
 import com.flowershop.product.entity.ProductVariant;
 import com.flowershop.product.repository.ProductRepository;
-import com.flowershop.product.repository.ProductSearch;
 import com.flowershop.redis.ShopCache;
 import com.flowershop.stock.entity.StockMovement;
 import com.flowershop.stock.entity.StockReason;
@@ -32,28 +31,26 @@ public class AdminProductService {
     private final ProductRepository products;
     private final CategoryRepository categories;
     private final StockMovementRepository movements;
-    private final ProductSearch search;
     private final ImageService images;
     private final ShopCache cache;
 
     public AdminProductService(ProductRepository products, CategoryRepository categories,
-                               StockMovementRepository movements, ProductSearch search,
+                               StockMovementRepository movements,
                                ImageService images, ShopCache cache) {
         this.products = products;
         this.categories = categories;
         this.movements = movements;
-        this.search = search;
         this.images = images;
         this.cache = cache;
     }
 
     public PageResponse<AdminProductRowResponse> find(String text, Long categoryId, StockFilter stock, PageQuery page) {
-        var result = search.forAdmin(Texts.clean(text), categoryId, stock, page);
-        var rows = result.rows().stream()
-                .map(r -> new AdminProductRowResponse(r.id(), r.name(), r.categoryName(), images.smallUrl(r.imagePath()),
-                        r.minPrice(), r.maxPrice(), r.stock(), r.lowStock(), r.visible()))
-                .toList();
-        return PageResponse.of(rows, page, result.total());
+        String words = Texts.clean(text);
+        var rows = products.findForAdmin(words == null ? "" : words, categoryId == null ? 0 : categoryId,
+                stock == null ? "" : stock.name(), page.unsorted());
+        return PageResponse.of(rows.map(r -> new AdminProductRowResponse(r.getId(), r.getName(), r.getCategoryName(),
+                images.smallUrl(r.getImagePath()), r.getMinPrice(), r.getMaxPrice(), r.getStock(), r.getLowStock(),
+                r.getVisible())));
     }
 
     @Transactional(readOnly = true)

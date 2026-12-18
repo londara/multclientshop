@@ -7,9 +7,9 @@ import com.flowershop.common.ShopTime;
 import com.flowershop.common.Texts;
 import com.flowershop.customer.dto.CustomerListResponse;
 import com.flowershop.customer.dto.CustomerResponse;
+import com.flowershop.customer.dto.CustomerRowResponse;
 import com.flowershop.customer.entity.Customer;
 import com.flowershop.customer.repository.CustomerRepository;
-import com.flowershop.customer.repository.CustomerSearch;
 import com.flowershop.order.dto.OrderRowResponse;
 import com.flowershop.order.repository.OrderRepository;
 import org.springframework.stereotype.Service;
@@ -18,14 +18,11 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class CustomerService {
     private final CustomerRepository customers;
-    private final CustomerSearch search;
     private final OrderRepository orders;
     private final ShopTime time;
 
-    public CustomerService(CustomerRepository customers, CustomerSearch search,
-                           OrderRepository orders, ShopTime time) {
+    public CustomerService(CustomerRepository customers, OrderRepository orders, ShopTime time) {
         this.customers = customers;
-        this.search = search;
         this.orders = orders;
         this.time = time;
     }
@@ -33,9 +30,12 @@ public class CustomerService {
     @Transactional(readOnly = true)
     public CustomerListResponse find(String text, PageQuery page) {
         String words = Texts.clean(text);
-        var rows = PageResponse.of(search.find(words, page), page, search.count(words));
-        return new CustomerListResponse(rows, search.count(null),
-                search.countSince(time.startOfMonth()), search.countFrequent());
+        String search = words == null ? "" : words;
+        var rows = customers.findRows(search, PhoneNumber.localDigits(search), page.unsorted())
+                .map(r -> new CustomerRowResponse(r.getId(), r.getFullName(), r.getPhone(), r.getLatestAddress(),
+                        r.getOrderCount(), r.getTotalSpentCents(), r.getFrequent(), r.getCreatedAt()));
+        return new CustomerListResponse(PageResponse.of(rows), customers.count(),
+                customers.countByCreatedAtGreaterThanEqual(time.startOfMonth()), customers.countFrequent());
     }
 
     @Transactional(readOnly = true)

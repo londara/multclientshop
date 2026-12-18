@@ -85,9 +85,8 @@ The libraries are listed in [pom.xml](pom.xml).
 | PostgreSQL | 18 on this computer | The database | All real data: products, orders, customers and accounts |
 | PostgreSQL JDBC driver | 42.7.14 | Lets Java talk to PostgreSQL | Every database connection |
 | HikariCP | 7.1.0 | Keeps some connections open and shares them | Faster requests, because opening a connection is slow |
-| Spring Data JPA | 4.2.0 | Creates common queries from method names | All `...Repository` files |
+| Spring Data JPA | 4.2.0 | Creates common queries from method names, and runs the queries in `@Query` | All `...Repository` files. The product and customer lists use `@Query` with SQL, because each row combines several tables |
 | Hibernate | 7.4.15 | Connects a Java class to a table | All entities, such as `Product` and `Order` |
-| Spring JdbcClient | 7.1.0 | Runs SQL that we write ourselves | The product and customer lists, which combine several tables |
 | Flyway | 12.11.0 | Runs the SQL files in order, each one only once | Creates and updates the tables |
 
 ### Security
