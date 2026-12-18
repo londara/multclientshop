@@ -14,7 +14,7 @@ More details: [BACKEND.html](../docs/BACKEND.html) explains every endpoint, [BAC
 3. [Important techniques](#important-techniques)
 4. [What you need](#what-you-need) and [first start](#first-start)
 5. [Swagger](#swagger-see-and-try-all-endpoints), [login](#login) and [roles](#roles)
-6. [Author and dates](#author-and-dates) and [error messages](#error-messages)
+6. [Author and dates](#author-and-dates), [error messages](#error-messages) and [logs, health check and alerts](#logs-health-check-and-alerts)
 7. [Tests](#tests), [folders](#folders) and [database files](#database-files)
 8. [Add a new endpoint](#add-a-new-endpoint), [common problems](#common-problems) and [before going online](#before-going-online)
 
@@ -119,7 +119,8 @@ The libraries are listed in [pom.xml](pom.xml).
 |---|---|---|---|
 | springdoc-openapi | 3.3.0 | Reads the controllers and describes the API | Creates `/v3/api-docs` |
 | Swagger UI | 5.36.0 | A web page to see and try the API | `/swagger-ui.html`, only when `API_DOCS=true` |
-| SLF4J and Logback | 2.0.20 and 1.6.6 | Write the log | Errors and warnings in the console |
+| SLF4J and Logback | 2.0.20 and 1.6.6 | Write the log | The console and `logs/backend.log`, each line with its request id |
+| Spring Boot Actuator | 4.2.0 | Ready-made server pages | Only `/actuator/health`, which says `UP` or `DOWN` |
 | JUnit | 6.1.3 | Runs automatic tests | All files in `src/test` |
 | MockMvc | in Spring Test 7.1.0 | Sends test requests without a browser | Tests of the real endpoints |
 | Embedded PostgreSQL (zonky) | 2.2.3 | A temporary PostgreSQL for tests | Tests never touch your own database |
@@ -162,7 +163,7 @@ The libraries are listed in [pom.xml](pom.xml).
    CREATE DATABASE flowershopdev OWNER flowershop ENCODING 'UTF8' TEMPLATE template0;
    ```
 
-2. Copy `.env.example` to `.env`. The server reads only `.env`.
+2. Copy `.env.example` to `.env`. Every setting comes from `.env`: `application.yaml` has no values of its own, and the server does not start while a needed line is missing.
 
 3. Create the secret key for the login tokens in PowerShell:
 
@@ -182,6 +183,12 @@ The libraries are listed in [pom.xml](pom.xml).
    | `ADMIN_EMAIL` | The email of the admin |
    | `ADMIN_PASSWORD` | 12 characters or more. Use letters, numbers, `-` and `_` |
    | `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD` | Your Redis. The password can be empty |
+   | `SERVER_PORT` | `8080` |
+   | `JWT_SECURE_COOKIE` | `false` on your computer, `true` on a server with HTTPS |
+   | `UPLOAD_DIR` | `uploads`, the folder for the photos |
+   | `LOG_FILE` | `logs/backend.log` |
+   | `ALERT_WEBHOOK_URL` | Empty, or a chat webhook, see [Logs, health check and alerts](#logs-health-check-and-alerts) |
+   | `ALERT_MINUTES_BETWEEN` | `10` |
    | `API_DOCS` | `true` shows Swagger. Use `false` on a public server |
 
 5. Start the server inside the `backend` folder:
@@ -269,6 +276,25 @@ Every error has an English `code` for the website and a Khmer `detail` to show t
 | 409 | A shop rule refused it, such as sold out |
 | 413 | The image is larger than 5 MB |
 | 429 | Too many attempts |
+| 500 | An error in the server. `detail` ends with `(លេខកូដ 3f9a0c51b2e7)`, the request id. Search the log for it |
+
+## Logs, health check and alerts
+
+**Log file.** The log goes to the console and to `LOG_FILE`. A new file starts every day or at 10 MB. Files older than 30 days are deleted, and all files together stay under 1 GB. On a server, let only the shop user read the log folder.
+
+**Request id.** Every request gets a random id of 12 letters, such as `3f9a0c51b2e7`. It is on each log line of that request, in the `X-Request-Id` answer header, and at the end of a server error message. When staff report an error, ask for this code and search the log:
+
+```powershell
+Select-String -Path logs\backend.log -Pattern 3f9a0c51b2e7
+```
+
+An id sent by a visitor is never used, so nobody can write fake lines into the log. Server errors log the method and the address, never the request body, passwords or tokens.
+
+**Health check.** `GET /actuator/health` answers `{"status":"UP"}` (200), or `{"status":"DOWN"}` (503) when PostgreSQL cannot be reached. It shows no details. Redis does not count, because the shop works without it. Every other `/actuator` page is closed.
+
+**Alerts.** Put a Slack, Discord or Google Chat webhook address in `ALERT_WEBHOOK_URL` to get a message for each `ERROR` in the log. It must start with `https://`, or the server does not start. The message has only the time, the class, the error type and the request id: never the error text or customer data. At most one message comes in `ALERT_MINUTES_BETWEEN` minutes, and the next one says how many errors came in between. The webhook address is a password: keep it only in `.env`.
+
+The website does the same for its own errors: see `frontend/src/instrumentation.ts`.
 
 ## Tests
 
@@ -277,6 +303,7 @@ Every error has an English `code` for the website and a Khmer `detail` to show t
 ```
 
 The tests start their own temporary PostgreSQL, so your database is not touched.
+They read `src/test/resources/test.env.properties` in place of `.env`, so they never use your keys or your alert address. Their log goes to `target/test-logs`.
 To include the Redis tests, first run `$env:TEST_REDIS_PORT = "6379"`. They use Redis database 15.
 
 ## Folders
@@ -344,6 +371,8 @@ Never edit a file that has already run. Add a new one, such as `V4__add_somethin
 
 | Problem | Solution |
 |---|---|
+| `Could not resolve placeholder X` | The line `X=` is missing in `.env`. Copy it from `.env.example` |
+| `Set JWT_SECRET in .env` or `JWT_SECRET is the public example key` | Make a new key, see step 3 of First start |
 | `Set ADMIN_EMAIL and ADMIN_PASSWORD...` | Fill in both in `.env`. The password needs 12 characters or more |
 | `Port 8080 was already in use` | The server is already running. Stop the other one first |
 | `password authentication failed` | Check `DB_USER` and `DB_PASSWORD` in `.env` |
@@ -352,7 +381,10 @@ Never edit a file that has already run. Add a new one, such as `V4__add_somethin
 
 ## Before going online
 
+- Make a new `JWT_SECRET` and a strong `DB_PASSWORD`. The old example key is public: the server refuses it when `JWT_SECURE_COOKIE=true`.
 - Set `JWT_SECURE_COOKIE=true` and `API_DOCS=false`.
+- Set `LOG_FILE` to a folder that only the shop user can read, such as `/var/log/flowershop/backend.log`.
+- Set `ALERT_WEBHOOK_URL`, and let the server check `/actuator/health` every minute.
 - Let only Next.js reach port 8080.
 - Back up the database and `uploads/` together.
 - Never put passwords in Git: not in `.env`, `.env.example` or `application.yaml`.

@@ -45,19 +45,20 @@ CREATE DATABASE flowershopdev OWNER flowershop ENCODING 'UTF8' TEMPLATE template
   application:
     name: backend
   config:
-    import: optional:file:.env[.properties]     # private settings, see .env.example
+    import: optional:file:.env[.properties]     # all settings below come from .env, see .env.example.
+                                                # "${X}" must be in .env. "${X:}" may be left empty
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/flowershopdev}
-    username: ${DB_USER:flowershop}
-    password: ${DB_PASSWORD:flowershop123}
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: validate        # Flyway creates the tables, Hibernate only checks them
     open-in-view: false
   data:
     redis:
-      host: ${REDIS_HOST:localhost}
-      port: ${REDIS_PORT:6379}
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT}
       password: ${REDIS_PASSWORD:}
       connect-timeout: 500ms
       timeout: 500ms            # if Redis is slow or off, continue without it
@@ -67,29 +68,64 @@ CREATE DATABASE flowershopdev OWNER flowershop ENCODING 'UTF8' TEMPLATE template
       max-request-size: 6MB
 
 server:
-  port: 8080
+  port: ${SERVER_PORT}
+  error:
+    include-stacktrace: never   # never show code details to visitors
+    include-message: never
+
+# Logs go to the screen and to a file. A new file starts every day or at 10 MB.
+# Old files are kept for 30 days, and all files together stay under 1 GB
+logging:
+  file:
+    name: ${LOG_FILE}
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 30
+      total-size-cap: 1GB
+  pattern:
+    level: "%5p [%X{requestId:-}]"     # each line shows the request id, see RequestIdFilter
+
+# Only /actuator/health is open. It says only UP or DOWN, never any details
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
+      probes:
+        enabled: false          # no liveness/readiness groups, one simple check is enough
+  health:
+    redis:
+      enabled: false            # the shop works without Redis, so Redis never makes it DOWN
 
 app:
-  upload-dir: uploads           # backend/uploads, beside src
+  upload-dir: ${UPLOAD_DIR}      # where the photos are kept
   time-zone: Asia/Phnom_Penh
   admin:
     email: ${ADMIN_EMAIL:}      # used once, to create the only admin
     password: ${ADMIN_PASSWORD:}
     reset-password: ${ADMIN_RESET_PASSWORD:}    # forgotten password, see README.md
   jwt:
-    secret: ${JWT_SECRET:8f2c9a7d4e1b6f03c5a8d2e9f7b1c6049e3a6d8f2b5c1a7e0d4f9b6c3a2e8157}       # signs the tokens, keep it private
+    secret: ${JWT_SECRET}       # signs the tokens, keep it private
     hours: 8                    # log in again after 8 hours
-    secure-cookie: ${JWT_SECURE_COOKIE:false}   # must be true when the website uses HTTPS
+    secure-cookie: ${JWT_SECURE_COOKIE}   # must be true when the website uses HTTPS
+  alert:
+    webhook-url: ${ALERT_WEBHOOK_URL:}   # empty: no alerts. Must start with https://
+    minutes-between: ${ALERT_MINUTES_BETWEEN}   # at most one alert in this time, the others are counted
 
 # The Swagger page. Set API_DOCS=true in .env to see it. Never on a public server
 springdoc:
   api-docs:
-    enabled: ${API_DOCS:false}
+    enabled: ${API_DOCS}
   swagger-ui:
-    enabled: ${API_DOCS:false}
+    enabled: ${API_DOCS}
     doc-expansion: none       # show only the groups first</code></pre></details><h3>6. Start the server</h3><p>First create a secret key for the JWT. Run this once, and keep the result in a private place:</p><pre tabindex="0"><code>$bytes = New-Object byte[] 32
 [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
-[Convert]::ToBase64String($bytes)</code></pre><p>Copy <code>.env.example</code> to <code>.env</code>, and fill in the values. Spring Boot reads this file by itself. <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code> are needed only for the first start. Never save <code>.env</code> in Git. Redis is explained in section 10.</p><pre tabindex="0"><code>.\mvnw.cmd spring-boot:run</code></pre><p>The API then runs at <code>http://localhost:8080</code>.</p></section>
+[Convert]::ToBase64String($bytes)</code></pre><p>Copy <code>.env.example</code> to <code>.env</code>, and fill in the values. Spring Boot reads this file by itself. <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code> are needed only for the first start. Never save <code>.env</code> in Git. Redis is explained in section 10.</p><p><code>application.yaml</code> has no values of its own: every setting comes from <code>.env</code>. <code>${X}</code> must be in <code>.env</code>, or the server does not start. <code>${X:}</code> may be left empty. The tests use <code>src/test/resources/test.env.properties</code> in place of <code>.env</code>.</p><p><strong>Logs, health check and alerts.</strong> The log is written to <code>LOG_FILE</code> (a new file each day or at 10 MB, kept 30 days, at most 1 GB). <code>RequestIdFilter</code> gives every request a random id of 12 letters: it is on each log line, in the <code>X-Request-Id</code> header and at the end of a server error message, so a reported error can be found with one search. <code>GET /actuator/health</code> answers only <code>UP</code> or <code>DOWN</code>; every other <code>/actuator</code> page is closed. <code>ErrorAlerts</code> sends a short chat message for each <code>ERROR</code> when <code>ALERT_WEBHOOK_URL</code> is set (https only, at most one in <code>ALERT_MINUTES_BETWEEN</code> minutes, never the error text or customer data). See <code>backend/README.md</code>.</p><pre tabindex="0"><code>.\mvnw.cmd spring-boot:run</code></pre><p>The API then runs at <code>http://localhost:8080</code>.</p></section>
 <section id="structure"><h2>3. Folder structure</h2><p>Files are grouped <strong>by shop feature</strong>. Everything about orders is in <code>order</code>, so it is easy to find.</p><pre tabindex="0"><code>backend/
   pom.xml                      libraries
   uploads/                     images (not in Git, back up with the database)
@@ -389,6 +425,8 @@ public class SecurityConfig {
                 auth.requestMatchers("/api/store/**").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/images/**").permitAll();
                 auth.requestMatchers("/error").permitAll();
+                // Only UP or DOWN, for the server to check. Every other /actuator page stays closed
+                auth.requestMatchers(HttpMethod.GET, "/actuator/health").permitAll();
                 auth.requestMatchers(HttpMethod.POST, "/api/admin/login", "/api/admin/logout").permitAll();
                 // Everyone who is logged in
                 auth.requestMatchers("/api/admin/me/**").hasAnyRole("ADMIN", "STAFF");
@@ -459,8 +497,20 @@ import java.util.Base64;
 public class JwtConfig {
     private final SecretKey key;
 
-    JwtConfig(@Value("${app.jwt.secret}") String secret) {
-        byte[] bytes = Base64.getDecoder().decode(secret);
+    /** The old example key. It is on GitHub, so it is never safe on a real server. */
+    private static final String PUBLIC_EXAMPLE = "8f2c9a7d4e1b6f03c5a8d2e9f7b1c6049e3a6d8f2b5c1a7e0d4f9b6c3a2e8157";
+
+    JwtConfig(@Value("${app.jwt.secret}") String secret,
+              @Value("${app.jwt.secure-cookie}") boolean realServer) {
+        if (secret.isBlank()) throw new IllegalStateException("Set JWT_SECRET in .env, see README.md");
+        if (realServer &amp;&amp; secret.strip().equals(PUBLIC_EXAMPLE))
+            throw new IllegalStateException("JWT_SECRET is the public example key. Make your own, see README.md");
+        byte[] bytes;
+        try {
+            bytes = Base64.getDecoder().decode(secret.strip());
+        } catch (IllegalArgumentException e) {
+            throw new IllegalStateException("JWT_SECRET must be written in Base64, see README.md");
+        }
         if (bytes.length &lt; 32) throw new IllegalStateException("JWT_SECRET needs at least 32 random bytes");
         this.key = new SecretKeySpec(bytes, "HmacSHA256");
     }
@@ -946,6 +996,7 @@ public class ApiException extends RuntimeException {
     public String code() { return code; }
 }</code></pre></details><details class="file"><summary><code>common/ApiExceptionHandler.java</code></summary><pre tabindex="0"><code>package com.flowershop.common;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -977,11 +1028,16 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     @ExceptionHandler(Exception.class)
-    public ProblemDetail unexpected(Exception e) {
+    public ProblemDetail unexpected(Exception e, HttpServletRequest request) {
         // The visitor closed or refreshed the page before the answer was finished. Nothing is wrong
         if (DisconnectedClientHelper.isClientDisconnectedException(e)) return null;
-        log.error("Unexpected error", e);       // details stay in the log, never in the answer
-        return problem(HttpStatus.INTERNAL_SERVER_ERROR, "SERVER_ERROR", "មានបញ្ហាកើតឡើង សូមព្យាយាមម្តងទៀត");
+        // Details stay in the log, never in the answer. The log line already shows the request id
+        log.error("Unexpected error on {} {}", request.getMethod(), request.getRequestURI(), e);
+        String id = RequestIdFilter.current();
+        var problem = problem(HttpStatus.INTERNAL_SERVER_ERROR, "SERVER_ERROR",
+                "មានបញ្ហាកើតឡើង សូមព្យាយាមម្តងទៀត" + (id.isEmpty() ? "" : " (លេខកូដ " + id + ")"));
+        problem.setProperty("requestId", id);
+        return problem;
     }
 
     @Override

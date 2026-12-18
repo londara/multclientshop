@@ -35,8 +35,12 @@ delivery times), then categories, then products. Customers cannot order without 
 
 ## Settings
 
-`.env.local` has one value: `BACKEND_URL`, the address of Spring Boot. Copy `.env.example` if the file is
-missing. After a change, run `npm run build` again, because the address is saved in the build.
+`.env.local` has two values. Copy `.env.example` if the file is missing.
+
+- `BACKEND_URL`: the address of Spring Boot. After a change, run `npm run build` again, because the address is saved in the build.
+- `ALERT_WEBHOOK_URL`: empty, or a Slack, Discord or Google Chat webhook that starts with `https://`. Then a page that fails on the
+  server sends a short chat message: the time, the page, the kind and the error code. Never the error text, cookies or the query.
+  At most one message in 10 minutes. Keep this address private.
 
 ## Folders
 
@@ -53,6 +57,7 @@ src/
     shared/           Parts for both: form fields, windows, photos, search
     ui/               shadcn/ui components: button, input, table, ...
   proxy.ts            Checks the login before an admin page opens
+  instrumentation.ts  Logs server errors with their code, and sends the chat alert
   lib/
     store-api.ts      Reads shop data on the server, kept for about one minute
     client-api.ts     Sends requests from the browser
@@ -84,6 +89,9 @@ The design comes from the Stitch screens in `../stitch_khmer_plant_shop_homepage
 - Every message after a click is a toast with the shadcn `Alert` component: `notify("...")` for success.
   `useAction` shows failed actions by itself. Errors of one field also stay in red under the field.
 - `npm run build` does not need the backend to be running.
+- When a page breaks, `app/error.tsx` shows a friendly page with the error code (លេខកូដ). If the main layout itself
+  breaks, `app/global-error.tsx` does the same with plain styles. The website log has a line `[error] ... digest=` with
+  the same code, so a reported error is easy to find. A server error from Spring Boot shows its request id in the toast.
 
 This project uses Next.js 16. Its rules are different from older versions: read the guides in
 `node_modules/next/dist/docs/` before you change how pages load data.
