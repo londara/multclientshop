@@ -86,7 +86,7 @@ The design comes from the Stitch screens in `../stitch_khmer_plant_shop_homepage
   if it is not. `localhost` and the Wi-Fi address have separate logins, because cookies belong to one address.
 - Prices, stock and rights are always checked by Spring Boot. The cart only remembers sizes and amounts.
 - After an admin change, `updateShop()` refreshes the shop pages at once.
-- Every message after a click is a toast with the shadcn `Alert` component: `notify("...")` for success.
+- Every message after a click is a Sonner toast (`src/lib/notice.ts`): `notify("...")` for success.
   `useAction` shows failed actions by itself. Errors of one field also stay in red under the field.
 - `npm run build` does not need the backend to be running.
 - When a page breaks, `app/error.tsx` shows a friendly page with the error code (លេខកូដ). If the main layout itself
