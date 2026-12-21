@@ -152,7 +152,7 @@ export default nextConfig;</code></pre></details><p>Put the address in a file na
         table.tsx
         use-pending-orders.ts
       shared/                         parts for the shop and the admin
-        date-button.tsx
+        date-picker.tsx               shadcn Date Picker in Khmer (calendar in a popover)
         dialog.tsx
         feedback.tsx                  empty lists, and "cannot load, try again"
         fields.tsx
@@ -186,6 +186,7 @@ export default nextConfig;</code></pre></details><p>Put the address in a file na
         badge.tsx
         breadcrumb.tsx
         button.tsx
+        calendar.tsx
         card.tsx
         checkbox.tsx
         dialog.tsx
@@ -196,6 +197,7 @@ export default nextConfig;</code></pre></details><p>Put the address in a file na
         label.tsx
         native-select.tsx
         pagination.tsx
+        popover.tsx
         radio-group.tsx
         separator.tsx
         sheet.tsx
@@ -742,7 +744,7 @@ export const codeOf = (error: unknown) =&gt; (error instanceof ApiError ? error.
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const day = new Intl.DateTimeFormat("en-CA", { timeZone: ZONE }); // 2026-12-31
 const clock = new Intl.DateTimeFormat("en-GB", { timeZone: ZONE, hour: "2-digit", minute: "2-digit" });
-const MONTHS = ["មករា", "កុម្ភៈ", "មីនា", "មេសា", "ឧសភា", "មិថុនា", "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ"];
+export const MONTHS = ["មករា", "កុម្ភៈ", "មីនា", "មេសា", "ឧសភា", "មិថុនា", "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ"];
 
 export const money = (cents: number) =&gt; usd.format(cents / 100); // 2500 -&gt; $25.00
 export const shortMoney = (cents: number) =&gt; money(cents).replace(/\.00$/, ""); // 2500 -&gt; $25
@@ -889,7 +891,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Empty, LoadError } from "@/components/shared/feedback";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Skeleton } from "@/components/ui/skeleton";
-import { SelectField, TextField } from "@/components/shared/fields";
+import { DateField, SelectField, TextField } from "@/components/shared/fields";
 import { clearCart, useCart } from "@/lib/cart";
 import { api } from "@/lib/client-api";
 import { dateFromNow, orderNumber, shortTime } from "@/lib/format";
@@ -1025,13 +1027,11 @@ function CheckoutForm() {
               error={fields.address}
               className="sm:col-span-2"
             /&gt;
-            &lt;TextField
+            &lt;DateField
               label="ថ្ងៃដឹកជញ្ជូន"
-              type="date"
-              required
               min={dateFromNow(0)}
               value={date}
-              onChange={(e) =&gt; setDate(e.target.value)}
+              onChange={setDate}
               error={fields.deliveryDate}
             /&gt;
             &lt;SelectField

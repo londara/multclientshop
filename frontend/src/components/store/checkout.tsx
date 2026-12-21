@@ -8,7 +8,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Empty, LoadError } from "@/components/shared/feedback";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Skeleton } from "@/components/ui/skeleton";
-import { SelectField, TextField } from "@/components/shared/fields";
+import { DateField, SelectField, TextField } from "@/components/shared/fields";
 import { clearCart, useCart } from "@/lib/cart";
 import { api } from "@/lib/client-api";
 import { dateFromNow, orderNumber, shortTime } from "@/lib/format";
@@ -144,13 +144,11 @@ function CheckoutForm() {
               error={fields.address}
               className="sm:col-span-2"
             />
-            <TextField
+            <DateField
               label="ថ្ងៃដឹកជញ្ជូន"
-              type="date"
-              required
               min={dateFromNow(0)}
               value={date}
-              onChange={(e) => setDate(e.target.value)}
+              onChange={setDate}
               error={fields.deliveryDate}
             />
             <SelectField

@@ -1,7 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
-import { DateButton } from "@/components/shared/date-button";
+import { DatePicker } from "@/components/shared/date-picker";
 import { LoadError } from "@/components/shared/feedback";
 import { IconButton } from "@/components/shared/icon-button";
 import { SearchForm } from "@/components/shared/search-form";
@@ -46,9 +46,9 @@ export function Orders() {
           })}
         </div>
         <div className="flex w-full items-center gap-2 text-sm text-muted-foreground sm:w-auto">
-          <DateButton label="កុម្ម៉ង់ចាប់ពីថ្ងៃ" max={lastDay} value={firstDay} onChange={(from) => filters.set({ from })} className="flex-1" />
+          <DatePicker label="កុម្ម៉ង់ចាប់ពីថ្ងៃ" max={lastDay} value={firstDay} onChange={(from) => filters.set({ from })} className="flex-1" />
           ដល់
-          <DateButton label="ដល់ថ្ងៃ" min={firstDay} value={lastDay} onChange={(to) => filters.set({ to })} className="flex-1" />
+          <DatePicker label="ដល់ថ្ងៃ" min={firstDay} value={lastDay} onChange={(to) => filters.set({ to })} className="flex-1" />
           {changed && <IconButton label="សម្អាតថ្ងៃ" onClick={() => filters.set({ from: "", to: "" })}><X aria-hidden /></IconButton>}
         </div>
       </div>

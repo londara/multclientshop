@@ -2,7 +2,7 @@ const ZONE = "Asia/Phnom_Penh";
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const day = new Intl.DateTimeFormat("en-CA", { timeZone: ZONE }); // 2026-12-31
 const clock = new Intl.DateTimeFormat("en-GB", { timeZone: ZONE, hour: "2-digit", minute: "2-digit" });
-const MONTHS = ["មករា", "កុម្ភៈ", "មីនា", "មេសា", "ឧសភា", "មិថុនា", "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ"];
+export const MONTHS = ["មករា", "កុម្ភៈ", "មីនា", "មេសា", "ឧសភា", "មិថុនា", "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ"];
 
 export const money = (cents: number) => usd.format(cents / 100); // 2500 -> $25.00
 export const shortMoney = (cents: number) => money(cents).replace(/\.00$/, ""); // 2500 -> $25

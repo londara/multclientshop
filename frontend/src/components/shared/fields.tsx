@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { DatePicker } from "./date-picker";
 
 type Shared = { label: string; error?: string; hint?: string; className?: string; action?: React.ReactNode };
 
@@ -57,6 +58,15 @@ export function SelectField({ label, error, hint, className, action, ...rest }: 
   const id = useId();
   const shared = { label, error, hint, className, action };
   return <Frame id={id} {...shared}><NativeSelect {...link(id, shared)} {...rest} /></Frame>;
+}
+
+type DateFieldProps = Shared & { value: string; onChange: (value: string) => void; min?: string; max?: string };
+
+/** A date in a form: the shadcn Date Picker, with the label above and the error below. */
+export function DateField({ label, error, hint, className, action, ...rest }: DateFieldProps) {
+  const id = useId();
+  const shared = { label, error, hint, className, action };
+  return <Frame id={id} {...shared}><DatePicker look="field" {...link(id, shared)} {...rest} /></Frame>;
 }
 
 type ToggleProps = { label: string; text?: string; checked: boolean; onChange: (checked: boolean) => void; disabled?: boolean };
