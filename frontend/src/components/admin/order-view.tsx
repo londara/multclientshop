@@ -78,9 +78,10 @@ export function OrderView() {
           <Card title="ទំនិញ">
             <ul className="divide-y divide-line">
               {order.items.map((i) => (
-                <li key={`${i.name} ${i.size}`} className="flex justify-between gap-4 py-3">
+                <li key={`${i.name} ${i.size} ${i.shopName}`} className="flex justify-between gap-4 py-3">
                   <div>
                     <p className="font-heading font-semibold">{i.name}</p>
+                    {i.shopName && <p className="text-sm text-muted-foreground">ហាង៖ {i.shopName}</p>}
                     <p className="text-sm text-muted-foreground">{i.size} · {money(i.unitPriceCents)} x {i.quantity}</p>
                   </div>
                   <span className="font-semibold tabular-nums">{money(i.lineTotalCents)}</span>

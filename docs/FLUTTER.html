@@ -96,7 +96,7 @@ flutter run</code></pre>
 
 <section id="config"><h2>7. Server address</h2>
 <p>The address is not written in the code. Give it when you run or build:</p>
-<pre><code>flutter run --dart-define=API_URL=http://10.0.2.2:3000
+<pre><code>flutter run --dart-define=API_URL=http://10.0.2.2:3001
 flutter build appbundle --dart-define=API_URL=https://shop-domain</code></pre>
 <pre><code>// lib/core/config.dart
 const apiUrl = String.fromEnvironment('API_URL');
@@ -105,9 +105,9 @@ void checkConfig() {
   if (apiUrl.isEmpty) throw StateError('Run with --dart-define=API_URL=...');
 }</code></pre>
 <div class="tw"><table><thead><tr><th>Where the app runs</th><th>API_URL</th></tr></thead><tbody>
-<tr><td>Android emulator</td><td><code>http://10.0.2.2:3000</code> (the emulator calls your computer <code>10.0.2.2</code>)</td></tr>
-<tr><td>iPhone simulator</td><td><code>http://localhost:3000</code></td></tr>
-<tr><td>Real phone on the same Wi-Fi</td><td>The "Network" address of <code>npm run dev</code>, such as <code>http://192.168.1.20:3000</code>. Allow Node.js in the Windows firewall</td></tr>
+<tr><td>Android emulator</td><td><code>http://10.0.2.2:3001</code> (the emulator calls your computer <code>10.0.2.2</code>)</td></tr>
+<tr><td>iPhone simulator</td><td><code>http://localhost:3001</code></td></tr>
+<tr><td>Real phone on the same Wi-Fi</td><td>The "Network" address of <code>npm run dev</code>, such as <code>http://192.168.1.20:3001</code>. Allow Node.js in the Windows firewall</td></tr>
 <tr><td>Store version</td><td><code>https://</code> and the real website domain</td></tr></tbody></table></div>
 <p><b>Plain http while developing.</b> Android and iOS block <code>http://</code> by default. Allow it only for the debug build: on Android in <code>android/app/src/debug/AndroidManifest.xml</code> (<code>android:usesCleartextTraffic="true"</code> on <code>&lt;application&gt;</code>), never in the <code>main</code> manifest. On iOS, allow local networking in the Info.plist of debug builds only.</p></section>
 
@@ -205,11 +205,11 @@ class ProductCard {
 <tr><td><code>GET /api/store/shop</code></td><td>Shop name, logo, colors, home text and photo, phone, address, opening hours, delivery fee, free delivery from, social links</td></tr>
 <tr><td><code>GET /api/store/categories</code></td><td>Categories: <code>id, name, imageUrl, productCount</code></td></tr>
 <tr><td><code>GET /api/store/products?search=&amp;categoryId=&amp;sort=newest&amp;page=0&amp;size=20</code></td><td>One page of product cards. <code>sort</code> is <code>newest</code>, <code>price</code> or <code>best-selling</code></td></tr>
-<tr><td><code>GET /api/store/products/{id}</code></td><td>Product page: description, care (light, water, placement), photos, sizes <code>{variantId, sizeName, priceCents, soldOut}</code></td></tr>
+<tr><td><code>GET /api/store/products/{id}</code></td><td>Product page: the shop of the product (<code>shopName</code>, <code>shopPhone</code>: not shown to customers, like on the website), description, care (light, water, placement), photos, sizes <code>{variantId, sizeName, priceCents, soldOut}</code></td></tr>
 <tr><td><code>GET /api/store/delivery-slots?date=2026-12-24</code></td><td>The delivery times still open on that day</td></tr>
 <tr><td><code>POST /api/store/cart/check</code></td><td>Today's prices and totals of the cart</td></tr>
 <tr><td><code>POST /api/store/orders</code></td><td>Places the order</td></tr>
-<tr><td><code>GET /api/store/orders/{trackingCode}</code></td><td>Order status, without phone or address</td></tr>
+<tr><td><code>GET /api/store/orders/{trackingCode}</code></td><td>Order status, without phone or address</td></tr><tr><td><code>POST /api/store/order-history</code></td><td>Find orders. Body: <code>{ phone }</code> for all orders of a phone, newest first, or <code>{ orderNumber }</code> for one order. 10 tries in 15 minutes</td></tr>
 </tbody></table></div>
 <p>The server keeps shop data for about one minute, so a change in the admin panel can take a minute to show in the app. Pull-to-refresh on lists is enough.</p></section>
 
@@ -239,13 +239,13 @@ class ProductCard {
 <tr><td><code>TOTAL_CHANGED</code></td><td>Check the cart again and show the new total</td></tr>
 <tr><td><code>OUT_OF_STOCK</code>, <code>ITEM_UNAVAILABLE</code></td><td>Check the cart again; the item shows as not available</td></tr>
 <tr><td><code>SLOT_UNAVAILABLE</code></td><td>Load the times of that day again</td></tr>
-<tr><td><code>INVALID_INPUT</code>, <code>INVALID_PHONE</code></td><td>Show the messages under the fields</td></tr>
+<tr><td><code>INVALID_INPUT</code>, <code>INVALID_PHONE</code></td><td>Show the messages under the fields. The phone is required: check it in the app first (8 or 9 digits after 0 or +855), and do not send the order without it</td></tr>
 <tr><td><code>INVALID_QUANTITY</code>, <code>ORDER_TOO_LARGE</code></td><td>Show the message</td></tr>
 <tr><td><code>TOO_MANY_REQUESTS</code> (429)</td><td>Show the message; the customer waits a minute</td></tr></tbody></table></div>
 <p>After success: empty the cart, save <code>trackingCode</code> with the order number in "my orders", and open the tracking screen.</p></section>
 
 <section id="track"><h2>12. Orders and tracking</h2>
-<p>Customers have no accounts, so "my orders" is the list of tracking codes saved on this phone. Load each one with <code>GET /api/store/orders/{trackingCode}</code>. The tracking code is the only key to the order: do not show it in shared screenshots or logs.</p>
+<p>Customers have no accounts, so "my orders" is the list of tracking codes saved on this phone. Load each one with <code>GET /api/store/orders/{trackingCode}</code>. On a new phone, the customer can get them all back like on the website menu ការកុម្ម៉ង់: send the phone number, or one order number, to <code>POST /api/store/order-history</code>. Nothing found gives <code>HISTORY_NOT_FOUND</code>. The tracking code is the only key to the order: do not show it in shared screenshots or logs.</p>
 <div class="tw"><table><thead><tr><th>status</th><th>Khmer</th></tr></thead><tbody>
 <tr><td><code>pending</code></td><td>រង់ចាំ</td></tr><tr><td><code>preparing</code></td><td>កំពុងរៀបចំ</td></tr><tr><td><code>delivering</code></td><td>កំពុងដឹកជញ្ជូន</td></tr><tr><td><code>completed</code></td><td>បានបញ្ចប់</td></tr><tr><td><code>cancelled</code></td><td>បានបោះបង់</td></tr></tbody></table></div></section>
 
@@ -325,7 +325,7 @@ flutter build ipa --release --dart-define=API_URL=https://shop-domain         # 
 <section id="problems"><h2>19. Common problems</h2>
 <div class="tw"><table><thead><tr><th>Problem</th><th>Solution</th></tr></thead><tbody>
 <tr><td><code>Run with --dart-define=API_URL=...</code></td><td>Add the address when you run, see <a href="#config">section 7</a>. In VS Code put it in <code>.vscode/launch.json</code> under <code>toolArgs</code></td></tr>
-<tr><td>Connection refused on the emulator</td><td>Use <code>10.0.2.2</code>, not <code>localhost</code>. Check that the website runs on port 3000</td></tr>
+<tr><td>Connection refused on the emulator</td><td>Use <code>10.0.2.2</code>, not <code>localhost</code>. Check that the website runs on port 3001</td></tr>
 <tr><td>Real phone cannot connect</td><td>Same Wi-Fi, the "Network" address of <code>npm run dev</code>, and Node.js allowed in the Windows firewall</td></tr>
 <tr><td><code>Cleartext HTTP traffic not permitted</code></td><td>Allow http in the debug manifest only, see <a href="#config">section 7</a></td></tr>
 <tr><td>Khmer text looks wrong or is cut</td><td>The fonts are not bundled, or the line height is too small, see <a href="#design">section 14</a></td></tr>

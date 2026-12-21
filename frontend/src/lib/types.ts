@@ -23,6 +23,7 @@ export type Photo = { imageUrl: string; smallImageUrl: string; altText: string |
 export type ShopSize = { variantId: number; sizeName: string; priceCents: number; soldOut: boolean };
 export type ProductDetail = {
   id: number; categoryId: number; categoryName: string; name: string; description: string | null;
+  shopName: string | null; shopPhone: string | null;
   unitLabel: string | null; careLight: string | null; careWater: string | null; carePlacement: string | null;
   images: Photo[]; variants: ShopSize[];
 };
@@ -39,6 +40,11 @@ export type OrderItem = { name: string; size: string; unitPriceCents: number; qu
 export type Tracking = {
   orderNumber: number; status: OrderStatus; deliveryDate: string; deliveryTime: string; items: OrderItem[];
   subtotalCents: number; deliveryFeeCents: number; totalCents: number; createdAt: string;
+};
+/** One order in the history of a phone. */
+export type CustomerOrder = {
+  orderNumber: number; trackingCode: string; status: OrderStatus; deliveryDate: string; deliveryTime: string;
+  items: OrderItem[]; totalCents: number; createdAt: string;
 };
 
 // ---------- Admin ----------
@@ -57,23 +63,26 @@ export type PendingCount = { pending: number; newestOrderId: number };
 export type Dashboard = {
   ordersToday: number; waiting: number; revenueThisMonthCents: number; lowStockCount: number; latestOrders: OrderRow[];
 };
+/** An order line on the admin pages: it also has the shop (empty for very old orders). */
+export type AdminOrderItem = OrderItem & { shopName: string | null };
 export type OrderEvent = { from: OrderStatus | null; to: OrderStatus; note: string | null; at: string; by: string | null };
 export type OrderDetail = {
   id: number; orderNumber: number; trackingCode: string; status: OrderStatus; customerId: number;
   contactName: string; contactPhone: string; deliveryAddress: string; deliveryDate: string; deliveryTime: string;
-  items: OrderItem[]; subtotalCents: number; deliveryFeeCents: number; totalCents: number;
+  items: AdminOrderItem[]; subtotalCents: number; deliveryFeeCents: number; totalCents: number;
   cancelReason: string | null; cashReceivedCents: number | null; cashReceivedAt: string | null; cashNote: string | null;
   refundCents: number | null; refundReason: string | null; refundedAt: string | null;
   createdAt: string; history: OrderEvent[]; audit: Audit;
 };
 export type ProductRow = {
-  id: number; name: string; categoryName: string; imageUrl: string | null; minPriceCents: number;
+  id: number; name: string; shopName: string | null; categoryName: string; imageUrl: string | null; minPriceCents: number;
   maxPriceCents: number; totalStock: number; lowStock: boolean; visible: boolean;
 };
 export type AdminSize = { id: number; sizeName: string; priceCents: number; stockQty: number; lowStockLevel: number };
 export type AdminPhoto = { id: number; imageUrl: string; smallImageUrl: string; altText: string | null };
 export type AdminProduct = {
-  id: number; categoryId: number; name: string; description: string | null; unitLabel: string | null;
+  id: number; categoryId: number; name: string; shopName: string | null; shopPhone: string | null;
+  description: string | null; unitLabel: string | null;
   careLight: string | null; careWater: string | null; carePlacement: string | null; visible: boolean;
   variants: AdminSize[]; images: AdminPhoto[]; audit: Audit;
 };

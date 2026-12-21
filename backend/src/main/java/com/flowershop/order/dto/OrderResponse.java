@@ -10,7 +10,7 @@ import java.util.List;
 public record OrderResponse(
         Long id, int orderNumber, String trackingCode, OrderStatus status, Long customerId,
         String contactName, String contactPhone, String deliveryAddress, LocalDate deliveryDate, String deliveryTime,
-        List<OrderItemResponse> items, int subtotalCents, int deliveryFeeCents, int totalCents,
+        List<AdminOrderItemResponse> items, int subtotalCents, int deliveryFeeCents, int totalCents,
         String cancelReason, Integer cashReceivedCents, Instant cashReceivedAt, String cashNote,
         Integer refundCents, String refundReason, Instant refundedAt,
         Instant createdAt, List<History> history, AuditResponse audit) {
@@ -20,7 +20,7 @@ public record OrderResponse(
     public static OrderResponse of(Order o, List<OrderHistory> history) {
         return new OrderResponse(o.getId(), o.getOrderNumber(), o.getTrackingCode(), o.getStatus(), o.getCustomerId(),
                 o.getContactName(), o.getContactPhone(), o.getDeliveryAddress(), o.getDeliveryDate(), o.getSlotLabel(),
-                o.getItems().stream().map(OrderItemResponse::of).toList(),
+                o.getItems().stream().map(AdminOrderItemResponse::of).toList(),
                 o.getSubtotalCents(), o.getDeliveryFeeCents(), o.getTotalCents(),
                 o.getCancelReason(), o.getCashReceivedCents(), o.getCashReceivedAt(), o.getCashNote(),
                 o.getRefundCents(), o.getRefundReason(), o.getRefundedAt(), o.getCreatedAt(),

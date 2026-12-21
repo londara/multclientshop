@@ -48,7 +48,7 @@ public class AdminProductService {
         String words = Texts.clean(text);
         var rows = products.findForAdmin(words == null ? "" : words, categoryId == null ? 0 : categoryId,
                 stock == null ? "" : stock.name(), page.unsorted());
-        return PageResponse.of(rows.map(r -> new AdminProductRowResponse(r.getId(), r.getName(), r.getCategoryName(),
+        return PageResponse.of(rows.map(r -> new AdminProductRowResponse(r.getId(), r.getName(), r.getShopName(), r.getCategoryName(),
                 images.smallUrl(r.getImagePath()), r.getMinPrice(), r.getMaxPrice(), r.getStock(), r.getLowStock(),
                 r.getVisible())));
     }
@@ -153,7 +153,8 @@ public class AdminProductService {
                 .map(i -> new ProductImageResponse(i.getId(), images.url(i.getImagePath()),
                         images.smallUrl(i.getImagePath()), i.getAltText()))
                 .toList();
-        return new AdminProductResponse(p.getId(), p.getCategory().getId(), p.getName(), p.getDescription(),
+        return new AdminProductResponse(p.getId(), p.getCategory().getId(), p.getName(),
+                p.getShopName(), p.getShopPhone(), p.getDescription(),
                 p.getUnitLabel(), p.getCareLight(), p.getCareWater(), p.getCarePlacement(),
                 p.isVisible(), sizes, photos, AuditResponse.of(p));
     }

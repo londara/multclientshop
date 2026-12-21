@@ -356,8 +356,10 @@ They are in `src/main/resources/db/migration`, and run automatically at the next
 | `V1__create_tables.sql` | The first 12 tables |
 | `V2__add_roles.sql` | The `roles` table and staff accounts |
 | `V3__add_authors_and_dates.sql` | Author and dates |
+| `V4__add_product_shop.sql` | Shop name and phone of each product |
+| `V5__add_order_item_shop.sql` | Shop name of each order line |
 
-Never edit a file that has already run. Add a new one, such as `V4__add_something.sql`.
+Never edit a file that has already run. Add a new one, such as `V6__add_something.sql`.
 
 ## Add a new endpoint
 

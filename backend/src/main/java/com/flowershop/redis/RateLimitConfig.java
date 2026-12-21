@@ -19,6 +19,8 @@ public class RateLimitConfig implements WebMvcConfigurer {
         registry.addInterceptor(limit("login", 10, Duration.ofMinutes(15))).addPathPatterns("/api/admin/login");
         registry.addInterceptor(limit("checkout", 30, Duration.ofMinutes(1))).addPathPatterns("/api/store/orders");
         registry.addInterceptor(limit("tracking", 60, Duration.ofMinutes(1))).addPathPatterns("/api/store/orders/*");
+        // Order history by phone or number: few tries, so nobody can look through many orders
+        registry.addInterceptor(limit("history", 10, Duration.ofMinutes(15))).addPathPatterns("/api/store/order-history");
     }
 
     private HandlerInterceptor limit(String name, int max, Duration time) {

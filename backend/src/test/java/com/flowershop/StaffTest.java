@@ -100,7 +100,7 @@ class StaffTest extends ApiTest {
         // The admin adds a product, then changes only a price
         var size = Map.of("sizeName", "M", "priceCents", 1000, "stockQty", 3, "lowStockLevel", 1);
         var product = read(send(HttpMethod.POST, "/api/admin/products",
-                Map.of("name", "Rose", "categoryId", 1, "visible", true, "variants", List.of(size))));
+                Map.of("name", "Rose", "shopName", "Rose Shop", "shopPhone", "012 222 333", "categoryId", 1, "visible", true, "variants", List.of(size))));
         long id = product.get("id").asLong();
         assertEquals("Boss", product.get("audit").get("createdBy").asString());
         db.update("update products set updated_at = '2020-01-01', updated_by = null where id = ?", id);
@@ -108,7 +108,7 @@ class StaffTest extends ApiTest {
         var newPrice = Map.of("id", product.get("variants").get(0).get("id").asLong(),
                 "sizeName", "M", "priceCents", 1200, "lowStockLevel", 1);
         send(HttpMethod.PUT, "/api/admin/products/" + id,
-                Map.of("name", "Rose", "categoryId", 1, "visible", true, "variants", List.of(newPrice)))
+                Map.of("name", "Rose", "shopName", "Rose Shop", "shopPhone", "012 222 333", "categoryId", 1, "visible", true, "variants", List.of(newPrice)))
                 .andExpect(jsonPath("$.audit.updatedBy").value("Boss"))
                 .andExpect(jsonPath("$.audit.updatedAt", not(startsWith("2020"))));
         assertEquals(1, number("""

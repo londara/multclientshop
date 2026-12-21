@@ -2,6 +2,8 @@ package com.flowershop.checkout.controller;
 
 import com.flowershop.checkout.dto.CartRequest;
 import com.flowershop.checkout.dto.CartResponse;
+import com.flowershop.checkout.dto.CustomerOrderResponse;
+import com.flowershop.checkout.dto.OrderHistoryRequest;
 import com.flowershop.checkout.dto.OrderPlacedResponse;
 import com.flowershop.checkout.dto.PlaceOrderRequest;
 import com.flowershop.checkout.dto.TrackingResponse;
@@ -12,6 +14,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
 @Tag(name = "Shop: cart and orders")
 @RestController
@@ -41,6 +44,16 @@ public class StoreOrderController {
     @ResponseStatus(HttpStatus.CREATED)
     public OrderPlacedResponse place(@Valid @RequestBody PlaceOrderRequest req) {
         return orders.place(req);
+    }
+
+    @Operation(summary = "Find orders by phone or number", description = """
+            Give a phone, or an order number such as 1004. A phone returns its last 100 orders, newest
+            first; a number returns that one order. No name, phone or address in the answer. Nothing found:
+            404 HISTORY_NOT_FOUND. Neither given: 400 SEARCH_REQUIRED. POST, so the phone is never in a URL
+            or a log. At most 10 tries in 15 minutes.""")
+    @PostMapping("/order-history")
+    public List<CustomerOrderResponse> history(@Valid @RequestBody OrderHistoryRequest req) {
+        return orders.history(req);
     }
 
     @Operation(summary = "Track an order", description = "Uses the tracking code from the placed order.")

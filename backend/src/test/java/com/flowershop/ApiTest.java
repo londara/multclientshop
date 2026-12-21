@@ -61,7 +61,7 @@ abstract class ApiTest {
                 update shop_settings set delivery_fee_cents = 200, free_delivery_on = true,
                        free_delivery_min_cents = 3000, logo_path = null""");
         db.update("insert into categories (name) values ('Indoor')");
-        db.update("insert into products (category_id, name, is_visible) values (1, 'Monstera', true)");
+        db.update("insert into products (category_id, name, shop_name, is_visible) values (1, 'Monstera', 'Green Corner', true)");
         db.update("""
                 insert into product_variants (product_id, size_name, price_cents, stock_qty, low_stock_level, sort_order)
                 values (1, 'S', 2500, 1, 1, 0), (1, 'L', 3000, 5, 1, 1)""");

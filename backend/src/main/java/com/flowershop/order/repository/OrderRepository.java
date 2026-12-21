@@ -16,6 +16,8 @@ public interface OrderRepository extends JpaRepository<Order, Long>, JpaSpecific
 
     Optional<Order> findByTrackingCode(String trackingCode);
 
+    Optional<Order> findByOrderNumber(int orderNumber);
+
     List<Order> findTop5ByOrderByIdDesc();
 
     List<Order> findTop100ByCustomerIdOrderByIdDesc(long customerId);

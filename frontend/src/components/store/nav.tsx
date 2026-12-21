@@ -16,7 +16,7 @@ export function NavLinks({ links }: { links: NavItem[] }) {
   const categoryId = useSearchParams().get("categoryId");
   const here = pathname === "/products" && categoryId ? `/products?categoryId=${categoryId}` : pathname;
   return (
-    <nav aria-label="ម៉ឺនុយចម្បង" className="hidden items-center gap-7 lg:flex">
+    <nav aria-label="ម៉ឺនុយចម្បង" className="hidden items-center gap-5 lg:flex xl:gap-7">
       {links.map((l) => (
         <Link
           key={l.href}

@@ -64,7 +64,7 @@ public class StoreProductService {
                         v.getPriceCents(), v.getStockQty() == 0))
                 .toList();
         return new ProductPageResponse(p.getId(), p.getCategory().getId(), p.getCategory().getName(),
-                p.getName(), p.getDescription(), p.getUnitLabel(),
+                p.getName(), p.getShopName(), p.getShopPhone(), p.getDescription(), p.getUnitLabel(),
                 p.getCareLight(), p.getCareWater(), p.getCarePlacement(), photos, sizes);
     }
 }

@@ -16,12 +16,13 @@ export async function Header() {
       ? categories.slice(0, 3).map((c) => ({ href: `/products?categoryId=${c.id}`, text: c.name }))
       : [{ href: "/products", text: "ផលិតផល" }]),
     { href: "/care", text: "វិធីថែទាំ" },
+    { href: "/orders", text: "ការកុម្ម៉ង់" },
   ];
   return (
     <HeaderFrame shop={shop}>
       <Suspense fallback={null}><NavLinks links={links} /></Suspense>
       <div className="flex shrink-0 items-center gap-2 sm:gap-4">
-        <div className="hidden w-64 md:block xl:w-72"><SearchBox /></div>
+        <div className="hidden w-64 md:block lg:w-52 xl:w-72"><SearchBox /></div>
         {/* Always a new check in proxy.ts: the panel if logged in, the login page if not. Phones have it in the menu */}
         <Link
           href="/admin"

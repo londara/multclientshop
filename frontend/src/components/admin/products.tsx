@@ -67,7 +67,10 @@ export function Products() {
               {data.items.map((p) => (
                 <Row key={p.id}>
                   <Cell label={HEADS[0]}><Photo src={p.imageUrl} alt="" className="size-12 rounded-lg border" /></Cell>
-                  <Cell label={HEADS[1]} className="font-heading text-base font-semibold"><Link href={`/admin/products/${p.id}`} className="hover:underline">{p.name}</Link></Cell>
+                  <Cell label={HEADS[1]}>
+                    <Link href={`/admin/products/${p.id}`} className="font-heading text-base font-semibold hover:underline">{p.name}</Link>
+                    {p.shopName && <p className="text-sm text-muted-foreground">ហាង៖ {p.shopName}</p>}
+                  </Cell>
                   <Cell label={HEADS[2]} className="text-muted-foreground">{p.categoryName}</Cell>
                   <Cell label={HEADS[3]} className="whitespace-nowrap tabular-nums">
                     {shortMoney(p.minPriceCents)}{p.maxPriceCents !== p.minPriceCents && ` - ${shortMoney(p.maxPriceCents)}`}

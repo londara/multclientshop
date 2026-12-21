@@ -49,6 +49,30 @@ class CatalogTest extends ApiTest {
         getUrl("/api/store/products").andExpect(jsonPath("$.totalItems").value(0));
     }
 
+    /** Each product has its own shop: name and phone are required, and the shop page shows them. */
+    @Test
+    void productHasItsShop() throws Exception {
+        var sizes = List.of(Map.of("sizeName", "S", "priceCents", 500, "stockQty", 4, "lowStockLevel", 2));
+        var created = read(send(HttpMethod.POST, "/api/admin/products", product("Rose", sizes))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.shopName").value("Green Corner"))
+                .andExpect(jsonPath("$.shopPhone").value("+85512222333")));
+        long id = created.get("id").asLong();
+        getUrl("/api/admin/products?search=Rose").andExpect(jsonPath("$.items[0].shopName").value("Green Corner"));
+        getUrl("/api/store/products/" + id).andExpect(jsonPath("$.shopName").value("Green Corner"))
+                .andExpect(jsonPath("$.shopPhone").value("+85512222333"));
+
+        var noShop = new HashMap<>(product("Lily", sizes));
+        noShop.remove("shopName");
+        noShop.put("shopPhone", "");
+        send(HttpMethod.POST, "/api/admin/products", noShop).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fields.shopName").exists()).andExpect(jsonPath("$.fields.shopPhone").exists());
+        var wrongPhone = new HashMap<>(product("Lily", sizes));
+        wrongPhone.put("shopPhone", "12");
+        send(HttpMethod.POST, "/api/admin/products", wrongPhone).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("INVALID_PHONE"));
+    }
+
     @Test
     void adminAddsAndEditsAProduct() throws Exception {
         var created = read(send(HttpMethod.POST, "/api/admin/products", product("Rose",
@@ -134,7 +158,7 @@ class CatalogTest extends ApiTest {
     }
 
     private static Map<String, Object> product(String name, List<?> sizes) {
-        return Map.of("name", name, "categoryId", 1, "visible", true, "variants", sizes);
+        return Map.of("name", name, "shopName", "Green Corner", "shopPhone", "012 222 333", "categoryId", 1, "visible", true, "variants", sizes);
     }
 
     @Test

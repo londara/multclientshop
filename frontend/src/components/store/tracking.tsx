@@ -1,13 +1,14 @@
 "use client";
 
-import { Check, CircleCheck } from "lucide-react";
+import { ArrowLeft, Check, CircleCheck } from "lucide-react";
 import Link from "next/link";
-import { useParams, useSearchParams } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { Empty, LoadError } from "@/components/shared/feedback";
 import { Skeleton } from "@/components/ui/skeleton";
 import { dateText, money, momentText, orderNumber } from "@/lib/format";
 import { codeOf } from "@/lib/messages";
+import { takeOpenedFromList } from "@/lib/order-nav";
 import { STATUS_TEXT } from "@/lib/status";
 import type { OrderStatus, Tracking as Order } from "@/lib/types";
 import { useLoad } from "@/lib/use-api";
@@ -16,7 +17,10 @@ const STEPS: OrderStatus[] = ["pending", "preparing", "delivering", "completed"]
 
 export function Tracking() {
   const { code } = useParams<{ code: string }>();
-  const isNew = useSearchParams().get("new") === "1";
+  const search = useSearchParams();
+  const isNew = search.get("new") === "1";
+  const fromList = search.get("from") === "orders";
+  const router = useRouter();
   const { data: order, error, reload } = useLoad<Order>(`/api/store/orders/${code}`);
 
   if (codeOf(error) === "NOT_FOUND")
@@ -30,8 +34,22 @@ export function Tracking() {
 
   const now = STEPS.indexOf(order.status);
 
+  const back = "inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold hover:underline";
+
   return (
     <div className="flex flex-col gap-6">
+      {/* From the list: go back to it, so the search result is still there. Otherwise open the list */}
+      {fromList ? (
+        <button
+          type="button"
+          className={back}
+          onClick={() => (takeOpenedFromList() ? router.back() : router.push("/orders"))}
+        >
+          <ArrowLeft className="size-4" aria-hidden />ត្រឡប់ទៅការកុម្ម៉ង់
+        </button>
+      ) : (
+        <Link href="/orders" className={back}><ArrowLeft className="size-4" aria-hidden />ការកុម្ម៉ង់របស់ខ្ញុំ</Link>
+      )}
       {isNew && order.status === "pending" && (
         <div className="flex flex-col items-center gap-2 text-center">
           <CircleCheck className="size-14 text-sage" strokeWidth={1.5} aria-hidden />

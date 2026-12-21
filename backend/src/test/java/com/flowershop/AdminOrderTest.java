@@ -28,6 +28,7 @@ class AdminOrderTest extends ApiTest {
         action(id, "refund", Map.of("amountCents", 2701, "reason", "x"), 400);
         action(id, "refund", Map.of("amountCents", 700, "reason", "Damaged"), 200);
         action(id, "refund", Map.of("amountCents", 1, "reason", "x"), 409);
+        getUrl("/api/admin/orders/" + id).andExpect(jsonPath("$.items[0].shopName").value("Green Corner"));
         action(id, "reopen", Map.of("reason", "x"), 409);
 
         getUrl("/api/admin/dashboard").andExpect(jsonPath("$.revenueThisMonthCents").value(2000))

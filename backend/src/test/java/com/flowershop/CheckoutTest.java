@@ -30,8 +30,44 @@ class CheckoutTest extends ApiTest {
         admin = null;
         getUrl("/api/store/orders/" + placed.get("trackingCode").asString()).andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("pending")).andExpect(jsonPath("$.totalCents").value(3000))
-                .andExpect(jsonPath("$.contactPhone").doesNotExist());
+                .andExpect(jsonPath("$.contactPhone").doesNotExist())
+                .andExpect(jsonPath("$.items[0].shopName").doesNotExist());
         getUrl("/api/store/orders/" + placed.get("orderNumber").asString()).andExpect(status().isNotFound());
+    }
+
+    /** One field is enough: a phone shows all its orders, newest first; a number shows that one order. */
+    @Test
+    void historyByPhoneOrByNumber() throws Exception {
+        long first = read(order(UUID.randomUUID(), 2, 1, 3000)).get("orderNumber").asLong();
+        long second = read(order(UUID.randomUUID(), 2, 1, 3000)).get("orderNumber").asLong();
+        var other = new HashMap<>(orderBody(UUID.randomUUID(), 2, 1, 3000, nextDay()));
+        other.put("phone", "098 765 432");
+        long stranger = read(send(HttpMethod.POST, "/api/store/orders", other)).get("orderNumber").asLong();
+        admin = null;
+
+        // Any form of the same phone gives all its orders, and only its orders
+        search(Map.of("phone", "+855 12 345 678")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].orderNumber").value(second))          // newest first
+                .andExpect(jsonPath("$[1].orderNumber").value(first))
+                .andExpect(jsonPath("$[0].trackingCode").isNotEmpty())
+                .andExpect(jsonPath("$[0].items[0].name").value("Monstera"))
+                .andExpect(jsonPath("$[0].contactPhone").doesNotExist())
+                .andExpect(jsonPath("$[0].deliveryAddress").doesNotExist());
+        // The order number alone gives that one order
+        search(Map.of("orderNumber", stranger)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1)).andExpect(jsonPath("$[0].orderNumber").value(stranger))
+                .andExpect(jsonPath("$[0].contactName").doesNotExist());
+
+        search(Map.of("phone", "011 111 111")).andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("HISTORY_NOT_FOUND"));
+        search(Map.of("orderNumber", 999_999)).andExpect(status().isNotFound());
+        search(Map.of()).andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("SEARCH_REQUIRED"));
+        search(Map.of("phone", "12")).andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("INVALID_PHONE"));
+    }
+
+    private org.springframework.test.web.servlet.ResultActions search(Map<String, Object> body) throws Exception {
+        return send(HttpMethod.POST, "/api/store/order-history", body);
     }
 
     @Test

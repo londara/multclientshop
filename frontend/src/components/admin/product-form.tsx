@@ -6,7 +6,8 @@ import { IconButton } from "@/components/shared/icon-button";
 import { Button } from "@/components/ui/button";
 import { FieldButton, SelectField, Toggle, TextArea, TextField } from "@/components/shared/fields";
 import { ApiError } from "@/lib/client-api";
-import { toCents, toDollars } from "@/lib/format";
+import { phoneText, toCents, toDollars } from "@/lib/format";
+import { phoneProblem } from "@/lib/phone";
 import type { AdminCategory, AdminProduct } from "@/lib/types";
 import { useAction, useLoad } from "@/lib/use-api";
 import { Card } from "./parts";
@@ -39,8 +40,15 @@ export function ProductForm({ product, readOnly = false, photos, onSave }: Props
 
   async function submit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     await run(async () => {
+      // The shop phone follows the same rule as the backend
+      const phoneError = phoneProblem(String(form.get("shopPhone") ?? ""));
+      if (phoneError) {
+        formElement.querySelector<HTMLInputElement>("input[name=shopPhone]")?.focus();
+        throw new ApiError(400, "INVALID_INPUT", phoneError, { shopPhone: phoneError });
+      }
       const variants = sizes.map((s, n) => {
         const priceCents = toCents(s.price);
         if (priceCents === null)
@@ -50,6 +58,8 @@ export function ProductForm({ product, readOnly = false, photos, onSave }: Props
       });
       await onSave({
         name: form.get("name"),
+        shopName: form.get("shopName"),
+        shopPhone: form.get("shopPhone"),
         categoryId: Number(categoryId),
         description: form.get("description"),
         unitLabel: form.get("unitLabel"),
@@ -72,6 +82,18 @@ export function ProductForm({ product, readOnly = false, photos, onSave }: Props
               <option value="">{categories.data ? "សូមជ្រើសរើស" : "កំពុងផ្ទុក..."}</option>
               {categories.data?.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </SelectField>
+            <TextField label="ឈ្មោះហាង" name="shopName" required maxLength={100} placeholder="ហាងផ្កា សុខា" defaultValue={product?.shopName ?? ""} error={fields.shopName} />
+            <TextField
+              label="លេខទូរស័ព្ទហាង"
+              name="shopPhone"
+              type="tel"
+              inputMode="tel"
+              required
+              maxLength={30}
+              placeholder="012 345 678"
+              defaultValue={product?.shopPhone ? phoneText(product.shopPhone) : ""}
+              error={fields.shopPhone}
+            />
             <TextField label="ឯកតា" name="unitLabel" maxLength={50} placeholder="ដើម, បាច់, ផើង" defaultValue={product?.unitLabel ?? ""} error={fields.unitLabel} />
             <div className="flex items-end"><Toggle label="បង្ហាញក្នុងហាង" text="បង្ហាញក្នុងហាង" checked={visible} onChange={setVisible} disabled={readOnly} /></div>
             <TextArea label="ការពិពណ៌នា" name="description" rows={5} maxLength={5000} defaultValue={product?.description ?? ""} error={fields.description} className="md:col-span-2" />

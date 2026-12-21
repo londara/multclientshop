@@ -14,6 +14,7 @@ import { api } from "@/lib/client-api";
 import { dateFromNow, orderNumber, shortTime } from "@/lib/format";
 import { notify } from "@/lib/notice";
 import { codeOf } from "@/lib/messages";
+import { phoneProblem } from "@/lib/phone";
 import type { DeliveryTime, OrderPlaced } from "@/lib/types";
 import { useAction, useInBrowser, useLoad } from "@/lib/use-api";
 import { CartLines, Totals } from "./cart-lines";
@@ -50,6 +51,7 @@ function CheckoutForm() {
   const cart = useCartCheck(items);
   const { run, busy, fields } = useAction();
   const [done, setDone] = useState(false);
+  const [phoneError, setPhoneError] = useState("");
   const [date, setDate] = useState(() => dateFromNow(1));
   const [slotId, setSlotId] = useState("");
   const slots = useLoad<DeliveryTime[]>(date ? `/api/store/delivery-slots?date=${date}` : null);
@@ -74,6 +76,14 @@ function CheckoutForm() {
     event.preventDefault();
     if (!cart.result || !cart.isCurrent || !slot) return;
     const form = new FormData(event.currentTarget);
+    // No phone number, no order: the shop calls the customer before delivery
+    const problem = phoneProblem(String(form.get("phone") ?? ""));
+    setPhoneError(problem);
+    if (problem) {
+      event.currentTarget.querySelector<HTMLInputElement>("input[name=phone]")?.focus();
+      notify(problem, true);
+      return;
+    }
     const expectedTotalCents = cart.result.totalCents; // the total that the customer sees
     await run(async () => {
       try {
@@ -112,7 +122,18 @@ function CheckoutForm() {
           <h2 className={title}><span className={icon}><Truck className="size-4" aria-hidden /></span>ព័ត៌មានដឹកជញ្ជូន</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <TextField label="ឈ្មោះពេញ" name="name" required maxLength={100} autoComplete="name" placeholder="សុខ ដារ៉ា" error={fields.name} />
-            <TextField label="លេខទូរស័ព្ទ" name="phone" type="tel" required maxLength={30} autoComplete="tel" placeholder="012 345 678" error={fields.phone} />
+            <TextField
+              label="លេខទូរស័ព្ទ"
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              required
+              maxLength={30}
+              autoComplete="tel"
+              placeholder="012 345 678"
+              error={phoneError || fields.phone}
+              onChange={() => phoneError && setPhoneError("")}
+            />
             <TextField
               label="អាសយដ្ឋានដឹកជញ្ជូន"
               name="address"

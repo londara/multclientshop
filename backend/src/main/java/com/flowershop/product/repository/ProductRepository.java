@@ -19,6 +19,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     interface ProductRow {
         long getId();
         String getName();
+        String getShopName();
         String getUnitLabel();
         String getCategoryName();
         boolean getVisible();
@@ -33,7 +34,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     // Values are always parameters. An empty search and category 0 mean "all".
 
     String SELECT = """
-            select p.id as "id", p.name as "name", p.unit_label as "unitLabel", c.name as "categoryName",
+            select p.id as "id", p.name as "name", p.shop_name as "shopName", p.unit_label as "unitLabel", c.name as "categoryName",
                    p.is_visible as "visible",
                    coalesce(v.min_price, 0) as "minPrice", coalesce(v.max_price, 0) as "maxPrice",
                    coalesce(v.stock, 0) as "stock", coalesce(v.low_stock, false) as "lowStock",

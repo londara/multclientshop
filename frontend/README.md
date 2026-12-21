@@ -18,8 +18,8 @@ npm run dev
 
 | Page | Address |
 | --- | --- |
-| Shop | http://localhost:3000 |
-| Admin panel | http://localhost:3000/admin |
+| Shop | http://localhost:3001 |
+| Admin panel | http://localhost:3001/admin |
 
 Log in with the admin account of the backend. For a new shop, do this first: settings (phone, delivery fee,
 delivery times), then categories, then products. Customers cannot order without a delivery time.
@@ -99,4 +99,4 @@ This project uses Next.js 16. Its rules are different from older versions: read 
 ## Open it on a phone
 
 The phone and the computer must use the same Wi-Fi. Run `npm run dev`, then open the "Network" address that
-it shows, for example `http://192.168.1.20:3000`. If it does not open, allow Node.js in the Windows firewall.
+it shows, for example `http://192.168.1.20:3001`. If it does not open, allow Node.js in the Windows firewall.

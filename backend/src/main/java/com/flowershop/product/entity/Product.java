@@ -3,6 +3,7 @@ package com.flowershop.product.entity;
 import com.flowershop.audit.Audited;
 import com.flowershop.category.entity.Category;
 import com.flowershop.common.Texts;
+import com.flowershop.customer.service.PhoneNumber;
 import com.flowershop.product.dto.ProductDetails;
 import jakarta.persistence.*;
 import java.time.Instant;
@@ -17,6 +18,8 @@ public class Product extends Audited {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private Category category;
     private String name;
+    private String shopName;
+    private String shopPhone;
     private String description;
     private String unitLabel;
     private String careLight;
@@ -39,6 +42,8 @@ public class Product extends Audited {
     public void update(ProductDetails req, Category newCategory) {
         category = newCategory;
         name = req.name().strip();
+        shopName = req.shopName().strip();
+        shopPhone = PhoneNumber.standardize(req.shopPhone());
         description = Texts.clean(req.description());
         unitLabel = Texts.clean(req.unitLabel());
         careLight = Texts.clean(req.careLight());
@@ -65,6 +70,8 @@ public class Product extends Audited {
     public Long getId() { return id; }
     public Category getCategory() { return category; }
     public String getName() { return name; }
+    public String getShopName() { return shopName; }
+    public String getShopPhone() { return shopPhone; }
     public String getDescription() { return description; }
     public String getUnitLabel() { return unitLabel; }
     public String getCareLight() { return careLight; }
