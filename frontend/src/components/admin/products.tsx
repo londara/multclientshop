@@ -27,8 +27,9 @@ const HEADS = ["រូបភាព", "ឈ្មោះផលិតផល", "ប�
 export function Products() {
   const { isAdmin } = usePanel();
   const filters = useFilters();
-  const { data, error, loading, reload } = useLoad<Page<ProductRow>>(`/api/admin/products?${filters.query(["search", "categoryId", "stock"], 10)}`, true);
+  const { data, error, loading, reload } = useLoad<Page<ProductRow>>(`/api/admin/products?${filters.query(["search", "categoryId", "stock", "shop"], 10)}`, true);
   const categories = useLoad<AdminCategory[]>("/api/admin/categories", true);
+  const shops = useLoad<string[]>("/api/admin/products/shops", true);
   const { run, busy } = useAction();
   const [deleting, setDeleting] = useState<ProductRow | null>(null);
 
@@ -57,6 +58,10 @@ export function Products() {
           <option value="">ស្ថានភាពស្តុក: ទាំងអស់</option>
           <option value="low">ជិតអស់ស្តុក</option>
           <option value="out">អស់ស្តុក</option>
+        </NativeSelect>
+        <NativeSelect aria-label="ហាង" value={filters.get("shop")} onChange={(e) => filters.set({ shop: e.target.value })} className="w-full sm:w-auto sm:max-w-60 [&_select]:rounded-full">
+          <option value="">ហាង: ទាំងអស់</option>
+          {shops.data?.map((name) => <option key={name} value={name}>{name}</option>)}
         </NativeSelect>
       </div>
 

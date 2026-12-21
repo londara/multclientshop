@@ -20,6 +20,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import java.util.List;
 
 @Tag(name = "Admin: products")
 @RestController
@@ -33,13 +34,20 @@ public class AdminProductController {
         this.photos = photos;
     }
 
-    @Operation(summary = "Find products", description = "Filter by name, category, or stock (low or out).")
+    @Operation(summary = "Find products", description = "Filter by name, category, stock (low or out), or shop name.")
     @GetMapping
     public PageResponse<AdminProductRowResponse> find(@RequestParam(required = false) String search,
                                                       @RequestParam(required = false) Long categoryId,
                                                       @RequestParam(required = false) StockFilter stock,
+                                                      @RequestParam(required = false) String shop,
                                                       @ParameterObject PageQuery page) {
-        return products.find(search, categoryId, stock, page);
+        return products.find(search, categoryId, stock, shop, page);
+    }
+
+    @Operation(summary = "Shop names", description = "Each shop name of the products once, A to Z, for the shop filter.")
+    @GetMapping("/shops")
+    public List<String> shopNames() {
+        return products.shopNames();
     }
 
     @Operation(summary = "Get one product")

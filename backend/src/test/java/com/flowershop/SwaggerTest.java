@@ -25,7 +25,7 @@ class SwaggerTest extends ApiTest {
                 count++;
             }
         }
-        assertEquals(52, count);
+        assertEquals(53, count);
     }
 
     /** A link to a missing definition shows "Could not resolve reference" on the Swagger page. */
@@ -40,7 +40,7 @@ class SwaggerTest extends ApiTest {
                 assertFalse(api.at(links.group(1)).isMissingNode(), "Missing: " + links.group(1));
                 count++;
             }
-            assertTrue(count > 52);
+            assertTrue(count > 53);
         }
     }
 

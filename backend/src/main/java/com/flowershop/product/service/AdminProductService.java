@@ -44,13 +44,20 @@ public class AdminProductService {
         this.cache = cache;
     }
 
-    public PageResponse<AdminProductRowResponse> find(String text, Long categoryId, StockFilter stock, PageQuery page) {
+    public PageResponse<AdminProductRowResponse> find(String text, Long categoryId, StockFilter stock, String shop,
+                                                      PageQuery page) {
         String words = Texts.clean(text);
+        String shopName = shop == null ? "" : shop.strip();
         var rows = products.findForAdmin(words == null ? "" : words, categoryId == null ? 0 : categoryId,
-                stock == null ? "" : stock.name(), page.unsorted());
+                stock == null ? "" : stock.name(), shopName, page.unsorted());
         return PageResponse.of(rows.map(r -> new AdminProductRowResponse(r.getId(), r.getName(), r.getShopName(), r.getCategoryName(),
                 images.smallUrl(r.getImagePath()), r.getMinPrice(), r.getMaxPrice(), r.getStock(), r.getLowStock(),
                 r.getVisible())));
+    }
+
+    @Transactional(readOnly = true)
+    public List<String> shopNames() {
+        return products.findShopNames();
     }
 
     @Transactional(readOnly = true)

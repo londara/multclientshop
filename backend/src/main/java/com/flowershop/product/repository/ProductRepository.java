@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import java.util.List;
 import java.util.Optional;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
@@ -57,8 +58,11 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     /** Only products that customers can buy. */
     String FOR_SHOP = FROM + " and p.is_visible and c.is_active and v.product_id is not null ";
 
-    /** Also hidden products. Stock is "", "low" or "out". */
-    String FOR_ADMIN = FROM + " and (:stock = '' or (:stock = 'low' and v.low_stock) or (:stock = 'out' and v.has_sold_out)) ";
+    /** Also hidden products. Stock is "", "low" or "out". An empty shop means all shops. */
+    String FOR_ADMIN = FROM + """
+             and (:stock = '' or (:stock = 'low' and v.low_stock) or (:stock = 'out' and v.has_sold_out))
+             and (:shop = '' or p.shop_name = :shop)
+            """;
 
     /** Sort is a name of ProductSort: NEWEST, PRICE or BEST_SELLING. */
     @Query(nativeQuery = true, countQuery = "select count(*) " + FOR_SHOP, value = SELECT + FOR_SHOP + """
@@ -75,5 +79,9 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     @Query(nativeQuery = true, countQuery = "select count(*) " + FOR_ADMIN,
            value = SELECT + FOR_ADMIN + " order by p.id desc")
-    Page<ProductRow> findForAdmin(String search, long categoryId, String stock, Pageable page);
+    Page<ProductRow> findForAdmin(String search, long categoryId, String stock, String shop, Pageable page);
+
+    /** Each shop name once, A to Z, for the shop filter. */
+    @Query("select distinct p.shopName from Product p where p.deletedAt is null and p.shopName is not null order by p.shopName")
+    List<String> findShopNames();
 }

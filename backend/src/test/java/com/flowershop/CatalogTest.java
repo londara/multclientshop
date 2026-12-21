@@ -71,6 +71,16 @@ class CatalogTest extends ApiTest {
         wrongPhone.put("shopPhone", "12");
         send(HttpMethod.POST, "/api/admin/products", wrongPhone).andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("INVALID_PHONE"));
+
+        // The admin list can show the products of one shop
+        var otherShop = new HashMap<>(product("Tulip", sizes));
+        otherShop.put("shopName", "Sokha");
+        send(HttpMethod.POST, "/api/admin/products", otherShop).andExpect(status().isCreated());
+        getUrl("/api/admin/products/shops").andExpect(jsonPath("$", hasSize(2)))
+                .andExpect(jsonPath("$[0]").value("Green Corner")).andExpect(jsonPath("$[1]").value("Sokha"));
+        getUrl("/api/admin/products?shop=Sokha").andExpect(jsonPath("$.totalItems").value(1))
+                .andExpect(jsonPath("$.items[0].name").value("Tulip"));
+        getUrl("/api/admin/products?shop=Nobody").andExpect(jsonPath("$.totalItems").value(0));
     }
 
     @Test
