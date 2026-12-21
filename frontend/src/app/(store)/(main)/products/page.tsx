@@ -31,17 +31,18 @@ async function ProductList({ searchParams }: { searchParams: Search }) {
   const search = text("search").slice(0, 100);
   const categoryId = number("categoryId");
   const sort = SORTS.includes(text("sort")) ? text("sort") : "newest";
-  const page = number("page") ?? 0;
+  // The address counts pages from 1, like the screen; the API counts them from 0
+  const page = Math.max(1, number("page") ?? 1);
 
   const [categories, products] = await Promise.all([
     getCategories(),
-    getProducts({ search, categoryId, sort, page, size: 12 }),
+    getProducts({ search, categoryId, sort, page: page - 1, size: 12 }),
   ]);
 
   const link = (change: Record<string, string | number | undefined>) => {
     const all = { search, categoryId, sort: sort === "newest" ? undefined : sort, page: undefined, ...change };
     const params = new URLSearchParams();
-    for (const [name, value] of Object.entries(all)) if (value) params.set(name, String(value));
+    for (const [name, value] of Object.entries(all)) if (value && !(name === "page" && value === 1)) params.set(name, String(value));
     return params.size ? `/products?${params}` : "/products";
   };
   const chip = (active: boolean) =>
@@ -83,9 +84,9 @@ async function ProductList({ searchParams }: { searchParams: Search }) {
 
       {products.totalPages > 1 && (
         <nav aria-label="ទំព័រ" className="flex items-center justify-center gap-4 pt-4">
-          {page > 0 && <Link href={link({ page: page - 1 })} className={buttonVariants({ variant: "outline" })}>ទំព័រមុន</Link>}
-          <span className="text-sm text-muted-foreground">ទំព័រ {page + 1} នៃ {products.totalPages}</span>
-          {page + 1 < products.totalPages && <Link href={link({ page: page + 1 })} className={buttonVariants({ variant: "outline" })}>ទំព័របន្ទាប់</Link>}
+          {page > 1 && <Link href={link({ page: page - 1 })} className={buttonVariants({ variant: "outline" })}>ទំព័រមុន</Link>}
+          <span className="text-sm text-muted-foreground">ទំព័រ {page} នៃ {products.totalPages}</span>
+          {page < products.totalPages && <Link href={link({ page: page + 1 })} className={buttonVariants({ variant: "outline" })}>ទំព័របន្ទាប់</Link>}
         </nav>
       )}
     </div>

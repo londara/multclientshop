@@ -2,19 +2,17 @@ import { ArrowLeft, UserRound } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Logo } from "@/components/shared/logo";
-import { getCategories, getShop } from "@/lib/store-api";
+import { getShop } from "@/lib/store-api";
 import type { Shop } from "@/lib/types";
 import { CartButton } from "./cart-button";
 import { MobileMenu, NavLinks, SearchBox, type NavItem } from "./nav";
 
 export async function Header() {
-  const [shop, categories] = await Promise.all([getShop(), getCategories()]);
+  const shop = await getShop();
+  // One link for all products: the categories are chosen on the products page
   const links: NavItem[] = [
     { href: "/", text: "ទំព័រដើម" },
-    // A new shop without categories still has a way to the products
-    ...(categories.length > 0
-      ? categories.slice(0, 3).map((c) => ({ href: `/products?categoryId=${c.id}`, text: c.name }))
-      : [{ href: "/products", text: "ផលិតផល" }]),
+    { href: "/products", text: "ផលិតផល" },
     { href: "/care", text: "វិធីថែទាំ" },
     { href: "/orders", text: "ការកុម្ម៉ង់" },
   ];

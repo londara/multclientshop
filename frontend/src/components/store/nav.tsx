@@ -2,7 +2,7 @@
 
 import { Menu, UserRound } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useLayoutEffect, useState } from "react";
 import { Dialog } from "@/components/shared/dialog";
 import { SearchForm } from "@/components/shared/search-form";
@@ -12,9 +12,7 @@ import { cn } from "@/lib/utils";
 export type NavItem = { href: string; text: string };
 
 export function NavLinks({ links }: { links: NavItem[] }) {
-  const pathname = usePathname();
-  const categoryId = useSearchParams().get("categoryId");
-  const here = pathname === "/products" && categoryId ? `/products?categoryId=${categoryId}` : pathname;
+  const here = usePathname();
   return (
     <nav aria-label="ម៉ឺនុយចម្បង" className="hidden items-center gap-5 lg:flex xl:gap-7">
       {links.map((l) => (
