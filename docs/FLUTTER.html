@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Flutter app guide — flower shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet"><style>:root{--green:#283618;--sage:#606C38;--terra:#A0561A;--bg:#FDF8F3;--soft:#F7F1E8;--line:#E6DDD0;--ink:#1A1C1A;--muted:#4B5548}
+*{box-sizing:border-box}html{scroll-padding-top:72px}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Work Sans",system-ui,"Segoe UI",sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:var(--green);color:#fff}.bar div{max-width:1240px;margin:auto;padding:10px 24px;display:flex;gap:8px;align-items:center}.bar b{margin-right:auto;font-weight:600}
+.bar button{font:inherit;font-size:14px;padding:4px 14px;border-radius:8px;border:1px solid #ffffff55;background:none;color:#fff;cursor:pointer}.bar button:hover{background:#ffffff1f}
+:focus-visible{outline:2px solid #BC6C25;outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:0 24px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px}
+nav{position:sticky;top:54px;align-self:start;max-height:calc(100vh - 54px);overflow:auto;padding:40px 0;font-size:14px;line-height:1.5}nav a{display:block;padding:6px 12px;border-radius:6px;color:var(--muted);text-decoration:none}nav a:hover{background:var(--soft)}
+main{padding:40px 0 96px;min-width:0}h1,h2,h3,h4{color:var(--green);line-height:1.35;text-wrap:balance}h1{font-size:34px;margin:0 0 12px}h2{font-size:25px;margin:64px 0 12px}h3{font-size:18px;margin:32px 0 10px}h4{font-size:14px;margin:16px 0 4px}
+p,ul,ol{margin:0 0 14px;max-width:74ch}ul,ol{padding-left:24px}li{margin:5px 0}a{color:var(--terra)}.meta{color:var(--muted)}
+code{font:.88em Consolas,Menlo,monospace;background:var(--soft);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:0 0 16px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow:auto;line-height:1.55;font-size:15px}pre code{background:none;padding:0;overflow-wrap:normal}
+.tw{overflow-x:auto;margin:0 0 20px;border:1px solid var(--line);border-radius:8px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}th,td{text-align:left;vertical-align:top;padding:9px 14px;border-top:1px solid var(--line)}thead th{border:0;background:var(--soft);color:var(--green)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;margin:20px 0 24px}.flow div{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px;line-height:1.45}.flow b{display:block;color:var(--green);font-size:15px}.flow span{color:var(--muted)}.flow div+div:before{content:"→";position:absolute;left:-21px;top:50%;transform:translateY(-50%);color:var(--sage)}
+details.file,details.ep{border:1px solid var(--line);border-radius:8px;background:#fff;margin:0 0 8px}details.file pre{border:0;border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin:0;max-height:640px}
+summary{cursor:pointer;padding:10px 14px}summary:hover{background:var(--soft);border-radius:8px}details.file+p,details.file+ul,details.ep+p{margin-top:16px}
+.ep summary{display:grid;grid-template-columns:64px minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:baseline;list-style:none}.ep summary::-webkit-details-marker{display:none}.ep summary code{background:none;padding:0;font-weight:600}.ep summary span{color:var(--muted);font-size:15px}.ep>div{padding:0 16px 8px;border-top:1px solid var(--line)}.ep pre{background:var(--bg)}
+.m{font-size:12px;text-align:center;border-radius:5px;padding:2px 0;color:#fff;background:#33607C}.POST{background:#4F6B2A}.PUT,.PATCH{background:#8A5A12}.DELETE{background:#A33A2C}
+@media(min-width:901px){.flow[style]{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:900px){.wrap{display:block;padding:0 16px}nav{position:static;max-height:none;padding:16px 0;border-bottom:1px solid var(--line);columns:2}main{padding-top:24px}h1{font-size:28px}.bar div{padding:10px 16px}.flow{grid-template-columns:1fr}.flow div+div:before{content:"↓";left:50%;top:-25px;transform:none}.ep summary{grid-template-columns:64px minmax(0,1fr)}.ep summary span{grid-column:2}}
+@media print{.bar,nav{display:none}.wrap{display:block;padding:0}body{background:#fff;font-size:10.5pt}details.file pre{max-height:none}pre{white-space:pre-wrap}tr{break-inside:avoid}h2,h3,h4{break-after:avoid}}</style></head><body>
+<header class="bar"><div><b>Flutter app guide</b><button id="print">Print</button></div></header>
+<div class="wrap"><nav aria-label="Contents"><a href="#what">1. What we build</a><a href="#how">2. How the app reaches the server</a><a href="#setup">3. Set up the computer</a><a href="#create">4. Create the project</a><a href="#packages">5. Packages</a><a href="#map">6. Project map</a><a href="#config">7. Server address</a><a href="#client">8. The API client</a><a href="#models">9. Data, money and photos</a><a href="#shop">10. Shop endpoints</a><a href="#cart">11. Cart and checkout</a><a href="#track">12. Orders and tracking</a><a href="#staff">13. Staff app: login and roles</a><a href="#design">14. Khmer text and design</a><a href="#messages">15. Messages and errors</a><a href="#security">16. Security rules</a><a href="#check">17. Check your work</a><a href="#release">18. Build and release</a><a href="#problems">19. Common problems</a></nav><main>
+<h1>Flutter app guide</h1><p>For developers who build the mobile app of the flower shop សួនធម្មជាតិ with Flutter. It explains how the app talks to the Spring Boot backend that already exists, and the rules the app must follow.</p><p class="meta">Checked against the backend code on 21 December 2026. <a href="index.html">All documents</a></p>
+
+<section id="what"><h2>1. What we build</h2>
+<p>One Flutter app for Android and iPhone, in a new folder <code>mobile/</code> beside <code>backend/</code> and <code>frontend/</code>. The backend does not change: the app uses the same API as the website.</p>
+<div class="tw"><table><thead><tr><th>Part</th><th>Who uses it</th><th>Screens</th><th>Login</th></tr></thead><tbody>
+<tr><td><b>Shop</b> (build first)</td><td>Customers</td><td>Home, categories, product list with search and sort, product page, cart, checkout, my orders, order tracking</td><td>None. Customers have no accounts</td></tr>
+<tr><td><b>Staff</b> (later)</td><td>ADMIN and STAFF</td><td>Login, new orders, order page and status, stock. ADMIN also: products, categories, settings, staff</td><td>Email and password, then a token</td></tr>
+</tbody></table></div>
+<p>The shop rules are the same as on the website: one shop, cash on delivery only, website and app text in Khmer, prices and stock always checked by the server.</p></section>
+
+<section id="how"><h2>2. How the app reaches the server</h2>
+<div class="flow" style><div><b>Flutter app</b><span>Sends HTTPS requests</span></div><div><b>Website address</b><span><code>https://shop-domain/api/...</code></span></div><div><b>Next.js</b><span>Passes <code>/api</code> and <code>/images</code> on</span></div><div><b>Spring Boot</b><span>Checks, saves and answers JSON</span></div></div>
+<ul><li>The app calls the <b>website address</b>, not port 8080. Next.js already passes <code>/api/...</code> and <code>/images/...</code> to Spring Boot (<code>frontend/next.config.ts</code>). Port 8080 stays closed to the internet, as the <a href="DEVELOPMENT.html#online">development guide</a> asks.</li>
+<li>Only HTTPS on a real server. Plain <code>http://</code> is allowed only in debug builds on your own Wi-Fi.</li>
+<li>The request limits (login, orders, tracking) work for the app too, because Next.js adds the visitor address.</li>
+<li>A mobile app does not need CORS. Do not add a CORS setting to the backend for it.</li></ul></section>
+
+<section id="setup"><h2>3. Set up the computer</h2>
+<ol><li>Install the <b>Flutter SDK</b> (stable channel) from <a href="https://docs.flutter.dev/get-started/install">docs.flutter.dev</a>. It includes Dart.</li>
+<li>Install <b>Android Studio</b>. In it, install the Android SDK, the command-line tools and one emulator (Device Manager).</li>
+<li>For iPhone builds you need a <b>Mac with Xcode</b>. Windows can build only Android.</li>
+<li>In VS Code, add the <b>Flutter</b> extension (it adds Dart). IntelliJ has a Flutter plugin too.</li>
+<li>Check everything:</li></ol>
+<pre><code>flutter doctor
+flutter doctor --android-licenses</code></pre>
+<p>Fix every red line that <code>flutter doctor</code> shows before you go on.</p></section>
+
+<section id="create"><h2>4. Create the project</h2>
+<p>Run this in the project folder <code>D:\PROJECT\multiClientShop</code>:</p>
+<pre><code>flutter create --org com.flowershop --project-name flower_shop --platforms android,ios mobile
+cd mobile
+flutter run</code></pre>
+<ul><li><code>--org com.flowershop</code> gives the app id <code>com.flowershop.flower_shop</code>. It cannot change after the app is in the stores, so choose it once.</li>
+<li>Add to the root <code>.gitignore</code> only what Flutter does not ignore by itself: the signing files from <a href="#release">section 18</a>.</li></ul></section>
+
+<section id="packages"><h2>5. Packages</h2>
+<p>Add them with <code>flutter pub add</code>, so you get the newest version that works with your Flutter:</p>
+<pre><code>flutter pub add dio flutter_riverpod go_router flutter_secure_storage shared_preferences cached_network_image intl uuid</code></pre>
+<div class="tw"><table><thead><tr><th>Package</th><th>What we use it for</th></tr></thead><tbody>
+<tr><td><code>dio</code></td><td>HTTP requests, timeouts, and one place to add the token and read errors</td></tr>
+<tr><td><code>flutter_riverpod</code></td><td>App state: the cart, lists, the login</td></tr>
+<tr><td><code>go_router</code></td><td>Screens and links, such as <code>/products/12</code>; sends staff to login when needed</td></tr>
+<tr><td><code>flutter_secure_storage</code></td><td>The staff token, in the Android Keystore and the iPhone Keychain</td></tr>
+<tr><td><code>shared_preferences</code></td><td>The cart and the tracking codes of my orders. Never the token</td></tr>
+<tr><td><code>cached_network_image</code></td><td>Product photos, kept on the phone</td></tr>
+<tr><td><code>intl</code></td><td>Dates such as the delivery day</td></tr>
+<tr><td><code>uuid</code></td><td>The <code>checkoutKey</code> of an order, see <a href="#cart">section 11</a></td></tr>
+</tbody></table></div>
+<p>Keep the list short. Add a new package only when it solves a real problem, and check that it supports Android and iOS.</p></section>
+
+<section id="map"><h2>6. Project map</h2>
+<p>Group the code by feature, like the backend. Each feature has its data (API calls and models), its state and its screens.</p>
+<pre><code>mobile/
+  lib/
+    main.dart                 starts the app: theme, router, ProviderScope
+    core/
+      config.dart             API_URL from --dart-define
+      api_client.dart         one Dio for the whole app, token, errors
+      api_error.dart          ApiError(status, code, detail, fields)
+      money.dart              2500 cents -> "$25.00"
+      theme.dart              colors and fonts of the shop
+      notify.dart             one function to show a message
+    features/
+      shop/                   shop info, categories, product list, product page
+      cart/                   cart saved on the phone, /cart/check
+      checkout/               form, delivery days and times, place order
+      orders/                 my orders and tracking
+      staff/                  login, orders, stock (later)
+  assets/fonts/               Noto Sans Khmer, Kantumruy Pro
+  test/                       tests</code></pre></section>
+
+<section id="config"><h2>7. Server address</h2>
+<p>The address is not written in the code. Give it when you run or build:</p>
+<pre><code>flutter run --dart-define=API_URL=http://10.0.2.2:3000
+flutter build appbundle --dart-define=API_URL=https://shop-domain</code></pre>
+<pre><code>// lib/core/config.dart
+const apiUrl = String.fromEnvironment('API_URL');
+
+void checkConfig() {
+  if (apiUrl.isEmpty) throw StateError('Run with --dart-define=API_URL=...');
+}</code></pre>
+<div class="tw"><table><thead><tr><th>Where the app runs</th><th>API_URL</th></tr></thead><tbody>
+<tr><td>Android emulator</td><td><code>http://10.0.2.2:3000</code> (the emulator calls your computer <code>10.0.2.2</code>)</td></tr>
+<tr><td>iPhone simulator</td><td><code>http://localhost:3000</code></td></tr>
+<tr><td>Real phone on the same Wi-Fi</td><td>The "Network" address of <code>npm run dev</code>, such as <code>http://192.168.1.20:3000</code>. Allow Node.js in the Windows firewall</td></tr>
+<tr><td>Store version</td><td><code>https://</code> and the real website domain</td></tr></tbody></table></div>
+<p><b>Plain http while developing.</b> Android and iOS block <code>http://</code> by default. Allow it only for the debug build: on Android in <code>android/app/src/debug/AndroidManifest.xml</code> (<code>android:usesCleartextTraffic="true"</code> on <code>&lt;application&gt;</code>), never in the <code>main</code> manifest. On iOS, allow local networking in the Info.plist of debug builds only.</p></section>
+
+<section id="client"><h2>8. The API client</h2>
+<p>Make one <code>Dio</code> for the whole app. It adds the token for staff requests and turns every error into an <code>ApiError</code> with the Khmer message from the server.</p>
+<p>Every error from Spring Boot has the same JSON form:</p>
+<pre><code>{ "status": 409, "title": "Conflict", "detail": "មានទំនិញមួយអស់ស្តុកហើយ", "code": "OUT_OF_STOCK" }
+{ "status": 400, "detail": "ព័ត៌មានខ្លះមិនត្រឹមត្រូវ", "code": "INVALID_INPUT", "fields": { "phone": "..." } }
+{ "status": 500, "detail": "មានបញ្ហាកើតឡើង សូមព្យាយាមម្តងទៀត (លេខកូដ 3f9a0c51b2e7)", "code": "SERVER_ERROR", "requestId": "3f9a0c51b2e7" }</code></pre>
+<pre><code>// lib/core/api_error.dart
+class ApiError implements Exception {
+  ApiError(this.status, this.code, [this.detail, this.fields = const {}]);
+  final int status;
+  final String code;                 // English, for the code: OUT_OF_STOCK
+  final String? detail;              // Khmer, for people
+  final Map&lt;String, String&gt; fields;  // Khmer message for each wrong field
+
+  String get message =&gt; detail ?? switch (code) {
+        'NETWORK' =&gt; 'មិនអាចភ្ជាប់បានទេ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្តងទៀត',
+        'LOGIN_REQUIRED' =&gt; 'សូមចូលគណនីម្តងទៀត',
+        _ =&gt; 'មានបញ្ហាកើតឡើង សូមព្យាយាមម្តងទៀត',
+      };
+}</code></pre>
+<pre><code>// lib/core/api_client.dart
+import 'package:dio/dio.dart';
+import 'api_error.dart';
+import 'config.dart';
+
+Dio makeApiClient(Future&lt;String?&gt; Function() readToken, void Function() onLoggedOut) {
+  final dio = Dio(BaseOptions(
+    baseUrl: apiUrl,
+    connectTimeout: const Duration(seconds: 10),
+    receiveTimeout: const Duration(seconds: 20),
+    headers: {'Accept': 'application/json'},
+  ));
+  dio.interceptors.add(InterceptorsWrapper(
+    onRequest: (options, handler) async {
+      // The token goes only to staff requests, never to the shop API
+      if (options.path.startsWith('/api/admin/') &amp;&amp; options.path != '/api/admin/login') {
+        final token = await readToken();
+        if (token != null) options.headers['Authorization'] = 'Bearer $token';
+      }
+      handler.next(options);
+    },
+    onError: (e, handler) {
+      final res = e.response;
+      if (res == null) {
+        return handler.reject(e.copyWith(error: ApiError(0, 'NETWORK')));
+      }
+      final body = res.data is Map ? res.data as Map : const {};
+      final code = body['code'] as String? ?? (res.statusCode == 401 ? 'LOGIN_REQUIRED' : 'UNKNOWN');
+      if (res.statusCode == 401) onLoggedOut();
+      final fields = (body['fields'] as Map?)?.map((k, v) =&gt; MapEntry('$k', '$v')) ?? const {};
+      handler.reject(e.copyWith(
+          error: ApiError(res.statusCode ?? 0, code, body['code'] != null ? body['detail'] as String? : null, fields)));
+    },
+  ));
+  return dio;
+}</code></pre>
+<p>In the screens, catch <code>DioException</code> and read <code>e.error as ApiError</code>. Use <code>code</code> to decide what to do, and show <code>message</code> to people.</p></section>
+
+<section id="models"><h2>9. Data, money and photos</h2>
+<ul><li><b>Money is in whole cents</b>, as <code>int</code>: <code>2500</code> is $25.00. Never use <code>double</code> for money. Change it to dollars only when you show it.</li>
+<li><b>Dates</b>: <code>deliveryDate</code> is <code>"2026-12-24"</code> (no time). <code>createdAt</code> is UTC, such as <code>"2026-12-21T03:15:00Z"</code>: show it in the shop time zone, Asia/Phnom_Penh.</li>
+<li><b>Photos</b> come as paths such as <code>/images/products/ab12.webp</code>. Put <code>apiUrl</code> in front. Lists have small photos; the product page has <code>imageUrl</code> and <code>smallImageUrl</code>. A photo can be <code>null</code>: show a plain placeholder.</li>
+<li><b>Lists</b> come in pages: <code>{ items, page, size, totalItems, totalPages }</code>. Pages start at 0, and <code>size</code> is at most 100.</li></ul>
+<pre><code>// lib/core/money.dart
+String money(int cents) =&gt; '\$${(cents ~/ 100)}.${(cents % 100).toString().padLeft(2, '0')}';
+
+String? photo(String? path) =&gt; path == null ? null : '$apiUrl$path';
+
+// lib/features/shop/product_card.dart
+class ProductCard {
+  ProductCard.fromJson(Map&lt;String, dynamic&gt; j)
+      : id = j['id'] as int,
+        name = j['name'] as String,
+        unitLabel = j['unitLabel'] as String?,
+        imageUrl = j['imageUrl'] as String?,
+        priceCents = j['priceCents'] as int,
+        priceFrom = j['priceFrom'] as bool,   // true: show "from" before the price
+        soldOut = j['soldOut'] as bool;
+  final int id;
+  final String name;
+  final String? unitLabel;
+  final String? imageUrl;
+  final int priceCents;
+  final bool priceFrom;
+  final bool soldOut;
+}</code></pre>
+<p>Write <code>fromJson</code> by hand for each answer, as above. The fields are listed on the Swagger page (<code>API_DOCS=true</code>, then <code>http://localhost:8080/swagger-ui.html</code>) and in the <a href="BACKEND.html">backend guide</a>.</p></section>
+
+<section id="shop"><h2>10. Shop endpoints</h2>
+<p>No login. All answers are JSON.</p>
+<div class="tw"><table><thead><tr><th>Request</th><th>What it gives</th></tr></thead><tbody>
+<tr><td><code>GET /api/store/shop</code></td><td>Shop name, logo, colors, home text and photo, phone, address, opening hours, delivery fee, free delivery from, social links</td></tr>
+<tr><td><code>GET /api/store/categories</code></td><td>Categories: <code>id, name, imageUrl, productCount</code></td></tr>
+<tr><td><code>GET /api/store/products?search=&amp;categoryId=&amp;sort=newest&amp;page=0&amp;size=20</code></td><td>One page of product cards. <code>sort</code> is <code>newest</code>, <code>price</code> or <code>best-selling</code></td></tr>
+<tr><td><code>GET /api/store/products/{id}</code></td><td>Product page: description, care (light, water, placement), photos, sizes <code>{variantId, sizeName, priceCents, soldOut}</code></td></tr>
+<tr><td><code>GET /api/store/delivery-slots?date=2026-12-24</code></td><td>The delivery times still open on that day</td></tr>
+<tr><td><code>POST /api/store/cart/check</code></td><td>Today's prices and totals of the cart</td></tr>
+<tr><td><code>POST /api/store/orders</code></td><td>Places the order</td></tr>
+<tr><td><code>GET /api/store/orders/{trackingCode}</code></td><td>Order status, without phone or address</td></tr>
+</tbody></table></div>
+<p>The server keeps shop data for about one minute, so a change in the admin panel can take a minute to show in the app. Pull-to-refresh on lists is enough.</p></section>
+
+<section id="cart"><h2>11. Cart and checkout</h2>
+<h3>The cart</h3>
+<ul><li>The cart lives on the phone in <code>shared_preferences</code>: only <code>variantId</code> and <code>quantity</code> for each size. Never save prices in it.</li>
+<li>At most 50 sizes, and at most 99 of one size, the same as the website and the server.</li>
+<li>When the cart opens, send it to <code>POST /api/store/cart/check</code> and show the answer: names, photos, today's prices, <code>available</code> for each item, and the totals. Items with <code>available: false</code> do not count in the total: show them greyed, with a remove button.</li></ul>
+<pre><code>POST /api/store/cart/check
+{ "items": [ { "variantId": 3, "quantity": 2 } ] }
+
+{ "items": [ { "variantId": 3, "productId": 1, "name": "Monstera", "size": "តូច", "imageUrl": "/images/...",
+               "unitPriceCents": 2500, "quantity": 2, "available": true } ],
+  "subtotalCents": 5000, "deliveryFeeCents": 0, "totalCents": 5000 }</code></pre>
+<h3>Placing the order</h3>
+<ol><li>The customer gives name, phone and address, then picks a delivery day. Load the open times of that day with <code>/api/store/delivery-slots?date=...</code>.</li>
+<li>Make a <code>checkoutKey</code> with <code>Uuid().v4()</code> when the checkout screen opens. <b>Keep the same key when the customer taps again or the network fails</b>: the server then returns the first order and never makes a second one.</li>
+<li>Send <code>expectedTotalCents</code>: the total the customer saw. If the price changed, the server refuses with <code>TOTAL_CHANGED</code>, and the app checks the cart again.</li>
+<li>Disable the button while the request runs.</li></ol>
+<pre><code>POST /api/store/orders
+{ "checkoutKey": "2b7d9a3e-...", "name": "Dara", "phone": "012 345 678", "address": "Phnom Penh",
+  "deliveryDate": "2026-12-24", "deliverySlotId": 1,
+  "items": [ { "variantId": 3, "quantity": 2 } ], "expectedTotalCents": 5000 }
+
+{ "orderNumber": 1004, "trackingCode": "...", "totalCents": 5000 }</code></pre>
+<div class="tw"><table><thead><tr><th>Code</th><th>What the app does</th></tr></thead><tbody>
+<tr><td><code>TOTAL_CHANGED</code></td><td>Check the cart again and show the new total</td></tr>
+<tr><td><code>OUT_OF_STOCK</code>, <code>ITEM_UNAVAILABLE</code></td><td>Check the cart again; the item shows as not available</td></tr>
+<tr><td><code>SLOT_UNAVAILABLE</code></td><td>Load the times of that day again</td></tr>
+<tr><td><code>INVALID_INPUT</code>, <code>INVALID_PHONE</code></td><td>Show the messages under the fields</td></tr>
+<tr><td><code>INVALID_QUANTITY</code>, <code>ORDER_TOO_LARGE</code></td><td>Show the message</td></tr>
+<tr><td><code>TOO_MANY_REQUESTS</code> (429)</td><td>Show the message; the customer waits a minute</td></tr></tbody></table></div>
+<p>After success: empty the cart, save <code>trackingCode</code> with the order number in "my orders", and open the tracking screen.</p></section>
+
+<section id="track"><h2>12. Orders and tracking</h2>
+<p>Customers have no accounts, so "my orders" is the list of tracking codes saved on this phone. Load each one with <code>GET /api/store/orders/{trackingCode}</code>. The tracking code is the only key to the order: do not show it in shared screenshots or logs.</p>
+<div class="tw"><table><thead><tr><th>status</th><th>Khmer</th></tr></thead><tbody>
+<tr><td><code>pending</code></td><td>រង់ចាំ</td></tr><tr><td><code>preparing</code></td><td>កំពុងរៀបចំ</td></tr><tr><td><code>delivering</code></td><td>កំពុងដឹកជញ្ជូន</td></tr><tr><td><code>completed</code></td><td>បានបញ្ចប់</td></tr><tr><td><code>cancelled</code></td><td>បានបោះបង់</td></tr></tbody></table></div></section>
+
+<section id="staff"><h2>13. Staff app: login and roles</h2>
+<pre><code>POST /api/admin/login
+{ "email": "staff@example.com", "password": "..." }
+
+{ "token": "eyJ...", "tokenType": "Bearer", "expiresInSeconds": 28800, "role": "STAFF" }</code></pre>
+<ul><li>Save <code>token</code> only in <code>flutter_secure_storage</code>. Never in <code>shared_preferences</code>, files or logs.</li>
+<li>Send it as <code>Authorization: Bearer &lt;token&gt;</code> on every <code>/api/admin/...</code> request. The API client in <a href="#client">section 8</a> does this.</li>
+<li>The token works for 8 hours. A <code>401</code> means it ended or was cancelled: delete it and open the login screen.</li>
+<li>Logout: delete the token on the phone. (<code>POST /api/admin/logout</code> only clears the website cookie.) If a phone is lost, the admin changes that person's password or turns the account off: all its tokens stop at once.</li>
+<li>Show buttons by <code>role</code>, but the server decides. A <code>403</code> means the role cannot do it.</li></ul>
+<div class="tw"><table><thead><tr><th>Role</th><th>Can use</th></tr></thead><tbody>
+<tr><td>STAFF</td><td>Read and change orders (status, complete, cancel), change stock, read products, categories and customers, own account (<code>/api/admin/me</code>)</td></tr>
+<tr><td>ADMIN</td><td>Everything: also products, categories, settings, delivery times, staff accounts, refunds and the dashboard</td></tr></tbody></table></div>
+<p>New orders: call <code>GET /api/admin/orders/pending-count</code> every 30 seconds while the app is open. Push notifications need a new backend part (Firebase); plan it separately.</p></section>
+
+<section id="design"><h2>14. Khmer text and design</h2>
+<ul><li><b>Bundle the Khmer fonts</b> in <code>assets/fonts/</code>: Noto Sans Khmer for text and Kantumruy Pro for headings, the same as the website. Both are free (SIL Open Font License). Without them, phones use their own Khmer font, and the text looks different or broken.</li>
+<li>Give Khmer text more line height (about 1.5), so the marks above and below the letters are not cut.</li>
+<li>All text in the app is Khmer. Keep it in one file per feature, not spread in the widgets.</li>
+<li>Use the website colors: forest <code>#283618</code> for buttons and headings, background <code>#FDF8F3</code>, muted <code>#F7F1E8</code>, border <code>#E6DDD0</code>, accent <code>#BC6C25</code>, corner radius 8.</li>
+<li>Touch targets at least 48 × 48. Test with large system text.</li></ul>
+<pre><code>// pubspec.yaml
+flutter:
+  fonts:
+    - family: NotoSansKhmer
+      fonts:
+        - asset: assets/fonts/NotoSansKhmer-Regular.ttf
+        - asset: assets/fonts/NotoSansKhmer-SemiBold.ttf
+          weight: 600
+    - family: KantumruyPro
+      fonts:
+        - asset: assets/fonts/KantumruyPro-SemiBold.ttf
+          weight: 600
+
+// lib/core/theme.dart
+final theme = ThemeData(
+  fontFamily: 'NotoSansKhmer',
+  colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF283618), surface: const Color(0xFFFDF8F3)),
+  textTheme: const TextTheme(bodyMedium: TextStyle(height: 1.5)),
+);</code></pre></section>
+
+<section id="messages"><h2>15. Messages and errors</h2>
+<ul><li>A message after a tap is a short <code>SnackBar</code> at the bottom, with no close button: green check for success (4 seconds), light red for an error (7 seconds). Put it in one function, <code>notify(text, bad: false)</code>, like the website.</li>
+<li>Show <code>ApiError.message</code>. Never show the English <code>code</code>, a stack trace or the raw answer.</li>
+<li>Errors of one field go under that field (<code>ApiError.fields</code>), as well as the message.</li>
+<li>When a whole screen cannot load, show "cannot load" with a "try again" button in the screen, not a SnackBar.</li>
+<li>A server error ends with <code>(លេខកូដ ...)</code>. Staff tell you this code, and you find it in the backend log (see the <a href="../backend/README.md">backend README</a>).</li></ul></section>
+
+<section id="security"><h2>16. Security rules</h2>
+<ul><li>No secrets in the app. Everyone can unpack an app and read it. The app has only the public website address.</li>
+<li>HTTPS only in store builds. <code>http://</code> only in debug builds.</li>
+<li>The staff token only in secure storage, only sent to <code>/api/admin/...</code>, deleted on logout and on <code>401</code>.</li>
+<li>Do not trust the app: the server checks prices, stock, limits and roles. Never send a price the server should work out.</li>
+<li>Do not log requests, tokens, phone numbers or addresses. Turn off Dio logging in release builds.</li>
+<li>Keep the signing keys out of Git (<a href="#release">section 18</a>).</li></ul></section>
+
+<section id="check"><h2>17. Check your work</h2>
+<pre><code>flutter analyze
+flutter test
+dart format --set-exit-if-changed lib test</code></pre>
+<ul><li>Write unit tests for <code>money()</code>, the <code>fromJson</code> of each answer, the cart limits and <code>ApiError</code>.</li>
+<li>Write widget tests for the cart and the checkout form.</li>
+<li>Before you say a screen is done: try it on a small phone (360 wide), with large text, with no internet, and with the backend stopped.</li>
+<li>Run the backend tests too if you changed the backend: <code>.\mvnw.cmd test</code>.</li></ul></section>
+
+<section id="release"><h2>18. Build and release</h2>
+<pre><code>flutter build appbundle --release --dart-define=API_URL=https://shop-domain   # Google Play
+flutter build ipa --release --dart-define=API_URL=https://shop-domain         # App Store, on a Mac</code></pre>
+<ul><li>Raise <code>version: 1.0.0+1</code> in <code>pubspec.yaml</code> for every release: the number after <code>+</code> must always grow.</li>
+<li>Android signing: make an upload key once, and keep <code>android/key.properties</code> and the <code>.jks</code> file out of Git. Add both to <code>.gitignore</code>. Keep a safe copy: a lost key blocks updates.</li>
+<li>Set the app name (សួនធម្មជាតិ) and the icon before the first release.</li>
+<li>The stores ask for a privacy policy, because the app sends a name, phone and address with each order.</li></ul></section>
+
+<section id="problems"><h2>19. Common problems</h2>
+<div class="tw"><table><thead><tr><th>Problem</th><th>Solution</th></tr></thead><tbody>
+<tr><td><code>Run with --dart-define=API_URL=...</code></td><td>Add the address when you run, see <a href="#config">section 7</a>. In VS Code put it in <code>.vscode/launch.json</code> under <code>toolArgs</code></td></tr>
+<tr><td>Connection refused on the emulator</td><td>Use <code>10.0.2.2</code>, not <code>localhost</code>. Check that the website runs on port 3000</td></tr>
+<tr><td>Real phone cannot connect</td><td>Same Wi-Fi, the "Network" address of <code>npm run dev</code>, and Node.js allowed in the Windows firewall</td></tr>
+<tr><td><code>Cleartext HTTP traffic not permitted</code></td><td>Allow http in the debug manifest only, see <a href="#config">section 7</a></td></tr>
+<tr><td>Khmer text looks wrong or is cut</td><td>The fonts are not bundled, or the line height is too small, see <a href="#design">section 14</a></td></tr>
+<tr><td>Photos do not show</td><td>Put <code>apiUrl</code> in front of the <code>/images/...</code> path</td></tr>
+<tr><td>Staff are logged out often</td><td>The token ends after 8 hours. That is on purpose</td></tr>
+<tr><td>A change in the admin panel does not show</td><td>The shop data is kept about one minute. Pull to refresh after that</td></tr></tbody></table></div></section>
+</main></div><script>document.getElementById("print").onclick=()=>print()</script></body></html>
